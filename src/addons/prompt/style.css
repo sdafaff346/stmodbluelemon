@@ -1,0 +1,850 @@
+/* Prompt Panel — Blue Lemonade integrated localization UI. */
+
+/* Settings drawer */
+.pt-extension-settings .inline-drawer-content{padding:10px 0 6px}
+.pt-param-row{display:grid;grid-template-columns:100px 1fr 56px;gap:8px;align-items:center;margin-bottom:6px}
+.pt-param-label{font-size:11px;color:var(--SmartThemeBodyColor,#ccc)}
+.pt-param-slider{width:100%;accent-color:#7288d8}.pt-param-num{width:100%;font-size:11px;padding:3px 5px;border-radius:7px}
+
+/* Theme tokens */
+
+
+
+
+
+
+
+/* Panel */
+#pt-panel{position:fixed;top:8px;right:8px;width:420px;height:calc(100vh - 16px);z-index:10000;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;color:var(--pt-text);background:var(--pt-bg);border:1px solid var(--pt-highlight);border-radius:22px;box-shadow:-12px 18px 48px -18px var(--pt-shadow),inset 0 1px 0 var(--pt-highlight);font-family:inherit;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+#pt-panel.pt-hidden{display:none}
+#pt-panel-header{padding:8px 14px 7px;background:var(--pt-header-bg);border-bottom:1px solid var(--pt-border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+#pt-panel-header h3{margin:0;font-size:14px;font-weight:750;color:var(--pt-text);letter-spacing:-.02em}
+#pt-panel-header h3::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--pt-accent);box-shadow:none}
+#pt-panel-close,#pt-panel-refresh{width:27px;height:27px;padding:0;border:1px solid var(--pt-border);border-radius:10px;background:rgba(255,255,255,.08);color:var(--pt-text-dim);font-size:15px;cursor:pointer}
+#pt-panel-close:hover,#pt-panel-refresh:hover{color:var(--pt-text);background:var(--pt-accent-soft);border-color:var(--pt-border-strong)}
+#pt-panel-refresh:active{transform:rotate(180deg);transition:transform .3s}
+#pt-tabs{display:flex;gap:4px;margin:6px 12px 4px;padding:3px;background:rgba(127,127,127,.05);border:1px solid var(--pt-border);border-radius:14px;flex-shrink:0}
+.pt-tab{flex:1;padding:6px 4px;background:transparent;border:0;border-radius:10px;color:var(--pt-text-dim);font-size:11px;font-weight:700;cursor:pointer}
+.pt-tab:hover{color:var(--pt-text)}.pt-tab.active{color:var(--pt-accent-strong);background:var(--pt-bg-item);box-shadow:0 5px 14px -10px var(--pt-shadow),inset 0 1px 0 var(--pt-highlight)}
+#pt-panel-content{flex:1;overflow:hidden;display:flex;flex-direction:column}.pt-page{display:none;flex-direction:column;height:100%;min-height:0}.pt-page.active{display:flex}.pt-page-fixed{flex-shrink:0;padding:9px 11px 0}.pt-page-scroll{flex:1;min-height:0;overflow-y:auto;padding:6px 11px 11px;scrollbar-width:thin;scrollbar-color:var(--pt-border-strong) transparent}
+.pt-page-scroll::-webkit-scrollbar{width:5px}.pt-page-scroll::-webkit-scrollbar-thumb{background:var(--pt-border-strong);border-radius:99px}
+
+/* Toolbar */
+.pt-toolbar{display:flex;gap:6px;margin-bottom:7px;align-items:center;flex-wrap: wrap;}.pt-select{flex:0 1 60%;height:32px;box-sizing:border-box;min-width:0;padding:0 9px;background:var(--pt-select-bg);color:var(--pt-select-text);border:1px solid var(--pt-border-strong);border-radius:10px;font-size:12px;cursor:pointer;box-shadow:inset 0 1px 0 var(--pt-highlight)}.pt-select:focus{outline:none;border-color:var(--pt-accent)}.pt-toolbar .pt-export-group{margin-left:auto}
+.pt-controls{display:flex;gap:4px;margin-bottom:7px;flex-wrap:nowrap;align-items:center}.pt-controls-scroll{display:flex;gap:3px;align-items:center;flex-wrap:nowrap;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}.pt-controls-scroll::-webkit-scrollbar{height:0}
+.pt-btn{height:32px;box-sizing:border-box;padding:0 7px;border:1px solid var(--pt-border);border-radius:9px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 var(--pt-highlight);transition:background .15s,border-color .15s,transform .12s}.pt-btn:active{transform:scale(.96)}
+.pt-btn-primary{background:var(--pt-btn-primary-bg);color:var(--pt-btn-primary-text);border-color:var(--pt-border-strong)}.pt-btn-primary:hover{background:var(--pt-btn-primary-hover)}.pt-btn-primary:disabled,.pt-btn-title:disabled,.pt-btn-stop:disabled{opacity:.4;cursor:not-allowed}
+.pt-btn-secondary,.pt-btn-title{background:var(--pt-btn-sec-bg);color:var(--pt-btn-sec-text);border-color:var(--pt-border-strong)}.pt-btn-secondary:hover,.pt-btn-title:hover{background:var(--pt-accent-soft)}
+.pt-btn-retr{background:var(--pt-btn-retr-bg);color:var(--pt-btn-retr-text)}.pt-btn-retr:hover{filter:brightness(1.05)}
+.pt-btn-stop{background:rgba(245,158,11,.08);color:var(--pt-warn);border-color:rgba(245,158,11,.24)}.pt-btn-stop:hover{background:rgba(245,158,11,.14)}
+.pt-btn-danger{width:32px;padding:0;background:rgba(239,68,68,.06);color:var(--pt-bad);border-color:rgba(239,68,68,.22)}.pt-btn-danger:hover{background:rgba(239,68,68,.12)}
+.pt-search{flex:0 0 116px;width:116px;height:32px;box-sizing:border-box;padding:0 8px;background:var(--pt-select-bg);color:var(--pt-select-text);border:1px solid var(--pt-border-strong);border-radius:10px;font-size:10px;outline:none}.pt-search:focus{border-color:var(--pt-accent);box-shadow:0 0 0 3px var(--pt-accent-soft)}
+
+/* Progress and info */
+.pt-progress-wrap{margin-bottom:7px;display:none}.pt-progress-wrap.visible{display:block}.pt-progress-bar-outer{height:4px;background:var(--pt-border);border-radius:99px;overflow:hidden;margin-bottom:4px}.pt-progress-bar-inner{height:100%;width:0%;background:var(--pt-accent);border-radius:inherit;transition:width .3s}.pt-progress-label{font-size:10px;color:var(--pt-text-dim)}
+.pt-select-row{display:flex;align-items:center;gap:6px;padding:5px 2px;margin-bottom:0;font-size:11px;color:var(--pt-text-dim);border-bottom:1px solid var(--pt-border)}.pt-info-chip,.pt-selected-chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700;white-space:nowrap}.pt-info-chip{background:var(--pt-accent-soft);color:var(--pt-accent-strong);border:1px solid var(--pt-border-strong)}.pt-selected-chip{background:var(--pt-accent-soft);color:var(--pt-accent-strong);border:1px solid var(--pt-border-strong)}.pt-selected-chip::before{content:"✓";margin-right:3px}
+
+/* Cards */
+.pt-block-list{display:flex;flex-direction:column;gap:6px;padding-top:6px}.pt-block-item{position:relative;overflow:hidden;background:var(--pt-bg-item);border:1px solid var(--pt-border);border-radius:13px;box-shadow:0 8px 18px -16px var(--pt-shadow),inset 0 1px 0 var(--pt-highlight);transition:border-color .15s,transform .15s}.pt-block-item:hover{transform:translateY(-1px);border-color:var(--pt-border-strong)}.pt-block-item.selected{border-color:var(--pt-accent-strong);box-shadow:inset 3px 0 0 var(--pt-accent-strong),0 8px 18px -16px var(--pt-shadow)}
+.pt-block-header{display:flex;align-items:center;gap:6px;padding:8px 10px;cursor:pointer;-webkit-user-select:none; user-select:none}.pt-block-header:hover{background:var(--pt-accent-soft)}.pt-status-badge{font-size:9px;font-weight:800;padding:2px 6px;border-radius:99px;flex-shrink:0}.pt-status-on{background:var(--pt-accent-soft);color:var(--pt-ok);border:1px solid var(--pt-border-strong)}.pt-status-off{background:rgba(107,114,128,.10);color:var(--pt-text-dim);border:1px solid rgba(107,114,128,.18)}
+.pt-block-name{font-size:12px;font-weight:600;flex:1;color:var(--pt-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pt-block-item.selected .pt-block-name{color:var(--pt-accent-strong)}.pt-clip-badge{font-size:10px;flex-shrink:0;opacity:.6;color:var(--pt-text-dim)}.pt-clip-badge i{font-size:10px}.pt-token-count{font-size:10px;color:var(--pt-text-dim);flex-shrink:0;font-variant-numeric:tabular-nums;min-width:30px;text-align:right;padding:2px 6px;border:1px solid var(--pt-border);border-radius:99px}.pt-block-chevron{font-size:9px;color:var(--pt-text-dim);transition:transform .2s;flex-shrink:0}.pt-block-item.expanded .pt-block-chevron{transform:rotate(90deg)}.pt-checkbox{width:13px;height:13px;accent-color:var(--pt-accent-strong);cursor:pointer;flex-shrink:0}
+.pt-block-body{display:none;padding:8px 10px;border-top:1px solid var(--pt-border)}.pt-block-item.expanded .pt-block-body{display:block}.pt-block-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:10px;line-height:1.4;opacity:.75;color:var(--pt-text-dim);margin:0 0 6px}.pt-meta-sep{opacity:.4;margin:0 3px}
+.pt-original-label,.pt-translated-label{font-size:10px;font-weight:700;margin-bottom:3px;letter-spacing:.3px}.pt-original-label{color:var(--pt-text-dim)}.pt-translated-label{color:var(--pt-accent-strong);margin-top:8px;display:flex;align-items:center;gap:6px}.pt-original-text{font-size:var(--pt-original-size,11px);color:var(--pt-content-text);line-height:1.6;white-space:pre-wrap;word-break:break-word;padding:7px 9px;background:var(--pt-content-bg);border-radius:9px;border:1px solid var(--pt-content-border);max-height:160px;overflow-y:auto}.pt-original-text::-webkit-scrollbar{width:3px}.pt-original-text::-webkit-scrollbar-thumb{background:var(--pt-border-strong);border-radius:2px}.pt-translated-text{font-size:var(--pt-translated-size,12px);color:var(--pt-trans-text);line-height:1.7;white-space:pre-wrap;word-break:break-word;background:var(--pt-trans-bg);padding:8px 10px;border-radius:9px;border:1px solid var(--pt-border);border-left:3px solid var(--pt-accent-strong)}.pt-no-trans{font-size:11px;color:var(--pt-text-dim)}
+.pt-edit-btn{width:19px;height:19px;box-sizing:border-box;border:1px solid var(--pt-border);background:var(--pt-bg-item);color:var(--pt-text-dim);border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:9px;padding:0;flex-shrink:0}.pt-edit-btn:hover{background:var(--pt-accent-soft);color:var(--pt-accent-strong);border-color:var(--pt-border-strong)}.pt-edit-btn:active{transform:scale(.92)}
+.pt-edit-form{margin-top:6px;display:flex;flex-direction:column;gap:4px}.pt-edit-label{font-size:9.5px;font-weight:700;letter-spacing:.3px;color:var(--pt-text-dim);margin-top:2px}.pt-edit-form input.text_pole{width:100%;box-sizing:border-box;font-size:11px;padding:6px 8px}.pt-edit-form textarea.text_pole{width:100%;box-sizing:border-box;font-size:11px;line-height:1.55;resize:vertical}.pt-edit-actions{display:flex;gap:6px;margin-top:2px}.pt-edit-actions .pt-btn{flex:1;font-size:11px;height:30px}
+.pt-highlight{background:var(--pt-mark-bg);color:var(--pt-mark-text);border-radius:3px;padding:0 2px}@keyframes pt-pulse{0%,100%{opacity:1}50%{opacity:.35}}.pt-translating{font-size:11px;color:var(--pt-accent-strong);animation:pt-pulse 1.1s infinite}
+
+/* Footer / empty */
+#pt-statusbar{padding:7px 14px;background:var(--pt-header-bg);border-top:1px solid var(--pt-border);font-size:11px;color:var(--pt-text-dim);flex-shrink:0;display:flex;align-items:center}.pt-status-dot{width:7px;height:7px;border-radius:50%;background:var(--pt-ok);flex-shrink:0;box-shadow:none}.pt-status-dot.busy{background:var(--pt-warn);animation:pt-pulse .8s infinite}.pt-empty{text-align:center;padding:28px 16px;color:var(--pt-text-dim)}.pt-empty-icon{font-size:28px;margin-bottom:7px}.pt-empty p{font-size:12px;margin:0;line-height:1.7}
+
+/* Export + eye */
+.pt-export-group{display:inline-flex;gap:4px;margin-left:auto;align-items:center}.pt-btn-icon{width:32px;height:32px;box-sizing:border-box;border:1px solid var(--pt-border);background:var(--pt-bg-item);color:var(--pt-text);border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:0;box-shadow:inset 0 1px 0 var(--pt-highlight)}.pt-btn-icon:hover{background:var(--pt-accent-soft);color:var(--pt-accent-strong);border-color:var(--pt-border-strong)}.pt-btn-icon:active{transform:scale(.92)}.pt-btn-eye{width:36px;min-width:36px;height:32px;margin-left:1px;font-size:14px}.pt-btn-icon.pt-eye-on{background:var(--pt-btn-primary-bg);color:var(--pt-btn-primary-text);border-color:var(--pt-accent)}
+
+/* Choice modal */
+.pt-choice-backdrop{position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;box-sizing:border-box;padding:12px;border:0;overflow:auto;z-index:10001;background:var(--pt-overlay);display:flex;align-items:center;justify-content:center;animation:pt-fade-in .15s ease-out}@keyframes pt-fade-in{from{opacity:0}to{opacity:1}}.pt-choice-box{background:var(--pt-bg-alt);color:var(--pt-text);border:1px solid var(--pt-highlight);border-radius:16px;padding:17px 19px;min-width:240px;max-width:320px;box-shadow:0 18px 48px -18px var(--pt-shadow),inset 0 1px 0 var(--pt-highlight);}.pt-choice-title{font-size:13px;font-weight:700;margin-bottom:12px;text-align:center;color:var(--pt-text)}.pt-choice-btns{display:flex;flex-direction:column;gap:6px}.pt-choice-btns button{width:100%;padding:9px 12px;border-radius:9px;border:1px solid var(--pt-border);background:var(--pt-bg-item);color:var(--pt-text);cursor:pointer;font-size:12px}.pt-choice-btns button:hover{background:var(--pt-accent-soft);color:var(--pt-accent-strong);border-color:var(--pt-border-strong)}.pt-choice-cancel{margin-top:10px;text-align:center}.pt-choice-cancel button{background:transparent;border:0;color:var(--pt-text-dim);cursor:pointer;font-size:11px;padding:4px 12px}.pt-choice-cancel button:hover{color:var(--pt-text)}
+
+@media(max-width:500px){#pt-panel{top:0;right:0;width:100vw;height:100vh;border-radius:0;border-width:0}.pt-search{flex-basis:108px;width:108px}.pt-btn{padding:0 6px;font-size:9.5px}.pt-controls-scroll{gap:2px}}
+@media(prefers-reduced-motion:reduce){#pt-panel,#pt-panel *{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* Status bar: model name (read from settings, informational only) */
+.pt-status-model{
+    font-size:10px;color:var(--pt-text-dim);opacity:.85;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+    font-variant-numeric:tabular-nums;
+}
+
+/* Searchable source picker (replaces the plain <select> visually; the native
+   select stays in the DOM as the value holder, so every other code path that
+   reads sel.value / sel.options keeps working unchanged). */
+.pt-combo-native{display:none!important}
+.pt-combo{position:relative;flex:0 1 100%;min-width:0}
+.pt-combo-input{
+  width:100%;height:32px;box-sizing:border-box;padding:0 26px 0 9px !important;
+  background:var(--pt-select-bg) !important;color:var(--pt-select-text) !important;
+  border:1px solid var(--pt-border-strong) !important;border-radius:10px;
+  font-size:12px;cursor:pointer;outline:none;
+  box-shadow:inset 0 1px 0 var(--pt-highlight) !important;
+  text-overflow:ellipsis;
+}
+.pt-combo-input::placeholder{color:var(--pt-text-dim);opacity:.8}
+.pt-combo-input:focus{border-color:var(--pt-accent);box-shadow:0 0 0 3px var(--pt-accent-soft)}
+.pt-combo-caret{
+  position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  font-size:10px;color:var(--pt-text-dim);pointer-events:auto;cursor:pointer;
+}
+.pt-combo.open .pt-combo-caret{transform:translateY(-50%) rotate(180deg)}
+.pt-combo-list{
+  display:none;position:absolute;z-index:10002;top:calc(100% + 4px);left:0;right:0;
+  max-height:244px;overflow-y:auto;padding:4px;
+  background:var(--pt-bg-alt);border:1px solid var(--pt-border-strong);border-radius:11px;
+  box-shadow:0 14px 34px -14px var(--pt-shadow),inset 0 1px 0 var(--pt-highlight);
+  scrollbar-width:thin;scrollbar-color:var(--pt-border-strong) transparent;
+}
+.pt-combo-list::-webkit-scrollbar{width:5px}
+.pt-combo-list::-webkit-scrollbar-thumb{background:var(--pt-border-strong);border-radius:99px}
+.pt-combo.open .pt-combo-list{display:block}
+.pt-combo-item{
+  padding:7px 9px;border-radius:8px;font-size:11.5px;line-height:1.4;color:var(--pt-text);
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pt-combo-item:hover,.pt-combo-item.active{background:var(--pt-accent-soft);color:var(--pt-accent-strong)}
+.pt-combo-item.current{font-weight:700;color:var(--pt-accent-strong)}
+.pt-combo-item.current::before{content:"✓ ";font-size:10px}
+.pt-combo-empty{padding:10px 9px;font-size:11px;color:var(--pt-text-dim);text-align:center}
+
+/* Blue Lemonade personal preview 1.0.0 — modified 2026-09-24. */
+#pt-panel[data-pt-theme="lemonade"],.pt-extension-settings {
+ --pt-bg:var(--salty-surface,#172434);--pt-bg-alt:var(--salty-surface,#203248);--pt-bg-item:var(--salty-surface,#203248);
+ --pt-text:var(--salty-text,#e0ebfa);--pt-text-dim:var(--salty-muted,#a7bdd8);
+ --pt-accent:var(--salty-accent,#93c9ff);--pt-accent-strong:var(--salty-accent-ink,var(--salty-accent,#93c9ff));--pt-accent-ink:var(--salty-accent-ink,var(--pt-accent));--pt-accent-soft:color-mix(in srgb,var(--pt-accent) 13%,transparent);
+ --pt-border:color-mix(in srgb,var(--pt-text) 12%,transparent);--pt-border-strong:color-mix(in srgb,var(--pt-accent) 32%,transparent);--pt-highlight:transparent;
+ --pt-select-bg:var(--pt-bg-alt);--pt-select-text:var(--pt-text);--pt-content-bg:var(--pt-bg-alt);--pt-content-border:var(--pt-border);--pt-content-text:var(--pt-text);
+ --pt-trans-bg:var(--pt-accent-soft);--pt-trans-text:var(--pt-text);--pt-btn-primary-bg:var(--pt-accent);--pt-btn-primary-hover:var(--pt-accent);--pt-btn-primary-text:var(--salty-on-accent,#10263f);
+ --pt-btn-sec-bg:var(--pt-bg-alt);--pt-btn-sec-text:var(--pt-text);--pt-btn-retr-bg:var(--pt-accent-soft);--pt-btn-retr-text:var(--pt-accent);
+ --pt-header-bg:var(--pt-bg);--pt-mark-bg:#efda78;--pt-mark-text:#342700;--pt-shadow:#020a184d;--pt-overlay:#07111db8;--pt-ok:#75cead;--pt-warn:#e9c578;--pt-bad:#ef9ba5;
+}
+#pt-panel{width:min(680px,calc(100vw - 24px));height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);top:12px;right:12px;border-radius:22px;font-family:inherit;font-size:14px;background:var(--pt-bg)}
+#pt-panel *{box-sizing:border-box}
+#pt-panel [hidden]{display:none!important}
+#pt-panel-header{padding:10px 16px;border-bottom:0;gap:6px}
+#pt-panel-header h3{font-size:18px;line-height:1.4}
+#pt-panel-header h3::before{display:none}
+#pt-panel-close,#pt-panel-refresh{width:44px;height:44px;font-size:22px;border:0;background:var(--pt-bg-alt);flex:none}
+#pt-tabs{margin:0 12px 6px;padding:4px;border:0;background:var(--pt-bg-alt);gap:3px}
+#pt-tabs .pt-tab{min-height:42px;font-size:13px;line-height:1.3;white-space:normal}
+#pt-tabs .pt-tab.active{background:var(--pt-accent-soft);color:var(--pt-accent);box-shadow:none}
+#pt-panel-content{min-height:0}
+#pt-panel .pt-page-scroll{padding:12px 16px 20px;overscroll-behavior:contain;scrollbar-gutter:stable}
+.pt-bl-intro{padding:14px 16px;background:var(--pt-accent-soft);border-radius:14px;margin-bottom:14px}
+.pt-bl-intro h4{color:var(--pt-text);font-size:15px;margin:0 0 8px}.pt-bl-intro p{color:var(--pt-text-dim);font-size:13px;line-height:1.75;margin:0}
+.pt-bl-no-help .pt-bl-help,.pt-extension-settings.pt-bl-no-help .inline-drawer-content>small{display:none!important}
+#pt-panel .pt-page-fixed{padding:6px 16px 0;max-height:46%;overflow-y:auto;overflow-x:hidden}
+#pt-panel .pt-toolbar{gap:8px;align-items:center}
+#pt-panel .pt-combo{flex:1 1 180px;min-width:0}
+#pt-panel .pt-combo-input{height:42px;font-size:14px}
+#pt-panel .pt-export-group{display:flex;gap:4px;flex-wrap:wrap;margin-left:0;width:100%}
+#pt-panel .pt-btn,#pt-panel .pt-btn-icon{height:40px;min-width:40px;font-size:13px;border-radius:10px;box-shadow:none}
+#pt-panel .pt-btn{padding:0 10px}
+#pt-panel .pt-bl-apply{width:auto;gap:6px;padding:0 12px;color:var(--pt-warn);border-color:var(--pt-border-strong)}
+#pt-panel .pt-bl-apply span{font-size:12px}
+#pt-panel .pt-controls{flex-wrap:wrap;gap:8px}
+#pt-panel .pt-controls-scroll{flex-wrap:wrap;overflow:visible}
+#pt-panel .pt-search{min-height:40px;font-size:14px;flex:1 1 100%;width:100%;min-width:0}
+#pt-panel .pt-block-header{min-height:44px}
+#pt-panel .pt-block-name{font-size:14px;line-height:1.6}
+#pt-panel .pt-checkbox{width:20px;height:20px;flex:none}
+#pt-panel #pt-statusbar{font-size:12px;padding:10px 16px;flex:none;min-height:36px}
+@media(max-width:480px){#pt-panel{top:6px;right:6px;width:calc(100vw - 12px);height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);border-radius:16px}#pt-panel-header{padding:7px 10px}#pt-panel-header h3{font-size:16px}#pt-tabs{margin:0 8px 4px}#pt-tabs .pt-tab{font-size:12px}#pt-panel .pt-page-scroll{padding:10px 12px 18px}#pt-panel .pt-page-fixed{padding:4px 10px 0}}
+@media(prefers-reduced-motion:reduce){#pt-panel,#pt-panel *{transition:none!important;animation:none!important}}
+
+/* 1.1.0: tabbed settings and version-button help. Scoped text controls avoid
+   host menu_button icon/font/width rules that broke the first-use label. */
+#pt-panel,.pt-help-dialog {
+ --pt-bg:var(--salty-surface,#f5f8fd);--pt-bg-alt:var(--salty-raised,#eaf1f9);
+ --pt-text:var(--salty-text,#23344b);--pt-text-dim:var(--salty-muted,#5d7089);
+ --pt-accent:var(--salty-accent,#3975b8);--pt-border:var(--salty-line,#cdd9e8);
+ --pt-accent-soft:color-mix(in srgb,var(--pt-accent) 12%,transparent);
+ font-family:var(--mainFontFamily,system-ui,sans-serif);color:var(--pt-text);
+}
+.pt-help-dialog{--pt-accent-ink:var(--salty-accent-ink,var(--pt-accent))}
+#pt-panel{box-shadow:0 16px 70px #081a3a35;border:1px solid var(--pt-border)}
+#pt-panel-header h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-align:left}
+#pt-panel .pt-version {
+ display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto!important;
+ font:600 12px/1.4 var(--mainFontFamily,system-ui,sans-serif)!important;
+ width:auto!important;min-width:54px;max-width:none!important;height:auto!important;min-height:32px;
+ padding:5px 9px!important;border:1px solid var(--pt-border,#cdd9e8);border-radius:99px;
+ background:var(--pt-accent-soft,#eaf1f9);color:var(--pt-accent-ink,var(--pt-accent,#3975b8));cursor:pointer;
+ white-space:nowrap!important;writing-mode:horizontal-tb!important;word-break:keep-all!important;
+}
+#pt-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));flex:none;border-radius:13px}
+#pt-tabs .pt-tab{font-family:inherit;font-weight:600;min-width:0;white-space:nowrap;padding:8px 2px}
+#pt-panel .pt-page{min-height:0;overflow:hidden}
+#pt-page-settings.active{display:flex;flex-direction:column}
+#pt-settings-form{display:flex;flex-direction:column;min-height:0;height:100%;width:100%;overflow:hidden}
+#pt-panel .pt-settings-nav,.pt-help-dialog nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 12px;flex:none;border-bottom:1px solid var(--pt-border)}
+#pt-panel .pt-settings-nav button,.pt-help-dialog nav button{font:500 13px/1.4 var(--mainFontFamily,system-ui,sans-serif);min-width:0;min-height:42px;padding:6px 4px;background:transparent;color:var(--pt-text-dim);border:0;border-radius:9px;cursor:pointer;white-space:normal;word-break:keep-all}
+#pt-panel .pt-settings-nav button[aria-selected="true"],.pt-help-dialog nav button[aria-selected="true"]{background:var(--pt-accent-soft);color:var(--pt-accent-ink,var(--pt-accent));font-weight:700}
+#pt-panel .pt-settings-scroll{overflow:auto;min-height:0;padding:14px;overscroll-behavior:contain}
+#pt-panel .pt-card{padding:16px;margin:0 0 12px;border:1px solid var(--pt-border);border-radius:16px;background:var(--pt-bg)}
+#pt-panel .pt-card h4{margin:0 0 14px;font-size:15px;line-height:1.5;text-align:left;color:var(--pt-text)}
+#pt-panel .pt-field{display:flex;flex-direction:column;gap:7px;margin:0 0 16px;min-width:0}
+#pt-panel .pt-field>label{font-size:13px;font-weight:600;line-height:1.6;color:var(--pt-text);text-align:left}
+#pt-panel .pt-field>label span{float:right;font-weight:400;color:var(--pt-text-dim)}
+#pt-settings-form input:not([type="checkbox"]):not([type="range"]),#pt-settings-form select,#pt-settings-form textarea {
+ width:100%;max-width:100%;min-width:0;min-height:42px;margin:0;padding:10px 12px;border:1px solid var(--pt-border);
+ border-radius:10px;background:var(--pt-bg-alt);color:var(--pt-text);font:400 14px/1.5 var(--mainFontFamily,system-ui,sans-serif);box-sizing:border-box;
+}
+#pt-settings-form input[type="range"]{width:100%;min-height:28px;accent-color:var(--pt-accent)}
+#pt-settings-form input[type="checkbox"],.pt-help-dialog input[type="checkbox"]{width:19px;height:19px;flex:0 0 19px;accent-color:var(--pt-accent)}
+.pt-check{display:flex;align-items:center;gap:10px;margin:10px 0;min-height:36px;font-size:13px;line-height:1.6;text-align:left}
+#pt-panel .pt-bl-help{font-size:13px;line-height:1.8;color:var(--pt-text-dim);margin:4px 0 8px;word-break:keep-all;overflow-wrap:anywhere}
+#pt-panel .pt-param-row{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;margin-bottom:14px;align-items:center}
+#pt-panel .pt-param-label{grid-column:1/-1;text-align:left;width:auto;font-size:13px;font-weight:600}
+#pt-panel .pt-param-slider{min-width:0;width:100%}
+#pt-panel .pt-param-num{width:92px;max-width:100%}
+.pt-ui-button {
+ display:inline-flex!important;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;
+ font:500 13px/1.5 var(--mainFontFamily,system-ui,sans-serif)!important;
+ min-height:42px;width:auto;max-width:100%;padding:9px 14px;border:1px solid var(--pt-border,#cdd9e8);
+ border-radius:10px;background:var(--pt-bg-alt,#eaf1f9);color:var(--pt-text,#23344b);cursor:pointer;
+ white-space:normal;word-break:keep-all;writing-mode:horizontal-tb;
+}
+#pt-panel button:focus-visible,.pt-help-dialog button:focus-visible,.pt-help-dialog summary:focus-visible{outline:2px solid var(--pt-accent);outline-offset:2px}
+#pt-panel [role="status"]{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+#pt-panel .pt-bl-intro{padding:10px 12px;margin-bottom:12px;border:1px solid var(--pt-border);background:var(--pt-accent-soft)}
+#pt-panel .pt-bl-intro summary{cursor:pointer;font-size:13px;font-weight:600;line-height:1.7}
+.pt-help-dialog{margin:auto;width:min(680px,calc(100vw - 24px));max-width:calc(100vw - 24px);height:min(760px,calc(100dvh - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--pt-border);border-radius:20px;background:var(--pt-bg);overflow:hidden;box-sizing:border-box}
+.pt-help-dialog[open]{display:flex;flex-direction:column}
+.pt-help-dialog::backdrop{background:#07152999;-webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px)}
+.pt-help-dialog *{box-sizing:border-box}
+.pt-help-dialog [hidden]{display:none!important}
+.pt-help-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 18px;flex:none}
+.pt-help-dialog header small{font:600 10px/1.5 var(--mainFontFamily,system-ui,sans-serif);letter-spacing:.08em;color:var(--pt-accent)}
+.pt-help-dialog h2{font:700 19px/1.5 var(--mainFontFamily,system-ui,sans-serif);margin:3px 0 0;color:var(--pt-text)}
+.pt-help-dialog header button{flex:0 0 40px;width:40px;height:40px;border:0;background:transparent;color:var(--pt-text);font:400 26px/1 system-ui;cursor:pointer}
+.pt-help-body{flex:1;min-height:0;overflow:auto;padding:16px 18px;overscroll-behavior:contain;font:400 14px/1.85 var(--mainFontFamily,system-ui,sans-serif);word-break:keep-all;overflow-wrap:anywhere}
+.pt-help-body .pt-help-lead{margin:0 0 16px;color:var(--pt-text-dim)}
+.pt-help-chapter{border:1px solid var(--pt-border);border-radius:13px;margin:0 0 10px;overflow:hidden}
+.pt-help-chapter summary{font:600 14px/1.7 var(--mainFontFamily,system-ui,sans-serif);padding:13px;cursor:pointer;color:var(--pt-text);text-align:left}
+.pt-help-chapter[open] summary{background:var(--pt-accent-soft)}
+.pt-help-chapter>div{padding:4px 14px 14px;color:var(--pt-text-dim)}
+.pt-help-chapter p{margin:10px 0}.pt-help-chapter ol{padding-left:22px;margin:12px 0}.pt-help-chapter li{margin-bottom:12px}.pt-help-chapter dl{margin:0}.pt-help-chapter dt{font-weight:700;margin-top:14px;color:var(--pt-text)}.pt-help-chapter dd{margin:4px 0 12px}.pt-help-chapter a{color:var(--pt-accent);text-decoration:underline}.pt-help-chapter code{white-space:normal;overflow-wrap:anywhere}
+.pt-help-dialog footer{padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;flex:none;border-top:1px solid var(--pt-border)}
+@media(max-width:480px){#pt-panel-header h3{font-size:16px;gap:6px}#pt-panel .pt-settings-scroll{padding:10px}#pt-panel .pt-card{padding:13px}.pt-help-dialog h2{font-size:16px}.pt-help-dialog>header{padding:12px}.pt-help-dialog nav{padding:6px;gap:2px}.pt-help-dialog nav button{font-size:12px}.pt-help-body{padding:12px}.pt-help-dialog footer{padding:8px 12px;gap:4px}.pt-help-dialog footer .pt-ui-button{width:100%}}
+
+#pt-page-regex.active{display:flex;flex-direction:column;min-height:0;padding:12px;gap:12px;overflow:hidden}
+#pt-page-regex .pt-regex-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:none}
+#pt-page-regex .pt-regex-toolbar button{font-size:12px;padding:8px 10px;min-height:44px}
+#pt-page-regex p{margin:0;font-size:12px;line-height:1.6}
+#pt-page-regex .pt-regex-list{overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:10px}
+#pt-page-regex .pt-regex-row{padding:12px;border:1px solid var(--pt-border);border-radius:10px;display:grid;gap:10px;flex:none}
+#pt-page-regex .pt-regex-row span{overflow-wrap:anywhere;min-width:0;font-size:13px}
+#pt-page-regex .pt-regex-row input[type=text]{width:100%;min-width:0;min-height:44px;font:inherit;font-size:13px}
+
+#pt-page-localization.active{display:flex;flex-direction:column;gap:14px;overflow:auto;padding:14px;min-height:0}
+#pt-page-localization .pt-card{margin-bottom:10px}#pt-page-localization p{font-size:13px;line-height:1.65}
+#pt-page-localization textarea{min-height:220px;width:100%;font-size:12px}
+#pt-tabs{overflow-x:auto}#pt-tabs .pt-tab{min-width:48px}
+@media(max-width:350px){#pt-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}#pt-tabs .pt-tab{min-height:38px}}
+
+.pt-extension-settings .pt-drawer-version{display:inline-block;vertical-align:middle;margin-left:6px;padding:1px 8px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:99px;font-size:11px;font-weight:400;line-height:1.5;background:color-mix(in srgb,currentColor 5%,transparent);color:var(--salty-muted,var(--SmartThemeBodyColor));cursor:pointer}.pt-extension-settings .pt-drawer-version:focus-visible{outline:2px solid var(--salty-accent,#70a6df);outline-offset:2px}
+
+/* The extension drawer owns the same controls used by detailed settings. */
+#pt-panel.pt-in-drawer{position:relative;inset:auto;transform:none;width:100%;max-width:none;height:auto;max-height:none;min-width:0;z-index:auto;margin:8px 0;box-shadow:none;border-radius:12px}
+#pt-panel.pt-in-drawer #pt-panel-header h3,#pt-panel.pt-in-drawer #pt-panel-close{display:none}
+#pt-panel.pt-in-drawer #pt-panel-header{justify-content:flex-end;padding:5px 10px}
+#pt-panel.pt-in-drawer #pt-panel-content,#pt-panel.pt-in-drawer .pt-page{height:auto;overflow:visible;flex:none}
+#pt-panel.pt-in-drawer .pt-page-scroll{flex:none;max-height:65vh;overflow-y:auto}
+#pt-panel.pt-in-drawer .pt-settings-scroll{overflow:visible;max-height:none}
+#pt-drawer-host{min-width:0;width:100%}
+
+/* 2026-09-24: readable settings layout, shared by drawer and floating view. */
+#pt-panel{container-type:inline-size;font-size:14px;line-height:1.65;border-radius:16px;--pt-border:color-mix(in srgb,var(--pt-text) 13%,transparent)}
+#pt-panel.pt-in-drawer{border:0;border-radius:0;background:transparent;margin:8px 0 0}
+#pt-panel #pt-panel-header{padding:12px 16px;gap:12px}
+#pt-panel.pt-in-drawer #pt-panel-header{padding:0 4px 8px}
+#pt-panel #pt-panel-refresh{width:auto;height:36px;padding:6px 10px;display:flex;align-items:center;gap:7px;font-family:inherit;font-size:12px;font-weight:500;line-height:1.5;border:1px solid var(--pt-border);border-radius:8px;background:transparent}
+#pt-panel #pt-panel-refresh i{font-size:14px}
+#pt-panel #pt-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 12px 12px;padding:5px;border:0;border-radius:12px;background:color-mix(in srgb,var(--pt-text) 5%,transparent);overflow:visible}
+#pt-panel #pt-tabs .pt-tab{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;min-width:0;padding:8px 6px;font-size:14px;font-weight:500;white-space:normal;line-height:1.4;border-radius:8px;color:var(--pt-text-dim)}
+#pt-panel #pt-tabs .pt-tab.active{background:var(--pt-accent-soft);color:var(--pt-text);font-weight:700;box-shadow:none}
+#pt-panel #pt-tabs .pt-tab i{color:var(--pt-accent);font-size:13px}
+#pt-panel .pt-settings-nav{margin:0 12px;padding:0 0 8px;gap:4px;border-bottom:1px solid var(--pt-border)}
+#pt-panel .pt-settings-nav button{font-size:13px;min-height:40px}
+#pt-panel .pt-settings-scroll{padding:16px 12px}
+#pt-panel .pt-card{padding:16px;margin:0 0 16px;border:0;border-radius:12px;background:color-mix(in srgb,var(--pt-text) 4%,var(--pt-bg));box-shadow:none}
+#pt-panel .pt-card h4{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-size:15px;line-height:1.5;font-weight:700}
+#pt-panel .pt-card h4::before{content:'';width:3px;height:16px;border-radius:3px;background:var(--pt-accent);flex:none}
+#pt-panel .pt-field{gap:6px;margin-bottom:18px}
+#pt-panel .pt-field:last-child{margin-bottom:0}
+#pt-panel .pt-bl-help{font-size:13px;line-height:1.8;color:color-mix(in srgb,var(--pt-text) 78%,var(--pt-bg));margin:6px 0 12px}
+#pt-panel .pt-check{gap:10px;min-height:40px;margin:4px 0;font-size:14px;line-height:1.6}
+#pt-panel .pt-check input[type=checkbox],#pt-panel .pt-checkbox{width:18px;height:18px;flex:0 0 18px}
+#pt-panel .pt-localization-list{display:grid;gap:12px}
+#pt-panel .pt-localization-list .pt-card{margin:0}
+#pt-panel .pt-localization-list .pt-check{font-weight:650}
+#pt-panel .pt-localization-list small{display:inline-block;font-size:12px;color:var(--pt-accent-ink,var(--pt-accent));padding:2px 8px;background:var(--pt-accent-soft);border-radius:6px}
+#pt-panel #pt-params-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#pt-panel #pt-params-wrap .pt-param-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0;min-width:0;padding:12px 10px;background:var(--pt-bg);border-radius:10px;border:1px solid var(--pt-border)}
+#pt-panel #pt-params-wrap .pt-param-label{grid-column:auto;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#pt-panel #pt-params-wrap .pt-param-num{grid-row:2;width:100%;min-width:0;min-height:38px;padding:7px 9px;font-size:14px;font-variant-numeric:tabular-nums}
+#pt-panel #pt-params-wrap .pt-param-slider{grid-row:3;margin:0;min-height:28px;width:100%;min-width:0}
+#pt-panel #pt-params-reset{grid-column:1/-1;min-height:38px;margin:0;font-size:13px!important;background:transparent}
+#pt-panel .pt-page-fixed{padding:4px 12px 0}
+#pt-panel .pt-page-scroll{padding:12px}
+#pt-panel .pt-toolbar{gap:8px;margin-bottom:12px}
+#pt-panel .pt-select,#pt-panel .pt-combo-input{min-height:42px;font-size:14px}
+#pt-panel .pt-combo{flex:1 1 100%;min-width:0}
+#pt-panel .pt-combo-item{font-size:14px;padding:10px;white-space:normal}
+#pt-panel .pt-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#pt-panel .pt-controls-scroll{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;overflow:visible}
+#pt-panel .pt-btn{min-height:40px;height:auto;padding:9px 12px;font-size:13px;font-weight:600;border-radius:9px;box-shadow:none;white-space:normal}
+#pt-panel .pt-btn-danger{min-width:40px;width:auto}
+#pt-panel .pt-search{flex:1 1 100%;width:100%;height:42px;font-size:14px;padding:10px 12px}
+#pt-panel .pt-select-row{flex-wrap:wrap;gap:8px;font-size:13px;padding:10px 0}
+#pt-panel .pt-info-chip,#pt-panel .pt-selected-chip{font-size:12px;font-weight:500}
+#pt-panel .pt-block-list{gap:12px}
+#pt-panel .pt-block-item{box-shadow:none;border-radius:12px}
+#pt-panel .pt-block-item:hover{transform:none}
+#pt-panel .pt-block-header{gap:10px;padding:13px 12px;flex-wrap:wrap}
+#pt-panel .pt-block-name{font-size:14px;white-space:normal;overflow-wrap:anywhere;line-height:1.6;min-width:100px}
+#pt-panel .pt-block-body{padding:14px}
+#pt-panel .pt-block-meta,#pt-panel .pt-token-count,#pt-panel .pt-status-badge{font-size:12px;opacity:1}
+#pt-panel .pt-original-label,#pt-panel .pt-translated-label{font-size:13px;margin-bottom:8px}
+#pt-panel .pt-original-text,#pt-panel .pt-translated-text{line-height:1.85;padding:12px;max-height:320px}
+/* 5.4.9: 번역문 칸도 원문 칸처럼 넘치면 칸 안에서 굴린다 — 높이 320px 만 막고 overflow 가 없어서(4.9.9부터)
+   긴 번역이 칸 밖으로 넘치고 카드 테두리에 잘려 끝까지 못 읽었다 */
+#pt-panel .pt-translated-text{overflow-y:auto}
+.pt-translated-text::-webkit-scrollbar{width:3px}.pt-translated-text::-webkit-scrollbar-thumb{background:var(--pt-border-strong);border-radius:2px}
+#pt-panel .pt-edit-btn{width:32px;height:32px;font-size:12px}
+#pt-panel #pt-page-regex{gap:16px;padding:12px}
+#pt-panel .pt-regex-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#pt-panel .pt-regex-toolbar .pt-check{grid-column:1/-1}
+#pt-panel .pt-regex-toolbar button{font-size:13px;min-height:44px;line-height:1.5}
+#pt-panel .pt-regex-row{padding:14px;border-radius:12px;background:color-mix(in srgb,var(--pt-text) 4%,var(--pt-bg));border:0}
+#pt-panel .pt-regex-row span,#pt-panel .pt-regex-row input[type=text]{font-size:14px}
+#pt-panel #pt-statusbar{padding:10px 14px;font-size:12px;border-top:1px solid var(--pt-border)}
+@container (min-width:560px){#pt-panel #pt-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}#pt-panel .pt-localization-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Drawer-wide caption rules must not shrink panel section headings. */
+body.salty #pt-panel .pt-card h4{font-size:15px!important;color:var(--pt-text)!important}
+#pt-panel .pt-field>label{font-size:14px}
+#pt-panel .pt-ui-button{font-size:13px;line-height:1.5;min-height:42px;border-radius:9px}
+#pt-panel p:empty{display:none}
+
+#pt-panel .pt-export-group{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+#pt-panel .pt-export-group .pt-btn-icon{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-height:40px;height:auto;padding:8px 10px;font-size:12px;line-height:1.5}
+
+/* Compact rows: hiding descriptions must also remove their layout space. */
+#pt-panel #pt-page-localization{padding:8px 10px;gap:10px}
+#pt-panel .pt-localization-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--pt-border);border-radius:9px;overflow:hidden}
+#pt-panel .pt-localization-list .pt-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:5px 10px;margin:0;border-radius:0;border:0;border-bottom:1px solid var(--pt-border);background:transparent;min-height:46px}
+#pt-panel .pt-localization-list .pt-card:last-child{border-bottom:0}
+#pt-panel .pt-localization-list .pt-check{grid-column:1;grid-row:1;min-height:36px;margin:0;font-size:13px;gap:8px}
+#pt-panel .pt-localization-list small{grid-column:2;grid-row:1;font-size:11px;padding:1px 6px;white-space:nowrap}
+#pt-panel .pt-localization-list .pt-bl-help{grid-column:1/-1;margin:0 0 6px;padding-left:26px;font-size:12px;line-height:1.65}
+#pt-panel #pt-tabs{margin:0 10px 8px;padding:3px;gap:2px;border-radius:9px}
+#pt-panel #pt-tabs .pt-tab{min-height:36px;padding:6px 3px;gap:5px;font-size:13px}
+#pt-panel.pt-in-drawer #pt-panel-header{background:transparent;box-shadow:none;border:0;padding:0 10px 6px;min-height:0}
+#pt-panel #pt-panel-refresh{height:30px;min-height:30px;padding:3px 8px;font-size:12px;background:transparent;box-shadow:none}
+#pt-panel .pt-page-fixed{padding:0 10px;max-height:none}
+#pt-panel .pt-toolbar{gap:6px;margin-bottom:8px;align-items:start}
+#pt-panel .pt-combo{flex:1 1 0;min-width:0}
+#pt-panel .pt-combo-input{height:38px;min-height:38px;font-size:13px}
+#pt-panel .pt-toolbar>.pt-btn{flex:0 0 auto;min-height:38px;padding:6px 10px}
+#pt-panel .pt-export-group{flex:1 1 100%;width:100%;gap:6px;align-items:start}
+#pt-panel .pt-export-group>.pt-btn-icon{min-height:34px;height:34px;padding:5px 9px;font-size:12px}
+#pt-panel .pt-more-actions{flex:1;min-width:0;text-align:right;border:0;background:none;padding:0;margin:0}
+#pt-panel .pt-more-actions>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;min-height:34px;--bl-pt-nudge:var(--bl-text-nudge,0px);padding:calc(5px + var(--bl-pt-nudge)) 9px calc(5px - var(--bl-pt-nudge));border:1px solid var(--pt-border);border-radius:8px;font-size:12px;box-sizing:border-box} /* 5.6.4 세로 중앙: 테마 5.5.3 반행간 보정 (위 +n · 아래 −n, 높이 그대로) */
+/* 5.6.4 보정은 글자 줄 상자의 반행간 몫이라 옆 아이콘(Font Awesome)은 원래 자리가 맞다 — 같은 n 만큼 되돌려 아이콘은 예전 그대로.
+   --bl-pt-nudge 를 길이로 등록해 단추에서 px 로 계산된 값을 아이콘이 물려받는다 (아이콘의 1em · 1lh 로 다시 재면 다른 값이 된다) */
+@property --bl-pt-nudge { syntax:'<length>'; inherits:true; initial-value:0px; }
+#pt-panel :is(#pt-tabs .pt-tab, .pt-more-actions>summary) > i { position:relative; top:calc(-1 * var(--bl-pt-nudge, 0px)); }
+#pt-panel .pt-more-actions>summary::-webkit-details-marker{display:none}
+#pt-panel .pt-more-actions-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-top:6px}
+#pt-panel .pt-more-actions-body .pt-btn-icon{width:100%;min-height:34px;padding:5px 7px}
+#pt-panel .pt-page-scroll{padding:8px 10px}
+
+#pt-panel .pt-empty{padding:12px 8px}
+#pt-panel .pt-empty-icon:empty{display:none}
+
+/* Match UI controls to the selected theme typography. Original/translated text
+   keeps its independent size settings. */
+body.salty #pt-panel {
+ font-size:var(--salty-ui-size,var(--bl-ts-ui,15px));
+ font-family:var(--salty-font-ui,inherit); font-weight:var(--salty-ui-weight,normal);
+ letter-spacing:var(--bl-settings-tracking,normal); border-radius:var(--bl-r-lg,16px);
+}
+body.salty #pt-panel[data-pt-theme="lemonade"],body.salty .pt-extension-settings {
+ --pt-ok:var(--salty-accent-ink,var(--salty-accent));
+ --pt-warn:var(--bl-pop-ink,var(--salty-accent-ink)); --pt-bad:var(--bl-danger,var(--salty-danger));
+ --pt-shadow:transparent; --pt-overlay:var(--bl-scrim);
+}
+body.salty #pt-panel :is(.pt-btn,.pt-ui-button,.pt-tab,.pt-settings-nav button,.pt-more-actions>summary,
+ .pt-select,.pt-combo-input,.pt-combo-item,.pt-param-num,.pt-field>label,.pt-check,.pt-search,.pt-block-name) {
+ font-size:inherit; font-family:inherit; font-weight:inherit; letter-spacing:inherit;
+ line-height:1.45;
+}
+body.salty #pt-panel :is(.pt-btn,.pt-ui-button,.pt-search,.pt-combo-input,#pt-panel-refresh,.pt-export-group>.pt-btn-icon) {
+ height:auto; min-height:36px; padding:6px 10px; max-width:100%; white-space:normal;
+ border-radius:var(--bl-r-sm,8px);
+}
+body.salty #pt-panel #pt-panel-refresh { font-size:.85em; }
+body.salty #pt-panel .pt-card h4 { font-size:1em!important; font-weight:inherit; gap:10px; margin-bottom:10px; }
+body.salty #pt-panel :is(.pt-bl-help,.pt-param-label,.pt-block-meta,.pt-token-count,.pt-status-badge,
+ .pt-info-chip,.pt-selected-chip,.pt-original-label,.pt-translated-label,#pt-statusbar,.pt-localization-list small) { font-size:.85em; }
+body.salty #pt-panel #pt-params-reset { font-size:.85em!important; }
+body.salty #pt-panel :is(.pt-toolbar,.pt-controls,.pt-controls-scroll,.pt-select-row,.pt-export-group) { gap:8px 10px; flex-wrap:wrap; }
+body.salty #pt-panel #pt-tabs { grid-template-columns:repeat(auto-fit,minmax(min(100%,7em),1fr)); gap:8px 10px; }
+body.salty #pt-panel #pt-tabs .pt-tab { gap:10px; font-size:.9em; --bl-pt-nudge:var(--bl-text-nudge,0px); padding:calc(6px + var(--bl-pt-nudge)) 8px calc(6px - var(--bl-pt-nudge)); border-radius:var(--bl-r-sm,8px); } /* 5.6.4 세로 중앙 (5.5.3 반행간 보정) */
+body.salty #pt-panel :is(#pt-params-wrap,.pt-regex-toolbar,.pt-more-actions-body,.pt-localization-list) {
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,max(10em,calc((100% - 10px)/2))),1fr)); gap:8px 10px;
+}
+/* 1.2.7 생성 파라미터는 폰 · PC 무조건 2열(큰 글씨만 한 열): 칸 폭 공식을 실제 gap(아래 12px)에 맞추고 칸 최소는 프리셋 격자와 같은 8.5em — 전엔 10px 기준이라 폰에서 0.1px 모자라 한 열로 내려갔다 */
+body.salty #pt-panel #pt-settings-form #pt-params-wrap { grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8.5em,calc((100% - 12px)/2))),1fr)); }
+body.salty #pt-panel .pt-info-chip,body.salty #pt-panel .pt-selected-chip { white-space:normal; }
+body.salty #pt-panel[data-pt-theme="lemonade"] :is(.pt-selected-chip,.pt-status-on) {
+ background:var(--salty-accent-13,var(--salty-shade)); border-color:var(--salty-accent-28); color:var(--pt-ok);
+}
+body.salty #pt-panel[data-pt-theme="lemonade"] .pt-btn-stop { background:var(--bl-warn-bg); border-color:var(--salty-line); }
+body.salty #pt-panel[data-pt-theme="lemonade"] .pt-btn-danger { background:var(--salty-danger-soft); border-color:var(--salty-line); }
+.pt-translation-error { color:var(--pt-bad,var(--salty-danger,#ef4444)); font-size:.85em; }
+
+/* Help and version controls use the same menu scale as the panel. */
+body.salty .pt-help-dialog {
+ font-family:var(--salty-font-ui,inherit); font-size:var(--salty-ui-size,var(--bl-ts-ui,15px));
+ font-weight:var(--salty-ui-weight,normal); letter-spacing:var(--salty-ui-ls,normal);
+ border-radius:var(--bl-r-lg,16px);
+}
+body.salty .pt-help-dialog::backdrop { background:var(--bl-scrim); -webkit-backdrop-filter:none; backdrop-filter:none; }
+body.salty .pt-help-dialog :is(.pt-help-body,.pt-help-chapter summary,nav button,header small,h2) {
+ font:inherit; letter-spacing:inherit; line-height:1.55;
+}
+body.salty .pt-help-dialog h2 { font-size:1.1em; }
+body.salty .pt-help-dialog header small { font-size:.8em; color:var(--salty-muted); }
+body.salty .pt-help-dialog .pt-help-body { font-size:.9em; }
+body.salty .pt-help-dialog :is(header,footer) { gap:8px 10px; padding:10px 12px; }
+body.salty .pt-help-dialog header > div { min-width:0; }
+body.salty #pt-panel .pt-settings-nav,body.salty .pt-help-dialog nav {
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,6em),1fr)); gap:8px 10px; padding:8px 10px;
+}
+body.salty .pt-help-dialog nav button { min-height:36px; padding:calc(6px + var(--bl-text-nudge,0px)) 8px calc(6px - var(--bl-text-nudge,0px)); font-size:.9em; overflow-wrap:anywhere; border-radius:var(--bl-r-sm,8px); }
+/* 5.6.4 설정 탭 줄(연결 · 번역 · 화면 · 저장)도 같은 보정 — 사용방법 창 탭 줄과 한 규칙(위 186 · 423) */
+body.salty #pt-panel .pt-settings-nav button { padding-top:calc(6px + var(--bl-text-nudge,0px)); padding-bottom:calc(6px - var(--bl-text-nudge,0px)); }
+body.salty .pt-help-dialog nav button[aria-selected=true] { font-weight:inherit; }
+body.salty .pt-help-dialog .pt-help-chapter { border-radius:var(--bl-r-md,12px); }
+body.salty .pt-help-dialog .pt-help-chapter summary { padding:10px 12px; }
+body.salty #pt-panel .pt-ui-button,body.salty .pt-help-dialog .pt-ui-button {
+ font:inherit!important; letter-spacing:inherit; line-height:1.45!important;
+ height:auto; min-height:36px; padding:calc(6px + var(--bl-text-nudge,0px)) 10px calc(6px - var(--bl-text-nudge,0px)); border-radius:var(--bl-r-sm,8px); /* 5.6.4 세로 중앙 */
+}
+/* 5.6.4 패널 안 단추는 위 385 줄(:is 안의 #pt-panel-refresh 때문에 id 2개 무게)의 padding 6px 10px 가 이겼다 — 같은 무게 + 1 로 세로 보정만 */
+body.salty #pt-panel .pt-ui-button:not(#pt-panel-refresh) { padding-top:calc(6px + var(--bl-text-nudge,0px)); padding-bottom:calc(6px - var(--bl-text-nudge,0px)); }
+body.salty #pt-panel .pt-version {
+ font-family:inherit!important; font-size:.8em!important; font-weight:inherit!important;
+ line-height:1.45!important; letter-spacing:inherit; border-radius:var(--bl-r-sm,8px);
+}
+body.salty #pt-panel #pt-panel-header h3 { min-width:0; font-size:1.1em; font-weight:inherit; gap:8px 10px; }
+body.salty #pt-panel #pt-settings-form :is(input,select,textarea):not([type=checkbox]):not([type=range]) {
+ font-family:inherit; font-size:inherit; font-weight:inherit; letter-spacing:inherit; line-height:1.5;
+}
+body.salty #pt-panel .pt-localization-list small[data-locale-state] { opacity:1; }
+body.salty #pt-panel .pt-status-model { font-size:inherit; opacity:1; }
+/* 큰 메뉴 글씨에서도 제목과 작업을 감싸 닫기 버튼을 화면 안에 둔다. */
+body.salty #pt-panel #pt-panel-header { flex-wrap:wrap; }
+body.salty #pt-panel #pt-panel-header h3 { flex:1 1 10em; max-width:100%; }
+body.salty #pt-panel #pt-panel-header > div {
+ min-width:0; max-width:100%; margin-inline-start:auto;
+ flex-wrap:wrap; gap:8px 10px!important;
+}
+body.salty #pt-panel #pt-panel-refresh { flex:0 1 auto; max-width:calc(100% - 54px); }
+/* 5.4.8: 확장 서랍 안에서는 닫기 단추가 숨는다 — 새로고침 폭에서 닫기 자리(54px)를 빼지 않고, 묶음이 머리줄 폭을 기준으로 삼는다.
+   전에는 묶음 폭이 단추 자신에 묶여 단추가 53px 로 줄고 '목록 새로고침' 이 두 줄로 튀어나왔다 */
+body.salty #pt-panel.pt-in-drawer #pt-panel-header > div { flex:1 1 auto; justify-content:flex-end; }
+body.salty #pt-panel.pt-in-drawer #pt-panel-refresh { max-width:100%; }
+body.salty #pt-panel #pt-status-text { white-space:normal; min-width:0; overflow-wrap:anywhere; }
+#pt-panel .pt-status-content { display:grid; grid-template-columns:7px minmax(0,1fr); align-items:center; gap:2px 6px; min-width:0; width:100%; }
+#pt-panel #pt-status-text { white-space:normal; min-width:0; overflow-wrap:anywhere; }
+#pt-panel .pt-status-content .pt-status-model { grid-column:2; }
+#pt-panel .pt-status-content .pt-status-model:empty { display:none; }
+#pt-panel .pt-progress-label, #pt-panel [data-regex-status] { white-space:normal; overflow-wrap:anywhere; }
+#pt-panel .pt-run-result { margin-top:6px; min-width:0; font-size:.85em; }
+#pt-panel .pt-run-result summary { cursor:pointer; color:var(--pt-warn); }
+#pt-panel .pt-run-result ul { max-height:8em; overflow:auto; padding-inline-start:1.5em; margin:6px 0; overflow-wrap:anywhere; }
+#pt-panel .pt-run-result button { margin-top:6px; max-width:100%; white-space:normal; }
+#pt-panel .pt-translated-section[hidden] { display:none!important; }
+#pt-panel .pt-translated-section .pt-translated-label { margin-top:0; }
+#pt-panel .pt-translated-section:not([hidden]) + .pt-original-section { margin-top:10px; }
+#pt-panel .pt-original-label { display:flex; align-items:center; gap:6px; }
+
+/* Top-layer choice dialogs inherit theme tokens copied from the prompt panel. */
+body.salty dialog.pt-choice-backdrop { border-radius:0!important; font-family:var(--salty-font-ui,inherit); font-size:var(--salty-ui-size,14px); }
+body.salty dialog.pt-choice-backdrop::backdrop { background:transparent; }
+body.salty .pt-choice-backdrop .pt-choice-box { min-width:0; width:min(100%,26em); max-width:100%; max-height:100%; overflow:auto; border-radius:var(--bl-r-lg,16px); }
+body.salty .pt-choice-backdrop :is(.pt-choice-title,.pt-choice-btns button,.pt-choice-cancel button) { font:inherit; line-height:1.5; white-space:normal; overflow-wrap:anywhere; }
+body.salty .pt-choice-backdrop button { min-height:36px; border-radius:var(--bl-r-sm,8px); }
+body.salty .pt-choice-backdrop .pt-choice-btns { gap:8px; }
+
+/* Existing custom dictionaries stay recoverable without changing enabled state. */
+#pt-panel .pt-locale-override{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 10px;margin-block:0 8px}
+#pt-panel .pt-locale-override[hidden]{display:none}
+
+/* 6.1.5 작업 줄 한 줄 정리 — 번역 · 재번역 · 제목 · 중단 · 비우기 · 보기 · 설명 7칸을 아이콘 위 · 이름 아래로 같은 폭에.
+   검색은 선택 줄로, 원본에 적용 · 더보기는 불러오기 줄로 올려 목록 칸을 넓힌다 */
+#pt-panel .pt-page-fixed .pt-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:8px; }
+#pt-panel .pt-page-fixed .pt-toolbar > .pt-combo { flex:1 1 140px; min-width:0; }
+#pt-panel .pt-page-fixed .pt-toolbar > .pt-btn { flex:0 0 auto; min-height:40px; }
+#pt-panel .pt-page-fixed .pt-export-group { flex:0 0 auto; width:auto; display:flex; flex-wrap:nowrap; align-items:center; gap:6px; margin:0; }
+#pt-panel .pt-page-fixed .pt-export-group > .pt-btn-icon { min-height:40px; height:40px; padding:0 10px; }
+#pt-panel .pt-page-fixed .pt-more-actions { flex:0 0 auto; text-align:left; }
+#pt-panel .pt-page-fixed .pt-more-actions > summary { min-height:40px; display:inline-flex; align-items:center; gap:6px; padding:0 10px; }
+#pt-panel .pt-page-fixed .pt-controls { display:block; margin-bottom:8px; }
+#pt-panel .pt-page-fixed .pt-act-row { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:4px; overflow:visible; flex-wrap:nowrap; }
+#pt-panel .pt-page-fixed .pt-act-row > .pt-act { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; width:100%; min-width:0; height:auto; min-height:48px; padding:5px 2px; margin:0; font-size:11px; line-height:1.25; white-space:nowrap; border-radius:10px; }
+#pt-panel .pt-page-fixed .pt-act-row > .pt-act > i { font-size:15px; line-height:1; }
+#pt-panel .pt-page-fixed .pt-act-row > .pt-act > span:not(.pt-qhelp-mark) { display:block; max-width:100%; overflow:hidden; text-overflow:clip; letter-spacing:-.02em; }
+#pt-panel .pt-page-fixed .pt-act-row .pt-qhelp-mark { display:inline-grid; place-items:center; width:16px; height:16px; border:1px solid currentColor; border-radius:50%; font:700 10px/1 sans-serif; }
+#pt-panel .pt-page-fixed .pt-act-row > .pt-qhelp { background:transparent; color:var(--pt-text-dim); border-color:var(--pt-border); }
+#pt-panel .pt-page-fixed .pt-act-row > .pt-btn-eye.pt-eye-on { background:var(--pt-accent-soft); color:var(--pt-accent); border-color:var(--pt-accent); }
+#pt-panel .pt-page-fixed .pt-select-row { display:flex; flex-wrap:nowrap; align-items:center; gap:8px; margin-bottom:8px; }
+#pt-panel .pt-page-fixed .pt-select-row > .pt-search { flex:1 1 auto; width:auto; min-width:0; height:38px; min-height:38px; margin:0; }
+#pt-panel .pt-page-fixed .pt-select-row > .pt-info-chip, #pt-panel .pt-page-fixed .pt-select-row > .pt-selected-chip { flex:0 0 auto; white-space:nowrap; }
+body.salty #pt-panel .pt-page-fixed .pt-act-row > .pt-act { min-height:48px; height:auto; padding:5px 2px; white-space:nowrap; }
+body.salty #pt-panel .pt-page-fixed .pt-act-row { gap:4px; flex-wrap:nowrap; }
+body.salty #pt-panel .pt-page-fixed .pt-select-row { flex-wrap:nowrap; gap:8px; }
+@media (max-width:360px) { #pt-panel .pt-page-fixed .pt-act-row > .pt-act { font-size:10px; letter-spacing:-.04em; } }
+/* 6.1.5 (2) 이름 줄바꿈 막기 · 같은 높이 · 눈 단추 중립색 · 불러오기 줄에 적용 · 더보기 · 폰에서 탭 한 줄 */
+#pt-panel .pt-page-fixed .pt-act-row > .pt-act { align-self:stretch; padding:5px 1px; }
+/* 위 「body.salty #pt-panel :is(.pt-btn, … #pt-panel-refresh …)」 의 :is 안 아이디가 특이도를 올려 작업 단추 좌우 여백을 10px 로 되돌렸다 — 320 폭에서 칸 37px 중 글자 자리가 15px 만 남아 「재번역 · 비우기 · 번역본」 끝이 잘림. :not(#…) 로 같은 무게를 맞춰 좌우 1px */
+body.salty #pt-panel .pt-page-fixed .pt-act-row > .pt-act:not(#pt-act-row-gap) { padding-left:1px; padding-right:1px; }
+#pt-panel .pt-page-fixed .pt-act-row > .pt-act > span:not(.pt-qhelp-mark) { white-space:nowrap; word-break:keep-all; overflow-wrap:normal; font-size:10.5px; letter-spacing:-.04em; }
+#pt-panel .pt-page-fixed .pt-act-row > .pt-btn-eye { background:var(--pt-bg-item); color:var(--pt-text); border:1px solid var(--pt-border); box-shadow:none; }
+#pt-panel .pt-page-fixed .pt-act-row > .pt-btn-danger { background:transparent; color:var(--pt-danger, #e5484d); border-color:color-mix(in srgb, var(--pt-danger, #e5484d) 45%, transparent); }
+#pt-panel .pt-page-fixed .pt-act-row > .pt-btn-stop:disabled { opacity:.45; }
+#pt-panel .pt-page-fixed .pt-toolbar > .pt-combo { flex:1 1 110px; }
+#pt-panel .pt-page-fixed .pt-export-group > .pt-bl-apply { gap:5px; padding:0 9px; white-space:nowrap; }
+#pt-panel .pt-page-fixed .pt-more-actions > summary { width:40px; min-width:40px; justify-content:center; padding:0; }
+body.salty #pt-panel .pt-page-fixed .pt-more-actions > summary { padding:0; min-height:40px; }
+body.salty #pt-panel .pt-page-fixed .pt-act-row > .pt-act { padding:5px 1px; align-self:stretch; }
+@container (max-width:559px) {
+  #pt-panel #pt-tabs { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:2px; overflow:visible; }
+  #pt-panel #pt-tabs .pt-tab { flex-direction:column; gap:3px; min-width:0; min-height:48px; padding:5px 1px; font-size:11px; line-height:1.2; white-space:nowrap; word-break:keep-all; letter-spacing:-.03em; }
+  #pt-panel #pt-tabs .pt-tab > i { font-size:15px; top:0; }
+  body.salty #pt-panel #pt-tabs .pt-tab { min-height:48px; padding:5px 1px; white-space:nowrap; }
+  body.salty #pt-panel #pt-tabs { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:2px; }
+}
+@container (max-width:340px) {
+  #pt-panel .pt-page-fixed .pt-act-row > .pt-act > span:not(.pt-qhelp-mark), #pt-panel #pt-tabs .pt-tab { font-size:9.5px; }
+}
+@container (min-width:560px) {
+  body.salty #pt-panel #pt-tabs { grid-template-columns:repeat(6, minmax(0, 1fr)); }   /* 넓을 때도 탭 6개 한 줄 (auto-fit 7em 이 5개 + 1개로 나눴다) */
+  #pt-panel .pt-page-fixed .pt-act-row > .pt-act > span:not(.pt-qhelp-mark) { font-size:12px; letter-spacing:0; }
+  #pt-panel .pt-page-fixed .pt-act-row > .pt-act > i { font-size:16px; }
+}
+/* 6.1.5 (3) 더보기는 떠 있는 목록 — 펼쳐도 불러오기 줄이 다시 흐르지 않게 */
+#pt-panel .pt-page-fixed .pt-more-actions { position:relative; }
+#pt-panel .pt-page-fixed .pt-more-actions-body { position:absolute; right:0; top:calc(100% + 6px); z-index:5; width:min(260px, 80cqw); padding:8px; background:var(--pt-bg); border:1px solid var(--pt-border); border-radius:10px; box-shadow:0 10px 30px #0004; }
+body.salty #pt-panel .pt-page-fixed .pt-export-group { flex-wrap:nowrap; gap:6px; }
+
+/* ── 2026-10-12 촘촘하게: 번역 애드온 설정 창과 같은 결 ──────────────────────────────────────────
+   좌우 여백은 한 겹만 — 확장 서랍 안은 「서랍 내용 10 + 카드 10」(화면 끝 → 칸 31), 떠 있는 창은 「바깥 6 + 몸 10 + 카드 10」.
+   카드 = 머리 띠(37) + 몸(padding 10 · gap 10) · 필드 안 8 · 칸은 테마 높이(36/38) · 설명 12.5/1.5 · 탭은 한 줄 · 아이콘 단추 34.
+   (앞 규칙들 중 #pt-panel-refresh · #pt-statusbar 가 든 :is() 는 id 2개 무게라 여기서도 id 를 하나 더 붙여 이긴다) */
+#pt-panel { --pt-pad-x:10px; }
+#pt-panel.pt-in-drawer { --pt-pad-x:0px; overflow:visible; }
+
+/* 머리: 떠 있는 창은 제목 + 아이콘 둘(새로고침 · 닫기) 한 줄, 서랍 안은 새로고침 아이콘 하나 */
+body.salty #pt-panel #pt-panel-header { gap:8px; min-height:0; padding:6px 6px 6px 12px; }
+body.salty #pt-panel #pt-panel-header > div { gap:2px!important; }
+body.salty #pt-panel #pt-panel-header :is(#pt-panel-refresh,#pt-panel-close) {
+ flex:0 0 auto; width:var(--bl-h-icon,34px); min-width:0; max-width:none; height:var(--bl-h-icon,34px); min-height:0;
+ padding:0; border:0; border-radius:var(--bl-r-sm,8px); background:transparent; box-shadow:none;
+ color:var(--pt-text-dim); font-size:16px; line-height:1; justify-content:center;
+}
+body.salty #pt-panel #pt-panel-header :is(#pt-panel-refresh,#pt-panel-close):hover { background:var(--pt-accent-soft); color:var(--pt-text); }
+body.salty #pt-panel #pt-panel-refresh > span { display:none; }
+body.salty #pt-panel #pt-panel-refresh > i { font-size:15px; }
+body.salty #pt-panel .pt-version { min-height:0; padding:1px 8px!important; }
+body.salty #pt-panel.pt-in-drawer { margin:4px 0 0; }
+body.salty #pt-panel.pt-in-drawer #pt-panel-header { padding:0 0 6px; }
+/* 위에 「확장 탭에 보이기」 줄(테마)이 있으면 새로고침 아이콘은 그 줄 왼쪽 빈자리로 — 혼자 한 줄(36 + 6)을 쓰지 않는다.
+   줄 높이 30(위 3 · 아래 7 · 스위치 20) 기준으로 스위치와 같은 가운데(줄 위 +13)에 28px 단추를 둔다 */
+body.salty .bl-hs-row + #pt-drawer-host > #pt-panel.pt-in-drawer > #pt-panel-header { position:absolute; top:-35px; left:0; z-index:1; padding:0; background:none; }
+body.salty .bl-hs-row + #pt-drawer-host > #pt-panel.pt-in-drawer #pt-panel-refresh { width:28px; height:28px; }
+
+/* 탭: 바탕 상자 없이 한 줄 6칸 — 아이콘 위 · 글자 아래(12.5), 번역 창 탭과 같은 높이(≈51) · 색 */
+body.salty #pt-panel #pt-tabs {
+ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px;
+ margin:0 var(--pt-pad-x) 10px; padding:0; border:0; border-radius:0; background:none; overflow:visible;
+}
+body.salty #pt-panel #pt-tabs .pt-tab {
+ flex-direction:column; gap:4px; min-width:0; min-height:0;
+ padding:calc(7px + .17em) 2px calc(7px - .17em); border:0; border-radius:var(--bl-r-sm,8px); box-shadow:none;
+ background:var(--salty-shade,color-mix(in srgb,var(--pt-text) 5%,transparent)); color:var(--salty-muted,var(--pt-text-dim));
+ font-size:var(--bl-ts-meta,12.5px); line-height:1.45; letter-spacing:-.02em; white-space:nowrap; word-break:keep-all;
+}
+body.salty #pt-panel #pt-tabs .pt-tab.active { background:var(--salty-accent-13,var(--pt-accent-soft)); color:var(--salty-accent-ink,var(--pt-accent)); font-weight:inherit; }
+body.salty #pt-panel #pt-tabs .pt-tab > i { font-size:15px; line-height:1; top:0; }
+@container (min-width:560px) {
+  body.salty #pt-panel #pt-tabs .pt-tab { flex-direction:row; gap:8px; min-height:var(--bl-h-ctl,36px); padding-inline:6px; }
+}
+@container (max-width:340px) {
+  body.salty #pt-panel #pt-tabs { gap:2px; }
+  body.salty #pt-panel #pt-tabs .pt-tab { padding-inline:0; font-size:11px; letter-spacing:-.04em; }
+}
+
+/* 쪽 공통: 좌우는 --pt-pad-x 한 겹, 위는 탭 아래 10 으로 충분 */
+body.salty #pt-panel .pt-page-fixed { padding:0 var(--pt-pad-x); overflow:visible; }
+body.salty #pt-panel .pt-page-scroll { padding:0 var(--pt-pad-x) 8px; }
+body.salty #pt-panel #pt-panel-content .pt-bl-intro { margin:0 0 8px; padding:0 10px; border-radius:var(--bl-r-sm,8px); font-size:inherit; }
+body.salty #pt-panel #pt-panel-content .pt-bl-intro > summary { display:list-item; min-height:0; padding:8px 0; font-size:inherit; font-weight:600; line-height:1.45; }
+body.salty #pt-panel #pt-panel-content .pt-bl-intro > p { margin:0 0 10px; font-size:var(--bl-ts-meta,12.5px); line-height:1.5; }
+body.salty #pt-panel .pt-page-fixed .pt-more-actions > summary { width:var(--bl-h-ctl,36px); min-width:var(--bl-h-ctl,36px); min-height:var(--bl-h-ctl,36px); }
+body.salty #pt-panel .pt-block-list { gap:6px; }
+body.salty #pt-panel .pt-block-header { gap:8px; min-height:36px; padding:6px 10px; }
+body.salty #pt-panel .pt-block-body { padding:10px; }
+body.salty #pt-panel :is(.pt-original-label,.pt-translated-label) { margin-bottom:4px; }
+body.salty #pt-panel :is(.pt-original-text,.pt-translated-text) { padding:8px 10px; }
+body.salty #pt-panel #pt-panel-content [role="status"] { font-size:var(--bl-ts-meta,12.5px); line-height:1.5; }
+
+/* 상태줄: 한 줄 (40.6 → 31) */
+body.salty #pt-panel #pt-statusbar { min-height:0; padding:6px var(--pt-pad-x); font-size:var(--bl-ts-meta,12.5px); line-height:1.5; }
+body.salty #pt-panel:not(.pt-in-drawer) #pt-statusbar { padding-inline:12px; }
+
+/* 한글화 탭: 줄 = 체크 36 + 설명(12.5) · 체크는 들여 쓰지 않고 설명이 이름 아래 맞춤 */
+body.salty #pt-panel #pt-page-localization { padding:0 var(--pt-pad-x) 8px; gap:8px; }
+body.salty #pt-panel #pt-page-localization > .pt-bl-help { margin:0; font-size:var(--bl-ts-meta,12.5px); line-height:1.5; }
+body.salty #pt-panel #pt-page-localization .pt-localization-list { border-color:var(--salty-line,var(--pt-border)); border-radius:var(--bl-r-md,12px); }
+body.salty #pt-panel #pt-page-localization .pt-localization-list .pt-card { gap:0 8px; min-height:0; padding:0 10px; }
+/* 7.0.3 세로가 짧은 화면(가로 폰 844×390)에서 목록 · 카드가 줄어들어 이름과 설명이 겹쳤다 — 줄지 않고 페이지가 스크롤 */
+body.salty #pt-panel #pt-page-localization .pt-localization-list,
+body.salty #pt-panel #pt-page-localization .pt-localization-list .pt-card { flex-shrink:0; }
+body.salty #pt-panel #pt-page-localization .pt-localization-list .pt-check { gap:8px; min-height:36px; margin:0; }
+body.salty #pt-panel #pt-page-localization .pt-localization-list .pt-check > input { margin:0; }
+body.salty #pt-panel #pt-page-localization .pt-localization-list .pt-bl-help { margin:0 0 8px; padding-left:26px; font-size:var(--bl-ts-meta,12.5px); line-height:1.5; }
+body.salty #pt-panel #pt-page-localization .pt-localization-list small { padding:0 6px; font-size:var(--bl-ts-cap,12px); line-height:1.5; }
+body.salty #pt-panel #pt-page-localization .pt-locale-override { margin:0 0 8px 26px; }
+
+/* 정규식 탭: 단추는 한 줄에 흘려 담고(2열 칸 고아 없음) 줄 카드는 얇게 */
+body.salty #pt-panel #pt-page-regex { padding:0 var(--pt-pad-x) 8px; gap:8px; }
+body.salty #pt-panel #pt-page-regex .pt-regex-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+body.salty #pt-panel #pt-page-regex .pt-regex-toolbar > button { flex:1 1 auto; min-height:var(--bl-h-ctl,36px); padding-inline:12px; }
+body.salty #pt-panel #pt-page-regex .pt-regex-toolbar > .pt-check { flex:0 0 auto; gap:6px; min-height:36px; margin:0; }
+body.salty #pt-panel #pt-page-regex > p { margin:0; font-size:var(--bl-ts-meta,12.5px); line-height:1.5; }
+body.salty #pt-panel #pt-page-regex .pt-regex-list { gap:6px; }
+body.salty #pt-panel #pt-page-regex .pt-regex-row { gap:6px; padding:0 10px 10px; border-radius:var(--bl-r-sm,8px); }
+body.salty #pt-panel #pt-page-regex .pt-regex-row .pt-check { min-height:36px; margin:0; gap:6px; }
+body.salty #pt-panel #pt-page-regex .pt-regex-row input[type=text] { min-height:var(--bl-h-ctl,36px); font-size:inherit; }
+
+/* 설정: 하위 탭은 한 줄 세그먼트(36), 스크롤 칸은 여백 없이, 카드 = 머리 띠 + 몸 */
+body.salty #pt-panel .pt-settings-nav {
+ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px; margin:0 var(--pt-pad-x) 10px; padding:2px;
+ border:0; border-radius:var(--bl-r-sm,8px); background:var(--salty-shade,color-mix(in srgb,var(--pt-text) 5%,transparent));
+}
+body.salty #pt-panel .pt-settings-nav button {
+ min-height:32px; padding-inline:4px; border:0; border-radius:6px; background:transparent;
+ color:var(--salty-muted,var(--pt-text-dim)); font-weight:inherit; white-space:nowrap; word-break:keep-all;
+ font-size:var(--bl-ts-meta,.9em); /* 8.1.x 위 창 탭(85-addon-unify, --bl-ts-meta)과 같은 글자 크기 — 하위 탭만 본문 크기(15.5)라 위 탭(13.5)보다 컸다 */
+}
+body.salty #pt-panel .pt-settings-nav button[aria-selected="true"] { background:var(--salty-accent-13,var(--pt-accent-soft)); color:var(--salty-accent-ink,var(--pt-accent)); font-weight:inherit; }
+body.salty #pt-panel #pt-settings-form .pt-settings-scroll { padding:0 var(--pt-pad-x); }
+body.salty #pt-panel #pt-settings-form .pt-card {
+ display:flex; flex-direction:column; gap:10px; margin:0 0 12px; padding:0 10px 10px;
+ border:1px solid var(--salty-line,var(--pt-border)); border-radius:var(--bl-r-md,12px);
+ background:var(--salty-fill-surface,var(--salty-surface,var(--pt-bg))); box-shadow:none; overflow:hidden;
+}
+body.salty #pt-panel #pt-settings-form .pt-card > h4 {
+ display:flex; align-items:center; gap:8px; margin:0 -10px!important; padding:10px 12px!important;
+ border-bottom:1px solid var(--salty-line,var(--pt-border))!important; border-radius:0!important; background:var(--salty-shade,var(--pt-accent-soft))!important;
+ font-size:1em!important; font-weight:600!important; line-height:1.2; color:var(--pt-text)!important; text-align:left;
+}
+body.salty #pt-panel #pt-settings-form .pt-card > h4::before { height:14px; }
+body.salty #pt-panel #pt-settings-form :is(.pt-card > p,.pt-field > p) { margin:0; }
+/* 8.1.0 화면 탭 「원문 글자 크기 · 번역문 글자 크기」 슬라이더 둘은 2열(철칙 §5) — 칸 최소 10em(이름 + 값), 최대 2열. 설명 · 체크 · 단추는 한 줄 전체 */
+body.salty #pt-panel #pt-setting-display .pt-card:has(> .pt-field + .pt-field) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,max(10em,calc((100% - 12px) / 2))),1fr)); gap:0 12px; align-items:start; }
+body.salty #pt-panel #pt-setting-display .pt-card > * { grid-column:1 / -1; min-width:0; } /* 격자가 아닌 카드에서는 효과 없음(has-guard: 주어 아닌 :has 를 늘리지 않으려고 카드 조건을 뺌) */
+body.salty #pt-panel #pt-setting-display .pt-card > .pt-field + .pt-field,
+body.salty #pt-panel #pt-setting-display .pt-card > .pt-field:has(+ .pt-field) { grid-column:auto; }
+body.salty #pt-panel #pt-settings-form .pt-field { gap:8px; margin:0; }
+body.salty #pt-panel #pt-settings-form .pt-bl-help { margin:0; font-size:var(--bl-ts-meta,12.5px); line-height:1.5; color:var(--salty-muted,var(--pt-text-dim)); }
+body.salty #pt-panel #pt-settings-form #pt-proxy-wrap { display:flex; flex-direction:column; gap:10px; }
+body.salty #pt-panel #pt-settings-form .pt-card > .pt-ui-button { align-self:flex-start; }
+body.salty #pt-panel #pt-settings-form .pt-check { gap:6px; min-height:36px; margin:0; }
+/* 칸은 테마 높이(36/38) · 좌우 12 · 반경 8 — 예전 42px · padding 10px 12px 덮개를 걷는다 (textarea 는 테마 rows=3 그대로) */
+body.salty #pt-panel #pt-settings-form :is(input,select):not([type=checkbox]):not([type=range]) {
+ height:var(--bl-h-ctl,36px); min-height:var(--bl-h-ctl,36px); padding-block:0; border-radius:var(--bl-r-sm,8px); line-height:normal;
+}
+body.salty #pt-panel #pt-settings-form input:not([type=checkbox]):not([type=range]) { padding-inline:12px; }
+/* 칸 바탕은 번역 창처럼 「칸」 색 — 서랍의 오목 칸(--bl-well) 색은 밤 팔레트에서 카드 바탕과 같아 칸이 안 보였다 */
+body.salty #pt-panel #pt-settings-form :is(input,select,textarea):not([type=checkbox]):not([type=range]):not(:focus) { background-color:var(--salty-fill-field,var(--salty-field,var(--pt-bg-alt)))!important; }
+body.salty #pt-panel #pt-settings-form input[type=range] { min-height:0; }
+body.salty #pt-panel #pt-settings-form #pt-fetch-models { flex:0 0 var(--bl-h-icon,34px)!important; width:var(--bl-h-icon,34px); min-width:0; height:var(--bl-h-icon,34px)!important; min-height:0; padding:0; }
+/* 생성 파라미터: 카드 안 카드 대신 「이름 · 숫자」 한 줄 + 슬라이더 */
+body.salty #pt-panel #pt-settings-form #pt-params-wrap { gap:4px 12px; }
+body.salty #pt-panel #pt-settings-form #pt-params-wrap .pt-param-row {
+ grid-template-columns:minmax(0,1fr) auto; gap:0 8px; align-items:center; padding:0; border:0; border-radius:0; background:none;
+}
+body.salty #pt-panel #pt-settings-form #pt-params-wrap .pt-param-label { grid-column:1; grid-row:1; font-size:inherit; font-weight:inherit; line-height:1.45; }
+/* 1.2.7 숫자칸 폭 · 높이는 코어 토큰(생성 설정 · 월드 인포와 같게) — 전엔 minmax(4.5em,5.5em) 이라 PC 32px 글자에서 176px 가 되어 「확률 범위」 이름이 두 줄 */
+body.salty #pt-panel #pt-settings-form #pt-params-wrap .pt-param-num { grid-column:2; grid-row:1; padding-inline:8px; width:var(--bl-num-w,5.5em); max-width:100%; min-height:max(var(--bl-h-ctl,38px),calc(1.45em + 8px)); }
+body.salty #pt-panel #pt-settings-form #pt-params-wrap .pt-param-slider { grid-column:1 / -1; grid-row:2; }
+body.salty #pt-panel #pt-settings-form #pt-params-reset { grid-column:1 / -1; justify-self:start; }
+
+/* ── 6.2.0 (ui-density-620b): 확장 서랍 속 새로고침도 아이콘 단추 34 (기준서 7번 · 번역과 같음) — 28 이었다 ── */
+body.salty .bl-hs-row + #pt-drawer-host > #pt-panel.pt-in-drawer #pt-panel-refresh { width: var(--bl-h-icon, 34px); height: var(--bl-h-icon, 34px); }
+
+/* ── 6.2.0 (ui-density-620c): 설정 카드 제목 앞은 ▌ 막대 대신 아이콘 (번역 · 다른 애드온 카드와 같은 결) ── */
+body.salty #pt-panel #pt-settings-form .pt-card > h4:has(> .pt-card-icon)::before { content: none; display: none; }
+#pt-panel .pt-card > h4 > .pt-card-icon { width: 1.2em; text-align: center; color: var(--salty-accent, var(--pt-accent)); }
+
+/* ── 2026-10-12 쓸데없는 줄바꿈 · 화면 다듬기 ──
+   ③ 외톨이 줄: 6.2.0 에서 「확장 탭에 보이기」 줄이 빠진 뒤 서랍 속 새로고침 아이콘(34) 혼자 한 줄(40)을 썼다 →
+      서랍 제목 줄(「한글화 패널 v…」 · 높이 40) 오른쪽, 접기 화살표 왼쪽으로 올린다.
+      제목 줄 가운데 = 패널 위 - 4(패널 margin-top) - 20(제목 줄 40 의 절반), 오른쪽 = 화살표(15~16) + 제목 줄 gap 12 */
+body.salty :not(.bl-hs-row) + #pt-drawer-host > #pt-panel.pt-in-drawer > #pt-panel-header {
+ position:absolute; top:calc(-24px - var(--bl-h-icon, 34px) / 2); right:28px; left:auto; z-index:1;
+ min-height:0; padding:0; background:none; box-shadow:none; border:0;
+}
+/* ② 삐져나감: 서랍 속 상태 줄은 좌우 여백 0 이라 상태 점의 3px 고리가 상태 줄(윗줄 테두리 · 밤 팔레트의 띠) 왼쪽 밖으로 나갔다
+      → 상태 줄 안쪽 여백 8 (점 · 글이 띠 끝에 붙지 않게). 높이는 그대로 */
+body.salty #pt-panel.pt-in-drawer #pt-statusbar { padding-inline:var(--bl-s2, 8px); }
+
+/* ── 2026-10-12 화면 다듬기 2차 (세션 1): 좁은 서랍 237px ── */
+/* 프리셋 · 월드인포 · 봇카드 작업 줄: 일곱 칸이 26px 이 되어 「번역 · 재번역 · 제목」 글이 4px 만 보였다 → 창 폭 300px 아래면 아이콘만 (한 줄 그대로, 글은 읽기 프로그램용으로 남김) */
+@container (max-width: 300px) {
+  #pt-panel .pt-page-fixed .pt-act-row > .pt-act { position: relative; }
+  #pt-panel .pt-page-fixed .pt-act-row > .pt-act > span:not(.pt-qhelp-mark) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body.salty #pt-panel #pt-tabs { grid-template-columns: repeat(6, minmax(max-content, 1fr)); }   /* 탭 칸은 적어도 제 글 폭 — 「월드인포」 36>33 이 잘렸다 */
+  body.salty #pt-panel #pt-tabs .pt-tab { padding-inline: 0; }
+}
+/* 한글화 목록: 이름이 꺾일 때는 낱말 사이에서 (「실리태번 헬퍼 / 한글화」). 237px 에서는 상태 칩 자리 때문에 꺾임이 필요하다 */
+#pt-panel .pt-localization-list .pt-check > span { word-break: keep-all; }
+
+/* Top-level pages and settings topics stay in one horizontal strip. */
+html:not(#bl-tab-scroll-off) :is(
+  #pt-panel > #pt-tabs,
+  #pt-panel .pt-settings-nav,
+  .pt-help-dialog > nav
+) {
+  display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important;
+  min-width:0; max-width:100%; overflow-x:auto !important; overflow-y:hidden !important;
+  overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch;
+}
+html:not(#bl-tab-scroll-off) :is(
+  #pt-panel > #pt-tabs,
+  #pt-panel .pt-settings-nav,
+  .pt-help-dialog > nav
+) > :is(button,a,li,[role="tab"],[role="button"]) {
+  flex:1 0 auto !important; width:auto !important; min-width:max-content !important;
+  white-space:nowrap !important; overflow-wrap:normal !important;
+}
+html:not(#bl-tab-scroll-off) :is(
+  #pt-panel > #pt-tabs,
+  #pt-panel .pt-settings-nav,
+  .pt-help-dialog > nav
+) > :is(button,a,li,[role="tab"],[role="button"]) > :is(span,a) { white-space:nowrap !important; overflow-wrap:normal !important; }
+
+/* 탭·불러오기·작업 줄의 간격은 안쪽 동작 묶음까지 8px로 맞춰요. */
+html body.salty #pt-panel #pt-tabs,
+body.salty #pt-panel .pt-page-fixed .pt-act-row,
+body.salty #pt-panel .pt-page-fixed .pt-toolbar,
+body.salty #pt-panel .pt-page-fixed .pt-toolbar > .pt-export-group { gap:8px!important; }
+body.salty #pt-panel .pt-page-fixed .pt-toolbar > :is(.pt-combo,.pt-btn,.pt-export-group),
+body.salty #pt-panel .pt-page-fixed .pt-toolbar > .pt-export-group > :is(.pt-btn-icon,.pt-more-actions) { margin:0!important; }
+
+/* 월드인포 목록은 이름·보조정보의 글자 단계와 줄 간격을 일정하게 맞춰요. */
+body.salty #pt-panel #pt-page-wi .pt-block-header { align-items:center; gap:8px; }
+body.salty #pt-panel #pt-page-wi .pt-block-name { flex:1 1 8em; min-width:0; font-size:inherit; line-height:1.45; word-break:keep-all; }
+body.salty #pt-panel #pt-page-wi :is(.pt-block-meta,.pt-token-count,.pt-status-badge) { font-size:13px; line-height:1.4; }
+body.salty #pt-panel #pt-page-wi .pt-block-meta { gap:8px; margin-bottom:8px; }
+body.salty #pt-panel #pt-page-wi .pt-meta-sep { margin:0; }
+
+/* ── 1.5.3 제자리 번역 (월드인포 · 프리셋 프롬프트 · 봇카드 칸 · 추가 인사말 · 페르소나 설명 옆) — 전개 지시 「번역 보기」와 같은 꼴 ──
+   단추: 옆 원작 「크게 보기」 아이콘과 같은 면 크기 · 같은 간격(inline-targets.js mirror 가 --kt-w/h/fs/ml 을 적어요) · 아이콘만 · 누를 자리 40px(::after)
+   상자 세로 눈금(테마 4 · 8 · 12): 머리줄 8 → 「번역」 8 → 진행(글 4 막대) 8 → 번역 상자 12 → 「원문」 줄 8 → 원문 칸
+   글자: 「번역」 · 진행 · 「원문」 줄 = 테마 보조 글(--bl-fs-sub · 흐린 색), 번역 상자 = 원문 칸과 같은 둥글기 · 안쪽 여백(--kt-radius/pad). 새 색 없음 */
+body .jj-tr-btn.bl-kt-btn {
+    position: relative; display: inline-grid; place-items: unsafe center; flex: 0 0 auto; box-sizing: border-box;
+    width: var(--kt-w, 16px); min-width: var(--kt-w, 16px); height: var(--kt-h, 16px); min-height: var(--kt-h, 16px);
+    margin: 0 0 0 var(--kt-ml, 8px); padding: 0; overflow: visible; top: var(--kt-top, 0px); align-self: center;   /* 줄이 기준선 맞춤이어도 그림 · 스피너에 따라 흔들리지 않게 */
+    border: 0; border-radius: 5px; background: none; box-shadow: none; outline-offset: 2px;
+    color: var(--salty-faint, var(--salty-muted, inherit)); font-size: var(--kt-fs, 12.5px); line-height: 1; vertical-align: middle;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+body .jj-tr-btn.bl-kt-btn[hidden] { display: none; }
+body .jj-tr-btn.bl-kt-btn > i { position: absolute; left: 50%; top: 50%; display: block; font-size: inherit; line-height: 1; margin: -.5em 0 0 -.5em; width: 1em; height: 1em; }   /* 진행 중 스피너(면 가운데 · 줄 높이에 안 끼어요) */
+/* 옆에 원작 글꼴 아이콘이 있는 자리(.kt-glyph): 같은 글꼴 그림을 그 아이콘과 같은 상자 · 줄 설정으로(기준선이 같아 잉크 가운데가 같음) · SVG 는 숨김 */
+body .jj-tr-btn.bl-kt-btn > .kt-g { display: none; }
+body .jj-tr-btn.bl-kt-btn.kt-glyph > .jj-tr-svg { display: none; }
+body .jj-tr-btn.bl-kt-btn.kt-glyph > .kt-g {
+    display: var(--kt-g-d, block); align-items: var(--kt-g-ai, normal); justify-content: var(--kt-g-jc, normal);
+    position: absolute; top: 0; left: 50%; width: max-content; height: var(--kt-g-h, auto); box-sizing: border-box;
+    margin: 0; padding: var(--kt-g-pt, 0) 0 var(--kt-g-pb, 0); border: 0; border-top: var(--kt-g-bt, 0) solid transparent;
+    font-size: var(--kt-g-fs, 12.5px); font-weight: var(--kt-g-fw, 900); line-height: var(--kt-g-lh, 1); text-align: center;
+    transform: translate(-50%, var(--kt-g-ty, 0px));
+}
+body .jj-tr-btn.bl-kt-btn.kt-glyph > .kt-g::before { vertical-align: var(--kt-g-va, baseline) !important; display: var(--kt-g-bd, inline); line-height: var(--kt-g-lh, 1); font-size: var(--kt-g-fs2, inherit); }
+body .jj-tr-btn.bl-kt-btn > .jj-tr-svg { position: absolute; left: 50%; top: 50%; display: block; width: var(--kt-svg-w, 1.25em); height: var(--kt-svg-h, .75em); overflow: visible; transform: translate(calc(-50% + var(--kt-sx, 0px)), calc(-50% + var(--kt-dy, 0px) + var(--kt-sy, 0px))); }   /* 그림 = 글자 아이콘의 잉크 상자 그대로 → 면 가운데 · 화소 격자 맞춤은 snap() */
+/* 켜짐 = 채팅 번역 단추(입력창 번역 · 원격 번역)와 같은 규칙: 면 · 테 없이 아이콘만 포인트색 + 은은한 빛 */
+body .jj-tr-btn.bl-kt-btn.is-on { color: var(--bl-jj-fg, var(--salty-accent, var(--SmartThemeQuoteColor))); }
+/* (빛 번짐은 뺐어요 — 옆 아이콘과 견줄 때 보이는 덩어리가 빛만큼 커지고, 줄 상자에 잘리면 한쪽으로 쏠려 보였어요) */
+body .jj-tr-btn.bl-kt-btn.is-failed { color: var(--bl-danger, var(--salty-danger, var(--SmartThemeQuoteColor))); }
+body .jj-tr-btn.bl-kt-btn[aria-busy="true"] { cursor: progress; }
+@media (hover: hover) { body .jj-tr-btn.bl-kt-btn:hover { color: var(--salty-text, var(--SmartThemeBodyColor)); } }
+body .jj-tr-btn.bl-kt-btn::after { content: ''; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; transform: translate(-50%, -50%); }
+/* 1.9.5 캐릭터 편집의 「설명」 · 「첫 메시지」 줄: 번역 단추 바로 오른쪽에 실리태번 도움말 ? 가 있어요. 손가락 화면에서 ? 의 누를 자리(가운데 맞춘 44px · 56-control-consistency)가
+   번역 단추를 통째로 덮어, 번역을 누르면 도움말 문서가 열렸어요(사용자 환경 리그 384: 번역 단추 가운데가 ? 로 잡힘).
+   → 번역 단추 뒤에 오는 ? 만 누를 자리를 제 왼쪽 끝(사이 6px 의 절반)에서 오른쪽으로 펴요. 크기 44 · 보이는 모습은 그대로 */
+@media (pointer: coarse) {
+    html body.salty #rm_ch_create_block :is(#description_div, #first_message_div) .jj-tr-btn.bl-kt-btn ~ a.notes-link::before,
+    html body.salty #character_popup :is(h4, h5) > .jj-tr-btn.bl-kt-btn ~ a.notes-link::before { left: -3px; transform: translate(0, -50%); }
+}
+.jj-tr.bl-kt {
+    --pt-text: var(--salty-text, var(--SmartThemeBodyColor)); --pt-text-dim: var(--salty-muted, var(--SmartThemeBodyColor));
+    --pt-accent: var(--salty-accent, var(--SmartThemeQuoteColor)); --pt-border: var(--salty-line, var(--SmartThemeBorderColor));
+    --jj-tr-muted: var(--salty-muted, color-mix(in srgb, var(--SmartThemeBodyColor) 65%, transparent));
+    --kt-sub: var(--bl-fs-sub, 12px);
+    display: flex; flex-direction: column; gap: 0; min-width: 0; margin: var(--kt-mt, 8px) 0 var(--kt-mb, 8px); padding: 0; box-sizing: border-box;
+}
+.jj-tr.bl-kt[hidden] { display: none !important; }
+.jj-tr.bl-kt > * { margin: 0; }
+.jj-tr.bl-kt > * + * { margin-top: 8px; }
+.jj-tr.bl-kt > .jj-tr-orig { margin-top: 12px; }
+.bl-kt .jj-tr-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bl-kt :is(.jj-tr-label, .jj-tr-stale, .pt-progress-label) { font-size: var(--kt-sub); line-height: 1.4; }
+.bl-kt .jj-tr-label { font-weight: 600; color: var(--jj-tr-muted); }
+.bl-kt .jj-tr-head > .jj-tr-label { color: var(--salty-accent-ink, var(--bl-jj-fg, var(--salty-accent, var(--SmartThemeQuoteColor)))); }   /* 「번역」 제목 = 포인트색의 글자용(낮 바탕에서도 4.5:1) */
+.bl-kt .jj-tr-note { font-weight: 400; }
+.bl-kt .jj-tr-stale { min-width: 0; color: var(--jj-tr-muted); }
+.bl-kt .jj-tr-stale[hidden], .bl-kt .jj-tr-redo[hidden], .bl-kt .jj-tr-prog[hidden] { display: none !important; }
+body .bl-kt .jj-tr-redo.menu_button { flex: 0 0 auto; width: auto; min-width: 0; height: 24px; min-height: 24px; margin: 0 0 0 auto !important; padding: 0 8px; font-size: var(--kt-sub); line-height: 1; }
+.bl-kt .jj-tr-prog .pt-progress-wrap { margin: 0; }
+.bl-kt .jj-tr-prog [hidden] { display: none !important; }
+.bl-kt .jj-tr-prog .pt-progress-label { color: var(--jj-tr-muted); white-space: normal; overflow-wrap: anywhere; }
+.bl-kt .jj-tr-prog .pt-progress-bar-outer { margin: 4px 0 0; }
+.bl-kt .jj-tr-prog .pt-run-result { margin-top: 4px; font-size: var(--kt-sub); overflow-wrap: anywhere; }
+.bl-kt .jj-tr-text {
+    max-height: 40vh; padding: var(--kt-pad, 8px 10px); box-sizing: border-box;
+    border: 1px solid var(--salty-line, var(--SmartThemeBorderColor)); border-radius: var(--kt-radius, 9px); background: transparent; box-shadow: none;
+    font-size: .86em; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; overflow-y: auto; scrollbar-width: none;
+    -webkit-user-select: text; user-select: text;
+}
+.bl-kt .jj-tr-text::-webkit-scrollbar { display: none; }
+.bl-kt .jj-tr-text.is-muted, .jj-tr.bl-kt.is-stale .jj-tr-text { color: var(--jj-tr-muted); }
+
+/* 1.5.2 통합(polish 「이름표 + 크게 보기」 줄 · --bl-ink-row: 1): 그 줄의 크게 보기 아이콘은 기준선에 놓이고 글자 크기가 이름표 대문자 높이의 4/3(--bl-ink-cap / .75)이에요.
+   번역 그림도 같은 글꼴(Font Awesome)로 같은 기준선에 놓아 CSS 만으로 맞춰요 — 글꼴 · 배율이 바뀌어도 그대로(JS 계산 없음 · inline-targets.js 는 간격만).
+   키: 확대 그림 잉크 448/512 em · 번역 그림 384/512 em → 번역 글자 크기 = 확대 × 448/384 × 1.04 = × 1.21333(잉크 키 1.04 배 — 1배 화면 홀짝).
+   두 그림 다 잉크 가운데가 기준선 위 0.375 em 이라, 커진 만큼(0.375 × 0.21333 × 확대 크기 = 대문자 높이 × 0.10667) 기준선을 내려 가운데를 같게 해요 */
+body .jj-tr-btn.bl-kt-btn.kt-cssrow {
+    display: inline-block; width: auto; min-width: 0; height: auto; min-height: 0; top: 0;
+    align-self: baseline !important; line-height: 1; font-size: calc(var(--bl-ink-cap, 9px) / .75);
+}
+body .jj-tr-btn.bl-kt-btn.kt-cssrow > .jj-tr-svg { display: none; }
+body .jj-tr-btn.bl-kt-btn.kt-cssrow > .kt-g {
+    display: inline; position: static; transform: none; width: auto; height: auto; padding: 0; border: 0; margin: 0;
+    font-size: calc(var(--bl-ink-cap, 9px) / .75 * 1.21333); line-height: 1; vertical-align: calc(var(--bl-ink-cap, 9px) * -0.10667);
+}
+body .jj-tr-btn.bl-kt-btn.kt-cssrow > .kt-g::before { display: inline; vertical-align: baseline !important; font-size: inherit; line-height: 1; }
+body .jj-tr-btn.bl-kt-btn.kt-cssrow > i.fa-spinner { position: static; display: inline-block; margin: 0; }

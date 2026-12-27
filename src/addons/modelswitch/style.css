@@ -1,0 +1,138 @@
+#model-switch-settings{--ms-version:"1.2.3"}
+#model-switch-settings .inline-drawer-content{display:flex;flex-direction:column;gap:12px;text-align:left}
+.ms-presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.ms-presets:empty{display:none}
+.ms-chip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;max-width:100%;padding:8px 12px;border:0;border-radius:12px;background:var(--salty-shade,var(--SmartThemeBlurTintColor,#3333));color:var(--SmartThemeBodyColor,#eee);font:inherit;cursor:pointer;text-align:left}
+.ms-chip b{font-weight:600}
+.ms-chip b,.ms-chip small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit}
+.ms-chip small{opacity:.7}
+.ms-chip.on{background:var(--salty-accent,var(--SmartThemeQuoteColor,#2774cb));color:var(--salty-on-accent,#fff)}
+#model-switch-settings .ms-chip.on:not(#salty-none) :is(b,small):not(#salty-none){color:var(--salty-on-accent,#fff)!important}
+.ms-chip.on small{opacity:.9}
+.ms-chip-add{justify-content:center;align-items:center;min-height:44px;opacity:.75}
+.ms-form{display:flex;flex-direction:column;gap:8px}
+.ms-form label{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px;margin:0}
+.ms-form label[hidden]{display:none}
+.ms-row{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px}
+.ms-model{display:flex;align-items:center;gap:4px;min-width:0}
+/* 끝 아이콘의 투명한 44px 터치 칸도 폼 안에 들어가게 해요. */
+@media (pointer:coarse){#model-switch-settings .ms-model{padding-inline-end:max(0px,calc((var(--bl-ui-touch,44px) - var(--bl-h-icon,34px))/2))}}
+.ms-model .text_pole{flex:1}
+.ms-icon{flex:none;width:40px;height:40px;border:0;border-radius:10px;background:var(--salty-shade,var(--SmartThemeBlurTintColor,#3333));color:inherit;cursor:pointer}
+.ms-icon[hidden]{display:none}
+.ms-icon:disabled{opacity:.4}
+.ms-icon.is-busy i{animation:ms-spin 1s linear infinite}
+.ms-icon[aria-expanded="true"] i{transform:rotate(180deg)}
+@keyframes ms-spin{to{transform:rotate(360deg)}}
+.ms-options{display:flex;flex-direction:column;gap:2px;max-height:min(44vh,320px);overflow-y:auto;padding:4px;border-radius:12px;background:var(--salty-shade,var(--SmartThemeBlurTintColor,#3333))}
+.ms-options[hidden]{display:none}
+.ms-option{min-height:40px;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:inherit;font:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer}
+.ms-option.on{background:var(--salty-accent,var(--SmartThemeQuoteColor,#2774cb));color:var(--salty-on-accent,#fff)}
+.ms-form .text_pole{margin:0;width:100%;min-width:0}
+.ms-targets{display:flex;flex-direction:column;gap:4px}
+.ms-target{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:0;padding:8px 4px;cursor:pointer}
+.ms-target input{margin:0}
+.ms-target span{display:flex;flex-direction:column;min-width:0}
+.ms-target b{font-weight:600;overflow-wrap:anywhere}
+.ms-target em{margin-left:4px;font-style:normal;font-size:.75em;font-weight:500;opacity:.6}
+.ms-target small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.7}
+.ms-target.is-off{opacity:.5}
+.ms-pull{width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer;opacity:.7}
+.ms-pull:disabled{opacity:.2;cursor:default}
+.ms-empty{margin:0;opacity:.7}
+.ms-actions{display:flex;gap:8px;align-items:center}
+.ms-actions .menu_button{margin:0;white-space:nowrap;flex:none}
+#model-switch-settings .ms-actions .ms-apply{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:12px;font-weight:600}
+#model-switch-settings .ms-actions .ms-apply:not(#salty-none){background:var(--salty-accent,var(--SmartThemeQuoteColor,#2774cb))!important;color:var(--salty-on-accent,#fff)!important;box-shadow:none!important}
+#model-switch-settings .ms-actions .ms-apply:disabled{opacity:.4}
+#model-switch-settings .ms-actions .ms-apply:not(#salty-none) i{color:inherit!important}
+.ms-actions .ms-remove[hidden]{display:none}
+.ms-status{margin:0;min-height:1.2em;font-size:.85em;opacity:.8;overflow-wrap:anywhere}
+.ms-lock{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;margin:0;padding:8px 4px;cursor:pointer}
+.ms-lock input{margin:0}
+.ms-lock span{display:flex;flex-direction:column;min-width:0}
+.ms-lock b{font-weight:600}
+.ms-lock small{opacity:.7}
+body.bl-ms-lock-translator :is(#llm_connection_mode,#llm_provider,#llm_model,#llm_custom_model,#llm_custom_url,#llm_custom_fetch_models),
+body.bl-ms-lock-rewrite :is(#bwr_connection .bwr_seg,#bwr_provider,#bwr_model,#bwr_custom_model,#bwr_custom_url,#bwr_fetch_models,#bwr_import_translator),
+body.bl-ms-lock-memory .lm-root :is([data-set-radio="apiMode"],[data-set="direct.source"],[data-set^="direct.models."],[data-set^="direct.customModels."],[data-set="direct.customUrl"]){opacity:.42;cursor:not-allowed;caret-color:transparent}
+
+body.bl-ms-lock-prompt :is(#pt-connection-mode, #pt-provider, #pt-model-select, #pt-model-custom, #pt-custom-url, #pt-fetch-models, #pt-import-llm){opacity:.42;cursor:not-allowed;caret-color:transparent}
+
+/* Do not inherit ST min-content width for the Korean action label. */
+#model-switch-settings .ms-actions{flex-wrap:wrap;gap:8px 10px}
+#model-switch-settings .ms-actions .ms-apply{width:auto;flex:1 1 auto;min-width:min(100%,7em);max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+
+/* 6.2 촘촘하게 (번역 창 결): 대상은 한 카드 안의 36px 줄(이름 · 지금 값 한 줄), 아이콘 단추 34, 설명 12.5.
+   팝업에서는 서랍 머리가 제목 한 줄만 (⌄ 숨김 · 눌러도 안 접힘) */
+#model-switch-settings .ms-presets{display:flex;flex-wrap:wrap;gap:8px}
+#model-switch-settings .ms-chip{flex:1 1 10em;padding:6px 10px}
+#model-switch-settings .ms-chip-add{flex:0 0 auto;width:var(--bl-h-ctl,36px);min-height:var(--bl-h-ctl,36px);padding:0;align-items:center}
+#model-switch-settings .ms-chip-add>i{translate:0 .8px}/* 1.5.2 면 안 가운데: 더하기 잉크가 단추 가운데보다 0.87px 위 */
+#model-switch-settings .ms-icon{width:var(--bl-h-icon,34px);height:var(--bl-h-icon,34px);min-width:var(--bl-h-icon,34px);min-height:var(--bl-h-icon,34px);border-radius:var(--bl-r-sm,8px)}
+#model-switch-settings .ms-option{min-height:var(--bl-h-icon,34px);padding:6px 10px}
+#model-switch-settings .ms-targets{gap:0;padding:0 10px;border:1px solid var(--salty-line,var(--SmartThemeBorderColor,#5555));border-radius:var(--bl-r-md,12px);background:var(--salty-fill-surface,var(--salty-surface,transparent))}
+#model-switch-settings .ms-targets:empty{display:none}
+#model-switch-settings :is(.ms-target,.ms-lock){min-height:var(--bl-h-ctl,36px);padding:1px 0;border-radius:0;background:none;box-shadow:none;gap:8px}
+#model-switch-settings .ms-target+.ms-target{border-top:1px solid var(--salty-line,var(--SmartThemeBorderColor,#5555))}
+#model-switch-settings .ms-lock{padding:1px 10px;border:1px solid var(--salty-line,var(--SmartThemeBorderColor,#5555));border-radius:var(--bl-r-md,12px);background:var(--salty-fill-surface,var(--salty-surface,transparent))}
+#model-switch-settings :is(.ms-target,.ms-lock) span{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+#model-switch-settings :is(.ms-target,.ms-lock) small{font-size:var(--bl-ts-meta,12.5px);line-height:1.4}
+#model-switch-settings .ms-target small{min-width:0}
+#model-switch-settings .ms-pull{width:var(--bl-h-icon,34px);height:var(--bl-h-icon,34px);min-width:var(--bl-h-icon,34px);min-height:var(--bl-h-icon,34px)}
+#model-switch-settings .ms-status{font-size:var(--bl-ts-meta,12.5px);line-height:1.5}
+#model-switch-settings .ms-status:empty{display:none}
+dialog.popup #model-switch-settings>.inline-drawer-header{min-height:0;padding:0 2px 2px!important;pointer-events:none}
+dialog.popup #model-switch-settings>.inline-drawer-header .inline-drawer-icon{display:none}
+
+/* ── 6.2.0 (ui-density-620b): 공급자 · 모델 · 주소도 번역처럼 위 라벨 (라벨 → 칸 8). 테마 공용 규칙(라벨 열 4em)보다 위 ── */
+html body.salty #model-switch-settings .ms-form > :is(label, .ms-row) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+
+/* ── 2026-10-12 쓸데없는 줄바꿈 · 화면 다듬기 ──
+   ③ 외톨이 줄: 저장한 조합이 없으면 「+」(지금 조합 저장) 하나가 한 줄(36 + 칸 사이 12)을 썼다 → 제목 줄 오른쪽 끝으로 올린다.
+      팝업 = 「모델 전환 v…」 머리 줄(단추 높이로 맞춤), PC 설정 창에 끼웠을 때 = 「세부 설정」 제목 줄. 조합이 하나라도 있으면 그대로 칩 줄. */
+dialog.popup :not(.bl-addon-inline-content) > #model-switch-settings:has(> .inline-drawer-content > .ms-presets > .ms-chip-add:only-child) { position:relative; }
+dialog.popup :not(.bl-addon-inline-content) > #model-switch-settings:has(> .inline-drawer-content > .ms-presets > .ms-chip-add:only-child) > .inline-drawer-header { min-height:var(--bl-h-ctl,36px); }
+/* 7.7.6 팝업의 닫기(×, 오른쪽 위 34px)와 같은 자리에 겹쳐 「+」 위에 「×」가 그려졌다(리그 375 · 1440) → 닫기 폭 34 + 칸 사이 8 만큼 왼쪽으로 */
+dialog.popup :not(.bl-addon-inline-content) > #model-switch-settings .ms-presets:has(> .ms-chip-add:only-child) { position:absolute; top:0; right:42px; z-index:1; }
+/* 1.9.0 손가락 화면에서는 닫기의 누르는 상자가 44px 라 「+」 오른쪽 8px 가 그 상자와 겹쳤어요(사용자 환경 리그 384 · 가로 8 × 세로 34) → 닫기 44 + 칸 사이 8 */
+@media (pointer: coarse) { dialog.popup :not(.bl-addon-inline-content) > #model-switch-settings .ms-presets:has(> .ms-chip-add:only-child) { right:52px; } }
+.bl-addon-inline:has(> .bl-addon-inline-content > #model-switch-settings > .inline-drawer-content > .ms-presets > .ms-chip-add:only-child) { position:relative; }
+.bl-addon-inline:has(> .bl-addon-inline-content > #model-switch-settings > .inline-drawer-content > .ms-presets > .ms-chip-add:only-child) > .bl-inline-title { display:flex; align-items:center; min-height:var(--bl-h-ctl,36px); }
+.bl-addon-inline > .bl-addon-inline-content > #model-switch-settings .ms-presets:has(> .ms-chip-add:only-child) { position:absolute; top:0; right:4px; z-index:1; }
+
+/* ── 1.1.1 상태 칩: 「↶ 직전」 · 저장한 상태 (조합 칩과 같은 결 · 한 줄 요약은 말줄임). 저장한 상태는 칩 안 오른쪽에 × ── */
+#model-switch-settings .ms-states{display:flex;flex-wrap:wrap;gap:8px}
+#model-switch-settings .ms-states:empty{display:none}
+#model-switch-settings .ms-chip.ms-state{flex-direction:row;align-items:stretch;gap:0;padding:0}
+.ms-state-go{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:1 1 auto;min-width:0;padding:6px 2px 6px 10px;border:0;border-radius:inherit;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ms-state-x{flex:none;width:var(--bl-h-icon,34px);padding:0;border:0;border-radius:inherit;background:none;color:inherit;opacity:.6;cursor:pointer}
+#model-switch-settings .ms-states small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms-states :is(.fa-layer-group,.fa-rotate-left){opacity:.75}
+.ms-part{margin-left:6px;font-size:.85em;opacity:.75}
+.ms-states :is(.ms-state-go,.ms-state-x,.ms-last):disabled{cursor:default;opacity:.5}
+.ms-actions .ms-snap[hidden]{display:none}
+
+/* Model settings links and the two selection groups share one compact row. */
+#model-switch-settings .ms-groups{display:flex;gap:8px;flex-wrap:nowrap}
+#model-switch-settings .ms-groups button{flex:1 1 0;min-width:0;margin:0;white-space:nowrap}
+#model-switch-settings .ms-groups [aria-pressed="true"]{color:var(--salty-accent,var(--SmartThemeQuoteColor));border-color:currentColor}
+#model-switch-settings .ms-name{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#model-switch-settings .ms-name:focus-visible{outline:2px solid var(--salty-accent,var(--SmartThemeQuoteColor));outline-offset:3px}
+.ms-flash{animation:ms-settings-flash 1.8s ease-out}
+@keyframes ms-settings-flash{0%,40%{outline:2px solid var(--salty-accent,var(--SmartThemeQuoteColor));outline-offset:3px}100%{outline:2px solid transparent;outline-offset:6px}}
+@media(prefers-reduced-motion:reduce){.ms-flash{animation:none;outline:2px solid var(--salty-accent,var(--SmartThemeQuoteColor));outline-offset:3px}}
+
+#model-switch-settings .ms-expand{display:inline-flex;align-items:center;gap:4px;margin-left:8px;height:32px;padding:0 10px;border:1px solid var(--SmartThemeBorderColor);border-radius:8px;background:transparent;color:inherit;font-size:.8em;opacity:.8;cursor:pointer;vertical-align:middle}
+#model-switch-settings .ms-expand i{font-size:.85em}
+#model-switch-settings .ms-group-children:not([hidden]){display:block;padding-left:16px;border-left:2px solid var(--salty-line,var(--SmartThemeBorderColor,#777));margin-left:6px}
+#model-switch-settings .ms-group-children[hidden]{display:none!important}
+#model-switch-settings .ms-target-group+.ms-target-group,#model-switch-settings .ms-target-group+.ms-target,#model-switch-settings .ms-target+.ms-target-group{border-top:1px solid var(--salty-line,var(--SmartThemeBorderColor,#777))}
+#model-switch-settings .ms-fallback-editor{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--salty-line,var(--SmartThemeBorderColor,#777));border-radius:8px;margin:4px 0 10px}
+#model-switch-settings [data-fallback-editor]{display:flex;flex-direction:column;gap:8px}
+#model-switch-settings [data-fallback-editor]>label{display:flex;flex-direction:column;gap:6px;min-width:0}
+#model-switch-settings .ms-fallback-actions{display:flex;justify-content:flex-end;gap:8px}
+/* 1.1.10 고침 · 1.2.0 판 번호 바로잡음 — 「검열당했을 때」 켜기 · 취소: 실리태번 .menu_button 의 width:min-content 가 이겨 한글이 한 글자씩 꺾였다(켜/기 · 취/소, 폭 31.7px) →
+   글자 폭만큼(줄어들지 않음) · 8px 둥글기 · 최소 높이 36(테마 컨트롤 높이가 더 크면 그 값). 칸이 모자라면 단추째 다음 줄로 */
+#model-switch-settings .ms-fallback-actions{flex-wrap:wrap}
+#model-switch-settings .ms-fallback-actions .menu_button{flex:0 0 auto;width:auto;min-width:0;max-width:100%;min-height:max(36px,var(--bl-h-ctl,36px));margin:0;align-items:center;justify-content:center;border-radius:var(--bl-r-sm,8px)!important;white-space:nowrap;word-break:keep-all}

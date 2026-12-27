@@ -1,0 +1,825 @@
+<div class="translation_settings llmt-settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b><i class="fa-solid fa-language"></i> 번역 <span class="llmt-version ext-version">v3.2.3</span></b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+
+        <div class="inline-drawer-content">
+            <p class="llmt-tagline">원하는 LLM으로 채팅을 번역해요</p>
+
+            <!-- 프리셋 매니저 -->
+            <section class="llmt-card llmt-card--accent">
+                <h4 class="llmt-section-title">설정 프리셋</h4>
+                <div class="preset-manager-container">
+                    <div class="preset-controls">
+                        <select id="llm_preset_select" class="text_pole">
+                            <option value="">-- 프리셋 선택 --</option>
+                        </select>
+                        <button id="llm_preset_update" class="menu_button small-button" title="현재 설정으로 프리셋 업데이트">
+                            <i class="fa-solid fa-sync"></i>
+                        </button>
+                        <button id="llm_preset_save" class="menu_button small-button" title="새 프리셋으로 저장">
+                            <i class="fa-solid fa-save"></i>
+                        </button>
+                        <button id="llm_preset_delete" class="menu_button small-button" title="프리셋 삭제">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <nav class="llmt-tabs" role="tablist">
+                <button type="button" class="llmt-tab active" role="tab" data-llmt-tab="translate">
+                    <i class="fa-solid fa-language"></i><span>번역</span>
+                </button>
+                <button type="button" class="llmt-tab" role="tab" data-llmt-tab="model">
+                    <i class="fa-solid fa-microchip"></i><span>모델</span>
+                </button>
+                <button type="button" class="llmt-tab" role="tab" data-llmt-tab="prompt">
+                    <i class="fa-solid fa-pen-nib"></i><span>프롬프트</span>
+                </button>
+                <button type="button" class="llmt-tab" role="tab" data-llmt-tab="data">
+                    <i class="fa-solid fa-database"></i><span>데이터</span>
+                </button>
+            </nav>
+
+            <!-- ───────────── 번역 탭 ───────────── -->
+            <div class="llmt-panel active" role="tabpanel" data-llmt-panel="translate">
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-eye"></i><span>표시 방식</span></header>
+                    <div class="llmt-card-body">
+                        <div class="llmt-field">
+                            <label for="translation_display_mode" class="llmt-label">원문 &lt;&gt; 번역문 함께 보기</label>
+                            <small class="llmt-desc">번역된 메시지에서 원문을 어떻게 함께 보여 줄지 골라요.</small>
+                            <select id="translation_display_mode" class="text_pole">
+                                <option value="disabled">사용 안 함</option>
+                                <option value="folded">접기 방식</option>
+                                <option value="original_first">원문 먼저 보기</option>
+                                <option value="unfolded">펼침 방식</option>
+                            </select>
+                        </div>
+                        <div class="llmt-field">
+                            <label for="llm_auto_mode" class="llmt-label">자동 번역 모드</label>
+                            <small class="llmt-desc">새 메시지가 올라오면 자동으로 번역할 대상을 골라요.</small>
+                            <select id="llm_auto_mode" class="text_pole">
+                                <option value="none">사용 안 함</option>
+                                <option value="all">전체 번역 (AI + 유저)</option>
+                                <option value="ai">AI 메시지 만</option>
+                                <option value="user">유저 메시지 만</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-shield-halved"></i><span>텍스트 보호</span></header>
+                    <div class="llmt-card-body">
+                        <div class="llmt-field">
+                            <label for="llm_user_regexes" class="llmt-label">보호할 텍스트 (번역 제외)</label>
+                            <small class="llmt-desc">이 패턴과 일치하는 텍스트는 번역하지 않고 원문 그대로 둬요. 한 줄에 하나씩 입력하며 프리셋에 함께 저장돼요.</small>
+                            <textarea id="llm_user_regexes" class="text_pole" rows="3" placeholder="예: Name: 또는 /<tag>.*?<\/tag>/gi"></textarea>
+                        </div>
+                        <div class="llmt-field">
+                            <label for="llm_user_no_fold_regexes" class="llmt-label">접기 금지 텍스트 (항상 펼침)</label>
+                            <small class="llmt-desc">이 패턴이 들어 있는 줄은 '접기 방식'에서도 항상 펼쳐 둬요. 코드 블록이나 강조 구문 등에 쓰세요.</small>
+                            <textarea id="llm_user_no_fold_regexes" class="text_pole" rows="3" placeholder="예: ``` 또는 /\[.*?\]/gi"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-sliders"></i><span>번역 동작</span></header>
+                    <div class="llmt-card-body llmt-checks">
+                        <small class="llmt-desc">긴 답변은 문단별로 번역해요. 중단되면 같은 설정으로 다시 눌러 이어갈 수 있어요. 진행분은 이 브라우저에 하루 동안 보관돼요.</small>
+                        <label class="checkbox_label llmt-check"><input type="checkbox" id="llm_selection_retranslate"><span>선택 부분 재번역</span></label>
+                        <small class="llmt-desc">한글 번역문을 선택하고 언어 버튼을 누르면 대응 원문으로 해당 문단을 다시 번역해요. 확인 후 교체·되돌릴 수 있어요.</small>
+                        <label class="checkbox_label llmt-check"><input type="checkbox" id="llm_selection_delete"><span>고른 글 지우기</span></label>
+                        <small class="llmt-desc">채팅에서 글을 고르면 북마크 옆에 삭제 단추가 떠요. 번역문 · 본문 · 둘 다에서 지울 수 있어요. 반대쪽 글은 같은 줄에 하나뿐일 때만 자리를 보여 주고 지워요.</small>
+                        <label class="checkbox_label llmt-check"><input type="checkbox" id="llm_show_chat_translate_menu"><span>요술봉에 LLM으로 전체 번역 표시</span></label>
+                        <label class="checkbox_label llmt-check"><input type="checkbox" id="llm_show_input_translate_menu"><span>요술봉에 LLM으로 입력 번역 표시</span></label>
+                        <label class="checkbox_label llmt-check" for="llm_translation_button_toggle">
+                            <input type="checkbox" id="llm_translation_button_toggle"><span>퀵 입력 번역 버튼 추가</span>
+                        </label>
+                        <label class="checkbox_label llmt-check" for="force_sequential_matching">
+                            <input type="checkbox" id="force_sequential_matching"><span>문단 순차 매칭 사용</span>
+                        </label>
+                        <label class="checkbox_label llmt-check" for="llm_translation_check">
+                            <input type="checkbox" id="llm_translation_check"><span>번역 점검</span>
+                        </label>
+                        <small class="llmt-desc">번역문을 원문과 문단마다 견줘, 초안이 섞이거나 끊기거나 주석 · 대사 괄호가 깨진 문단 끝에 작은 표시를 달고 번역 단추에 그 수를 보여요. 누르면 이유와 「원문 보기」 · 「이 문단만 다시 번역」 같은 단추가 나와요. 함께 보기가 「사용 안 함」일 때만 해요.</small>
+                        <label class="checkbox_label llmt-check" for="llm_translation_autofix">
+                            <input type="checkbox" id="llm_translation_autofix"><span>의심 문단 자동으로 다시 번역</span>
+                        </label>
+                        <small class="llmt-desc">점검이 의심한 문단을 묻지 않고 고쳐요(걷어 내기 · 그 문단만 다시 번역 · 빠진 문단 채우기, 메시지마다 3번까지). 답 하나에 번역 요청이 최대 3번 더 갈 수 있어서 기본은 꺼 두었어요. 꺼도 표시와 단추는 그대로예요.</small>
+                        <label class="checkbox_label llmt-check" for="llm_reasoning_translate">
+                            <input type="checkbox" id="llm_reasoning_translate"><span>생각 블록 번역해서 보기</span>
+                        </label>
+                        <small class="llmt-desc">생각(추론) 카드에 길이와 말이 작게 보이고, 펼치면 「번역해서 보기」 단추가 있어요. 번역은 따로 저장하고 원문 생각은 그대로 둬요.</small>
+                        <label class="checkbox_label llmt-check" for="llm_keep_korean">
+                            <input type="checkbox" id="llm_keep_korean"><span>이미 한국어인 부분은 보내지 않기</span>
+                        </label>
+                        <small class="llmt-desc">한국어로 옮길 때 이미 한국어인 문단과 큰따옴표(" ") · 「」 속 한국어 대사는 모델에 보내지 않고 그대로 둬요. 토큰이 줄고 잘 쓴 한국어가 바뀌지 않아요.</small>
+                        <label class="checkbox_label llmt-check" for="llm_dem_labels_ko">
+                            <input type="checkbox" id="llm_dem_labels_ko"><span>데우스 카드 표지 한국어로</span>
+                        </label>
+                        <small class="llmt-desc">데우스 엑스 마키나 카드 위 영어 표지(카드 제목 · 탭 이름 · 칸 이름 · 운명의 주사위 막대 · 「Recurring」 같은 꼬리표)를 화면에서만 한국어로 보여 줘요. 프리셋 정규식 · 저장된 글 · 모델에 가는 글은 그대로예요. 끄면 원작 영어 그대로예요.</small>
+                        <label class="checkbox_label llmt-check" for="llm_prompt_cache">
+                            <input type="checkbox" id="llm_prompt_cache"><span>프롬프트 캐시</span>
+                        </label>
+                        <small class="llmt-desc">채팅 번역 요청에서 매번 같은 지시문을 맨 앞에 두고, Claude 직접 연결이면 그 부분을 5분 동안 캐시해요. 묶음 · 다음 메시지가 지시문을 싸게 다시 읽어요(Gemini · OpenAI 는 자동 캐시). 끄면 예전 요청 그대로예요.</small>
+                    </div>
+                </section>
+
+                <!-- AI 답 번역 참고 정보 (기본 끔) -->
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-book-open"></i><span>AI 답 번역 참고 정보</span></header>
+                    <div class="llmt-card-body">
+                        <label class="llmt-label">AI 답 번역에도 참고 정보 넣기</label>
+                        <small class="llmt-desc">AI 답을 한국어로 옮길 때(자동 번역 · 번역 단추 · 다시 번역 · 문단 번역 · 고른 글 번역) 이름 · 말투 · 캐릭터 해석을 맞추라고 번역 요청에 같이 넣어요 (번역되진 않아요). 메시지마다 토큰이 늘고 조금 느려져요 — 긴 답이 여러 묶음으로 나뉘면 번역 요청마다 붙어요. 내가 보낸 메시지를 번역할 때(자동 번역 모드가 「전체 번역」 · 「유저 메시지 만」일 때 · 번역 단추)도 같이 붙어요. 기본은 모두 꺼져 있어요.</small>
+                        <small class="llmt-desc">켜면 고른 정보(캐릭터 설정 · 페르소나 · 월드인포 · 작가 노트)가 번역에 쓰는 연결(모델 탭에서 고른 공급자 · 모델)로 함께 보내져요. 채팅과 다른 공급자를 번역에 쓰고 있다면 그쪽으로 가요.</small>
+                        <div class="llmt-checks llmt-checks--grid">
+                            <label class="checkbox_label llmt-check" for="llm_reply_ctx_char">
+                                <input type="checkbox" id="llm_reply_ctx_char"><span>캐릭터 설정</span>
+                            </label>
+                            <label class="checkbox_label llmt-check" for="llm_reply_ctx_persona">
+                                <input type="checkbox" id="llm_reply_ctx_persona"><span>페르소나</span>
+                            </label>
+                            <label class="checkbox_label llmt-check" for="llm_reply_ctx_wi">
+                                <input type="checkbox" id="llm_reply_ctx_wi"><span>월드인포</span>
+                            </label>
+                            <label class="checkbox_label llmt-check" for="llm_reply_ctx_note">
+                                <input type="checkbox" id="llm_reply_ctx_note"><span>작가 노트</span>
+                            </label>
+                        </div>
+                        <small class="llmt-desc">월드인포는 번역할 그 메시지와 그 앞 대화를 실리태번 스캔 깊이만큼 훑어, 그 장면에서 걸린 항목만 넣어요(옛 메시지도 그 시점까지만 봐요). 인물이 월드인포 항목으로 들어 있는 카드에 켜 두면 좋아요. 켜거나 끈 뒤 「다시 번역」하면 새로 번역돼요. 답을 만드는 동안(그룹 채팅에서 다음 멤버가 쓰는 중)에는 월드인포를 건너뛰어요. 그룹 채팅에서는 캐릭터에 묶인 로어북과 특정 캐릭터에만 걸리게 한 항목이 빠져요.</small>
+                        <div class="llmt-field">
+                            <label for="llm_reply_ctx_wi_limit" class="llmt-label">월드인포 길이 상한 (글자)</label>
+                            <input id="llm_reply_ctx_wi_limit" type="number" class="text_pole" min="500" step="500" value="4000">
+                            <small class="llmt-desc">걸린 항목이 이보다 길면 뒤를 잘라요. 기본 4000자 · 최소 500자 · 위쪽 제한 없음 — 늘리면 그만큼 토큰이 더 들고, 실제로 들어가는 길이는 실리태번 월드인포 예산이 먼저 정해요.</small>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- [1.6.0] 보내기 번역 -->
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-paper-plane"></i><span>보내기 번역</span></header>
+                    <div class="llmt-card-body">
+                        <label class="checkbox_label llmt-check" for="llm_send_translate">
+                            <input type="checkbox" id="llm_send_translate"><span>보내는 메시지를 번역해서 보내기</span>
+                        </label>
+                        <small class="llmt-desc">입력창 옆 <i class="fa-solid fa-comment-dots" aria-hidden="true"></i> 버튼으로도 켜고 꺼요. 켜면 내가 보내는 글이 아래 언어로 번역돼 AI 에게 가고, 내 화면에는 입력한 글이 그대로 보여요. 그 버튼을 길게 누르면 입력창의 글을 지금 바로 번역해요.</small>
+                        <div class="llmt-field">
+                            <label for="llm_send_target_language" class="llmt-label">번역할 언어 (서술)</label>
+                            <input type="text" id="llm_send_target_language" class="text_pole" placeholder="English">
+                        </div>
+                        <div class="llmt-field">
+                            <label for="llm_send_dialogue_language" class="llmt-label">대사 언어 (따옴표 · 「」 안)</label>
+                            <input type="text" id="llm_send_dialogue_language" class="text_pole" placeholder="비우면 서술과 같은 언어 · 예: Japanese">
+                            <small class="llmt-desc">둘을 다르게 하면 "서술은 영어, 대사는 일본어" 같은 이중 언어 프리셋과 똑같은 꼴로 보내요.</small>
+                        </div>
+                        <div class="llmt-field">
+                            <label for="llm_send_display" class="llmt-label">내 화면에 보일 글</label>
+                            <select id="llm_send_display" class="text_pole">
+                                <option value="original">입력한 글 (원문)</option>
+                                <option value="sent">보낸 글 그대로 (번역문)</option>
+                                <option value="back">보낸 글을 다시 한국어로 번역 (번역체)</option>
+                            </select>
+                            <small class="llmt-desc">"다시 번역"은 보낸 번역문을 채팅 번역 프롬프트로 되돌려 보여 줘요 — AI 답변과 같은 번역체라 나중에 읽어도 말투가 이어져요. 번역이 한 번 더 도니 시간 · 토큰이 두 배.</small>
+                        </div>
+                        <div class="llmt-divider"></div>
+                        <label class="llmt-label">참고 정보 함께 보내기</label>
+                        <small class="llmt-desc">이름 · 용어 · 말투를 맞추라고 번역 요청에 같이 넣어요 (번역되진 않음). 넣을수록 토큰이 늘고 조금 느려져요.</small>
+                        <small class="llmt-desc">아래 체크는 내가 보내는 글을 옮기는 보내기 번역에만 쓰여요. AI 답을 한국어로 옮길 때 넣을 것은 위 「AI 답 번역 참고 정보」에서 따로 켜요. 켠 정보는 번역에 쓰는 연결(모델 탭에서 고른 공급자 · 모델)로 함께 보내져요 — 채팅과 다른 공급자를 번역에 쓰고 있다면 그쪽으로 가요.</small>
+                        <div class="llmt-checks llmt-checks--grid">
+                            <label class="checkbox_label llmt-check" for="llm_send_ctx_char">
+                                <input type="checkbox" id="llm_send_ctx_char"><span>캐릭터 설정</span>
+                            </label>
+                            <label class="checkbox_label llmt-check" for="llm_send_ctx_persona">
+                                <input type="checkbox" id="llm_send_ctx_persona"><span>페르소나</span>
+                            </label>
+                            <label class="checkbox_label llmt-check" for="llm_send_ctx_wi">
+                                <input type="checkbox" id="llm_send_ctx_wi"><span>월드인포</span>
+                            </label>
+                            <label class="checkbox_label llmt-check" for="llm_send_ctx_note">
+                                <input type="checkbox" id="llm_send_ctx_note"><span>작가 노트</span>
+                            </label>
+                            <label class="checkbox_label llmt-check" for="llm_send_ctx_history">
+                                <input type="checkbox" id="llm_send_ctx_history"><span>최근 대화</span>
+                            </label>
+                        </div>
+                        <small class="llmt-desc">최근 대화 개수는 프롬프트 탭의 {{llmContext}} 메시지 수를 따라요. 번역 지시문은 프롬프트 탭 › 「보조 · 보내기 번역 프롬프트」에서 고쳐요 ({{targetLang}} = 위 언어).</small>
+                    </div>
+                </section>
+
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-icons"></i><span>메시지 아이콘</span></header>
+                    <div class="llmt-card-body">
+                        <small class="llmt-desc">체크한 아이콘은 메시지 메뉴에서 숨겨요.</small>
+                        <div class="llmt-checks llmt-checks--grid">
+                            <label class="checkbox_label llmt-check" for="hide_legacy_translate_button">
+                                <input type="checkbox" id="hide_legacy_translate_button"><span>번역</span>
+                            </label>
+                            <label class="checkbox_label llmt-check" for="hide_toggle_button">
+                                <input type="checkbox" id="hide_toggle_button"><span>번역 토글</span>
+                            </label>
+                            <label class="checkbox_label llmt-check" for="hide_edit_button">
+                                <input type="checkbox" id="hide_edit_button"><span>번역 수정</span>
+                            </label>
+                            <label class="checkbox_label llmt-check" for="hide_new_translate_button">
+                                <input type="checkbox" id="hide_new_translate_button"><span>번역/전환</span>
+                            </label>
+                            <label class="checkbox_label llmt-check" for="hide_paragraph_button">
+                                <input type="checkbox" id="hide_paragraph_button"><span>문단 수 교정</span>
+                            </label>
+                            <label class="checkbox_label llmt-check" for="hide_delete_button">
+                                <input type="checkbox" id="hide_delete_button"><span>번역 삭제</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 번역 리모컨 (translate-remote): 깡통 공유 태번 헬퍼 스크립트 「✨️번역 리모컨」을 원작자의 허락으로 고쳐 넣었어요 -->
+                <section class="llmt-card llmt-remote-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-gamepad"></i><span>번역 리모컨</span></header>
+                    <div class="llmt-card-body">
+                        <label class="checkbox_label llmt-check" for="llm_remote_enabled">
+                            <input type="checkbox" id="llm_remote_enabled"><span>번역 리모컨 단추 두기</span>
+                        </label>
+                        <small class="llmt-desc">한 단추로 자동 번역 켬/끔 · 번역 · 수정 · 삭제를 해요. 대상은 화면에서 가장 많이 보이는 메시지예요. 짧게 누르면 아래 대표 기능, 길게 누르거나 우클릭하면 나머지 기능과 빠른 설정이 떠요.</small>
+                        <small id="llm_remote_rest" class="llmt-desc llmt-remote-rest" hidden></small>
+                        <div id="llm_remote_options" hidden>
+                            <div class="llmt-remote-fields">
+                                <div class="llmt-field">
+                                    <label for="llm_remote_main" class="llmt-label">짧게 누르면</label>
+                                    <select id="llm_remote_main" class="text_pole">
+                                        <option value="auto">자동 번역 켬/끔</option>
+                                        <option value="translate">번역 · 원문/번역 전환</option>
+                                        <option value="retranslate">다시 번역</option>
+                                        <option value="edit">번역 수정</option>
+                                        <option value="delete">번역 삭제</option>
+                                        <option value="toggleAll">모두 원문/번역</option>
+                                        <option value="translateAll">채팅 전체 번역</option>
+                                    </select>
+                                </div>
+                                <div class="llmt-field">
+                                    <label for="llm_remote_place" class="llmt-label">자리 (이 기기)</label>
+                                    <select id="llm_remote_place" class="text_pole">
+                                        <option value="left">입력칸 왼쪽 단추 줄</option>
+                                        <option value="right">입력칸 오른쪽 단추 줄</option>
+                                        <option value="float">플로팅 (끌어서 옮기기)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <label class="llmt-label">길게 누르기 메뉴에 둘 기능</label>
+                            <div id="llm_remote_menu_items" class="llmt-checks llmt-checks--grid">
+                                <label class="checkbox_label llmt-check"><input type="checkbox" data-remote-item="auto"><span>자동 번역</span></label>
+                                <label class="checkbox_label llmt-check"><input type="checkbox" data-remote-item="translate"><span>번역</span></label>
+                                <label class="checkbox_label llmt-check"><input type="checkbox" data-remote-item="retranslate"><span>다시 번역</span></label>
+                                <label class="checkbox_label llmt-check"><input type="checkbox" data-remote-item="edit"><span>번역 수정</span></label>
+                                <label class="checkbox_label llmt-check"><input type="checkbox" data-remote-item="delete"><span>번역 삭제</span></label>
+                                <label class="checkbox_label llmt-check"><input type="checkbox" data-remote-item="toggleAll"><span>모두 원문/번역</span></label>
+                                <label class="checkbox_label llmt-check"><input type="checkbox" data-remote-item="translateAll"><span>채팅 전체 번역</span></label>
+                            </div>
+                            <small class="llmt-desc">다시 번역은 그 메시지 하나만 새로 받고, 채팅 전체 번역은 남은 메시지 수를 확인한 뒤에 시작해요.</small>
+                            <button id="llm_remote_reset" class="menu_button" type="button"><i class="fa-solid fa-arrows-rotate"></i><span>위치 · 크기 처음대로</span></button>
+                        </div>
+                        <small class="llmt-remote-credit">아이디어 · 원작: 번역 리모컨 스크립트 원작자</small>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ───────────── 모델 탭 ───────────── -->
+            <div class="llmt-panel" role="tabpanel" data-llmt-panel="model">
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-plug"></i><span>연결 방식</span></header>
+                    <div class="llmt-card-body">
+                        <label for="llm_connection_mode" class="llmt-label">번역에 쓸 연결</label>
+                        <select id="llm_connection_mode" class="text_pole">
+                            <option value="current">현재 연결된 API · 모델 따라가기</option>
+                            <option value="direct">실리태번 API 중 선택</option>
+                        </select>
+                        <div id="llm_current_settings" style="display:none">
+                            <p class="llmt-desc">실리태번에서 지금 선택한 API·모델·접속 설정을 그대로 사용해요. 모델을 바꾸면 다음 번역부터 따라가요.</p>
+                            <div class="llmt-field">
+                                <label for="llm_profile_max_tokens" class="llmt-label">최대 응답 토큰</label>
+                                <input id="llm_profile_max_tokens" type="number" class="text_pole" min="0" step="1" value="0">
+                                <small class="llmt-desc">0이면 현재 연결의 응답 길이 설정을 따라가요. 위쪽 제한은 없어요 — 모델 한도보다 크면 공급자가 거절할 수 있어요.</small>
+                            </div>
+                        </div>
+                        <small id="llm_direct_hint" class="llmt-desc" style="display:none">아래 공급자 · 모델로 번역해요.</small>
+                        <div class="llmt-field">
+                            <label for="llm_think_effort" class="llmt-label">생각 세기</label>
+                            <select id="llm_think_effort" class="text_pole">
+                                <option value="low">낮음 (기본)</option>
+                                <option value="medium">보통</option>
+                                <option value="model">모델 기본</option>
+                            </select>
+                            <small class="llmt-desc">생각하는 모델(Claude 5 이후 · Gemini 3 이후 · OpenAI 추론 모델)이 번역하기 전에 얼마나 생각할지예요. 낮음이 가장 빠르고 싸요. 말투 · 캐릭터 해석이 밋밋하면 보통으로 올려 보세요 — 느려지고 생각 토큰만큼 비용이 늘어요. 모델 기본은 세기를 보내지 않아요(현재 연결이면 그 연결의 설정대로). 「현재 연결」로 번역할 때는 Claude 에서만 세기를 바꾸고, 그 연결의 세기가 이미 더 낮으면 그대로 둬요 — 이때는 보통으로 올려도 요청이 같아요.</small>
+                        </div>
+                    </div>
+                </section>
+                <div id="llm_direct_settings">
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-microchip"></i><span>공급자 · 모델</span></header>
+                    <div class="llmt-card-body">
+                        <div class="llmt-field">
+                            <label for="llm_provider" class="llmt-label">공급자</label>
+                            <select id="llm_provider" class="text_pole">
+                                <option value="openai">OpenAI</option>
+                                <option value="custom">Custom (OpenAI-compatible)</option>
+                                <option value="claude">Claude</option>
+                                <option value="cohere">Cohere</option>
+                                <option value="google">Google AI</option>
+                                <option value="vertexai">Google Vertex AI</option>
+                                <option value="openrouter">OpenRouter</option>
+                                <option value="deepseek">DeepSeek</option>
+                            </select>
+                        </div>
+                        <!-- Custom (OpenAI-compatible) 전용 엔드포인트 설정 -->
+                        <div id="custom_endpoint_container" class="llmt-field" style="display: none;">
+                            <label for="llm_custom_url" class="llmt-label">커스텀 엔드포인트 주소</label>
+                            <input id="llm_custom_url" type="text" class="text_pole"
+                                placeholder="예: http://127.0.0.1:5001/v1 (비워두면 본체 설정 사용)">
+                            <div class="llmt-inline-row">
+                                <button id="llm_custom_fetch_models" class="menu_button" type="button" title="이 주소의 /models 목록을 받아와 아래 모델 선택창에 채워요">
+                                    <i class="fa-solid fa-rotate"></i>
+                                    <span>모델 목록 불러오기</span>
+                                </button>
+                                <small id="llm_custom_models_status" class="llmt-desc"></small>
+                            </div>
+                            <small class="llmt-desc">
+                                주소를 넣고 '모델 목록 불러오기'를 누르면 그 서버가 제공하는 모델이 아래 목록에 떠요. 받은 목록은 이 기기에 하루 동안 두고, 설정을 열 때 하루가 지났으면 저장된 주소로 다시 받아와요.<br>
+                                비워두면 SillyTavern 본체의 <b>Custom (OpenAI-compatible)</b> 접속 설정(주소/추가 헤더/Body)을 그대로 사용해요.<br>
+                                API 키는 본체의 <b>Custom (OpenAI-compatible)</b> 키를 공유해요. (키가 필요 없는 로컬 서버는 비워두셔도 돼요.)
+                            </small>
+                        </div>
+
+                        <div class="llmt-field">
+                            <label for="llm_model" class="llmt-label">모델</label>
+                            <small class="llmt-desc">API 키는 SillyTavern 본체의 API 연결 설정에 저장된 키를 써요. 목록에 없는 모델은 맨 아래 '커스텀 모델 입력'으로 넣으세요.</small>
+                            <div class="llmt-model-row" style="display:flex;align-items:center;gap:6px">
+                                <select id="llm_model" class="text_pole" style="flex:1 1 auto;min-width:0">
+                                    <!-- 모델 목록은 동적으로 추가됨 -->
+                                </select>
+                                <button id="llm_model_refresh" class="menu_button small-button" type="button" aria-label="모델 목록 새로 받기" style="flex:none;margin:0;display:none">
+                                    <i class="fa-solid fa-rotate"></i>
+                                </button>
+                            </div>
+                            <div id="custom_model_container" style="display: none;">
+                                <input type="text" id="llm_custom_model" class="text_pole" list="llm_custom_model_datalist" autocomplete="off" placeholder="커스텀 모델명 입력 (예: gpt-5-turbo)">
+                                <datalist id="llm_custom_model_datalist"></datalist>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                </div>
+
+                <!-- 3.1.3 「검열당했을 때」 칸을 연결 방식 카드에서 꺼내 따로 — 주 번역 모델(위 공급자 · 모델)과 헷갈리지 않게. 어느 연결 방식에서도 보여요 -->
+                <section class="llmt-card" id="llmt_fallback_card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-shield-halved"></i><span>검열되면 대신 쓸 모델</span></header>
+                    <div class="llmt-card-body">
+                        <small class="llmt-desc">원래 번역이 검열로 막혔을 때만 이 모델로 한 번 더 보내요. 평소엔 안 써요.</small>
+                        <div id="llm_fallback_field" class="llmt-fallback"></div>
+                    </div>
+                </section>
+
+                <div id="llm_direct_params">
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-gauge-high"></i><span>생성 파라미터</span></header>
+                    <div class="llmt-card-body">
+                        <small class="llmt-desc">선택한 공급자에 맞는 값만 보여요. 최신 추론 모델은 모델이 허용하지 않는 값을 자동으로 빼고 보내요.</small>
+
+                        <!-- 파라미터 설정 섹션 -->
+                        <div class="parameter-settings">
+                            <!-- OpenAI 전용 파라미터 -->
+                            <div class="parameter-group openai_params">
+                                <div class="parameter-row">
+                                    <div class="parameterbox flex-container gap0">
+                                        <small title="작으면 긴 메시지를 여러 요청으로 나눠 보내요 (요청마다 프롬프트 · 문맥이 다시 들어가요). 응답 길이 × 1.2자까지 한 번에 묶여요 (예: 24000 이면 약 28800자).">최대 응답 길이</small>
+                                        <input type="range" id="max_length_openai_slider" class="neo-range-slider" min="0"
+                                            max="160000" step="1">
+                                        <input type="number" id="max_length_openai" class="neo-range-input" min="0" max="Infinity"
+                                            step="1">
+                                    </div>
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>온도</small>
+                                        <input type="range" id="temperature_openai_slider" class="neo-range-slider" min="0" max="2"
+                                            step="0.01">
+                                        <input type="number" id="temperature_openai" class="neo-range-input" min="0" max="2"
+                                            step="0.01">
+                                    </div>
+                                </div>
+                                <div class="parameter-row">
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>빈도 페널티</small>
+                                        <input type="range" id="frequency_penalty_slider" class="neo-range-slider" min="-2" max="2"
+                                            step="0.01">
+                                        <input type="number" id="frequency_penalty" class="neo-range-input" min="-2" max="2"
+                                            step="0.01">
+                                    </div>
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>존재 페널티</small>
+                                        <input type="range" id="presence_penalty_slider" class="neo-range-slider" min="-2" max="2"
+                                            step="0.01">
+                                        <input type="number" id="presence_penalty" class="neo-range-input" min="-2" max="2"
+                                            step="0.01">
+                                    </div>
+                                </div>
+                                <div class="parameter-row">
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>Top P</small>
+                                        <!-- [1.9.5] id="top_p" 는 실리태번 Kobold 설정과 같아서, 이 칸을 고치면 Kobold top_p 가 바뀌어 저장됐다. 파라미터 이름은 data-param 으로 -->
+                                        <input type="range" id="llmt_top_p_slider" class="neo-range-slider" min="0" max="1" step="0.01">
+                                        <input type="number" id="llmt_top_p" data-param="top_p" class="neo-range-input" min="0" max="1" step="0.01">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Claude 전용 파라미터 -->
+                            <div class="parameter-group claude_params">
+                                <div class="parameter-row">
+                                    <div class="parameterbox flex-container gap0">
+                                        <small title="작으면 긴 메시지를 여러 요청으로 나눠 보내요 (요청마다 프롬프트 · 문맥이 다시 들어가요). 응답 길이 × 1.2자까지 한 번에 묶여요 (예: 24000 이면 약 28800자).">최대 응답 길이</small>
+                                        <input type="range" id="max_length_claude_slider" class="neo-range-slider" min="1"
+                                            max="160000" step="1">
+                                        <input type="number" id="max_length_claude" class="neo-range-input" min="1" max="Infinity"
+                                            step="1">
+                                    </div>
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>온도</small>
+                                        <input type="range" id="temperature_claude_slider" class="neo-range-slider" min="0" max="2"
+                                            step="0.01">
+                                        <input type="number" id="temperature_claude" class="neo-range-input" min="0" max="2"
+                                            step="0.01">
+                                    </div>
+                                </div>
+                                <div class="parameter-row">
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>Top K</small>
+                                        <input type="range" id="top_k_claude_slider" class="neo-range-slider" min="0" max="100"
+                                            step="1">
+                                        <input type="number" id="top_k_claude" class="neo-range-input" min="0" max="100" step="1">
+                                    </div>
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>Top P</small>
+                                        <input type="range" id="top_p_claude_slider" class="neo-range-slider" min="0" max="1"
+                                            step="0.01">
+                                        <input type="number" id="top_p_claude" class="neo-range-input" min="0" max="1" step="0.01">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cohere 전용 파라미터 -->
+                            <div class="parameter-group cohere_params">
+                                <div class="parameter-row">
+                                    <div class="parameterbox flex-container gap0">
+                                        <small title="작으면 긴 메시지를 여러 요청으로 나눠 보내요 (요청마다 프롬프트 · 문맥이 다시 들어가요). 응답 길이 × 1.2자까지 한 번에 묶여요 (예: 24000 이면 약 28800자).">최대 응답 길이</small>
+                                        <input type="range" id="max_length_cohere_slider" class="neo-range-slider" min="0"
+                                            max="160000" step="1">
+                                        <input type="number" id="max_length_cohere" class="neo-range-input" min="0" max="Infinity"
+                                            step="1">
+                                    </div>
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>온도</small>
+                                        <input type="range" id="temperature_cohere_slider" class="neo-range-slider" min="0" max="2"
+                                            step="0.01">
+                                        <input type="number" id="temperature_cohere" class="neo-range-input" min="0" max="2"
+                                            step="0.01">
+                                    </div>
+                                </div>
+                                <div class="parameter-row">
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>빈도 페널티</small>
+                                        <input type="range" id="frequency_penalty_cohere_slider" class="neo-range-slider" min="-2"
+                                            max="2" step="0.01">
+                                        <input type="number" id="frequency_penalty_cohere" class="neo-range-input" min="-2" max="2"
+                                            step="0.01">
+                                    </div>
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>존재 페널티</small>
+                                        <input type="range" id="presence_penalty_cohere_slider" class="neo-range-slider" min="-2"
+                                            max="2" step="0.01">
+                                        <input type="number" id="presence_penalty_cohere" class="neo-range-input" min="-2" max="2"
+                                            step="0.01">
+                                    </div>
+                                </div>
+                                <div class="parameter-row">
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>Top K</small>
+                                        <input type="range" id="top_k_cohere_slider" class="neo-range-slider" min="0" max="100"
+                                            step="1">
+                                        <input type="number" id="top_k_cohere" class="neo-range-input" min="0" max="100" step="1">
+                                    </div>
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>Top P</small>
+                                        <input type="range" id="top_p_cohere_slider" class="neo-range-slider" min="0" max="1"
+                                            step="0.01">
+                                        <input type="number" id="top_p_cohere" class="neo-range-input" min="0" max="1" step="0.01">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Google AI 전용 파라미터 -->
+                            <div class="parameter-group google_params">
+                                <div class="parameter-row">
+                                    <div class="parameterbox flex-container gap0">
+                                        <small title="작으면 긴 메시지를 여러 요청으로 나눠 보내요 (요청마다 프롬프트 · 문맥이 다시 들어가요). 응답 길이 × 1.2자까지 한 번에 묶여요 (예: 24000 이면 약 28800자).">최대 응답 길이</small>
+                                        <input type="range" id="max_length_google_slider" class="neo-range-slider" min="0"
+                                            max="160000" step="1">
+                                        <input type="number" id="max_length_google" class="neo-range-input" min="0" max="Infinity"
+                                            step="1">
+                                    </div>
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>온도</small>
+                                        <input type="range" id="temperature_google_slider" class="neo-range-slider" min="0" max="2"
+                                            step="0.01">
+                                        <input type="number" id="temperature_google" class="neo-range-input" min="0" max="2"
+                                            step="0.01">
+                                    </div>
+                                </div>
+                                <div class="parameter-row">
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>Top K</small>
+                                        <input type="range" id="top_k_google_slider" class="neo-range-slider" min="0" max="100"
+                                            step="1">
+                                        <input type="number" id="top_k_google" class="neo-range-input" min="0" max="100" step="1">
+                                    </div>
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>Top P</small>
+                                        <input type="range" id="top_p_google_slider" class="neo-range-slider" min="0" max="1"
+                                            step="0.01">
+                                        <input type="number" id="top_p_google" class="neo-range-input" min="0" max="1" step="0.01">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Vertex AI 전용 파라미터 -->
+                            <div class="parameter-group vertexai_params" style="display: none;">
+                                <div class="parameter-row">
+                                    <div class="parameterbox flex-container gap0">
+                                        <small title="작으면 긴 메시지를 여러 요청으로 나눠 보내요 (요청마다 프롬프트 · 문맥이 다시 들어가요). 응답 길이 × 1.2자까지 한 번에 묶여요 (예: 24000 이면 약 28800자).">최대 응답 길이</small>
+                                        <input type="range" id="max_length_vertexai_slider" class="neo-range-slider" min="0"
+                                            max="160000" step="1">
+                                        <input type="number" id="max_length_vertexai" class="neo-range-input" min="0" max="Infinity"
+                                            step="1">
+                                    </div>
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>온도</small>
+                                        <input type="range" id="temperature_vertexai_slider" class="neo-range-slider" min="0"
+                                            max="2" step="0.01">
+                                        <input type="number" id="temperature_vertexai" class="neo-range-input" min="0" max="2"
+                                            step="0.01">
+                                    </div>
+                                </div>
+                                <div class="parameter-row">
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>Top K</small>
+                                        <input type="range" id="top_k_vertexai_slider" class="neo-range-slider" min="0" max="100"
+                                            step="1">
+                                        <input type="number" id="top_k_vertexai" class="neo-range-input" min="0" max="100" step="1">
+                                    </div>
+                                    <div class="parameterbox flex-container gap0">
+                                        <small>Top P</small>
+                                        <input type="range" id="top_p_vertexai_slider" class="neo-range-slider" min="0" max="1"
+                                            step="0.01">
+                                        <input type="number" id="top_p_vertexai" class="neo-range-input" min="0" max="1"
+                                            step="0.01">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <small id="llm_max_length_warn" class="llmt-desc" style="display:none">최대 응답 길이가 160000 을 넘었어요. 막지는 않지만, 모델 한도보다 크면 공급자가 요청을 거절할 수 있어요.</small>
+                    </div>
+                </section>
+
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-route"></i><span>리버스 프록시</span></header>
+                    <div class="llmt-card-body">
+                        <label class="checkbox_label llmt-check" for="llm_use_reverse_proxy">
+                            <input type="checkbox" id="llm_use_reverse_proxy"><span>리버스 프록시 사용</span>
+                        </label>
+                        <div class="llmt-field">
+                            <label for="llm_reverse_proxy_url" class="llmt-label">리버스 프록시 주소</label>
+                            <input id="llm_reverse_proxy_url" type="text" class="text_pole" placeholder="예: https://myproxy.com/v1">
+                        </div>
+                        <div class="llmt-field">
+                            <label for="llm_reverse_proxy_password" class="llmt-label">리버스 프록시 비밀번호</label>
+                            <div class="password-container">
+                                <input id="llm_reverse_proxy_password" type="password" class="text_pole" placeholder="비밀번호를 입력하세요."
+                                    autocomplete="off">
+                                <div id="llm_reverse_proxy_password_show" title="비밀번호 보기"
+                                    class="menu_button fa-solid fa-eye-slash fa-fw"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                </div>
+            </div>
+
+            <!-- ───────────── 프롬프트 탭 ───────────── -->
+            <div class="llmt-panel" role="tabpanel" data-llmt-panel="prompt">
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-pen-nib"></i><span>프롬프트</span></header>
+                    <div class="llmt-card-body">
+                        <div class="llmt-field">
+                            <label for="prompt_select" class="llmt-label">프롬프트 선택</label>
+                            <div class="prompt-select-container">
+                                <select id="prompt_select" class="text_pole">
+                                    <option value="llm_prompt_chat">채팅 번역 프롬프트</option>
+                                    <option disabled>─────────────────</option>
+                                    <option value="llm_prompt_retranslate_correction">보조 · 재번역 (교정) 프롬프트</option>
+                                    <option value="llm_prompt_retranslate_guidance">보조 · 재번역 (지침교정) 프롬프트</option>
+                                    <option value="llm_prompt_retranslate_paragraph">보조 · 재번역 (문단 수 맞추기) 프롬프트</option>
+                                    <option value="llm_prompt_input">보조 · 입력 번역 프롬프트</option>
+                                    <option value="llm_prompt_send">보조 · 보내기 번역 프롬프트</option>
+                                    <option value="llm_prefill_content">보조 · 프리필</option>
+                                </select>
+                                <button id="prompt_save_button" class="menu_button small-button" title="프롬프트 저장">
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                </button>
+                                <button id="addPromptBtn" class="menu_button small-button" title="프롬프트 추가">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                                <button id="deletePromptBtn" class="menu_button small-button" title="프롬프트 삭제">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                                <button id="llm_prompt_reset_button" class="menu_button small-button" title="기본값으로 되돌리기" aria-label="기본값으로 되돌리기" hidden>
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                </button>
+                            </div>
+                            <small class="llmt-desc">
+                                <strong>채팅 번역 프롬프트</strong> 또는 <strong>커스텀 프롬프트</strong>를 선택하면 메시지 번역 시 적용돼요.<br>
+                                이름 앞에 「보조」가 붙은 프롬프트(재번역, 입력 번역, 보내기 번역, 프리필)는 수정만 가능하며 선택시 메시지 번역에는 채팅 번역 프롬프트가 사용돼요.
+                            </small>
+                        </div>
+                        <!-- 통합 프롬프트 편집 영역 -->
+                        <textarea id="llm_prompt_editor" class="text_pole" placeholder="프롬프트를 입력하세요." rows="6"></textarea>
+                    </div>
+                </section>
+
+                <section class="llmt-card">
+                    <header class="llmt-card-head">
+                        <i class="fa-solid fa-scroll"></i><span>규칙 프롬프트 (채팅별)</span>
+                        <i class="fas fa-edit rule-prompt-editor-button llmt-head-action interactable" role="button" aria-label="규칙 프롬프트 편집" data-target-textarea="llm_rule_prompt"
+                            data-modal-title="규칙 프롬프트 편집" data-for="llm_rule_prompt" title="규칙 프롬프트 편집"></i>
+                    </header>
+                    <div class="llmt-card-body">
+                        <small class="llmt-desc">현재 채팅에만 적용되는 번역 규칙이에요. 다른 채팅으로 옮기면 그 채팅의 규칙으로 바뀌어요.</small>
+                        <textarea id="llm_rule_prompt" class="text_pole" placeholder="이 채팅에만 적용될 번역 규칙을 입력하세요." rows="3"></textarea>
+                    </div>
+                </section>
+
+                <!-- [1.8.0] 용어집 -->
+                <section class="llmt-card" id="llmt_glossary_card">
+                    <header class="llmt-card-head">
+                        <i class="fa-solid fa-book"></i><span>용어집</span>
+                        <i class="fa-solid fa-up-right-and-down-left-from-center llmt-head-action llmt-gl-expand interactable" id="llm_glossary_expand" role="button" aria-label="크게 보기"></i>
+                        <label class="checkbox_label llmt-check llmt-gl-enable" for="llm_glossary_enabled">
+                            <input type="checkbox" id="llm_glossary_enabled" checked><span>사용</span>
+                        </label>
+                    </header>
+                    <div class="llmt-card-body">
+                        <small class="llmt-desc">이름·호칭·고유명사를 정해 둔 번역으로 고정해요. 원문에 그 말이 있을 때만 프롬프트에 들어가요. 번역을 쉼표로 여러 개 적으면 (길드, 조합, 상인회) 맥락에 맞는 것을 골라 쓰고, 원문도 쉼표로 여러 표기를 적을 수 있어요 (Guild, Merchant Guild).</small>
+                        <div class="llmt-gl-scopes" role="tablist">
+                            <button type="button" class="llmt-gl-scope active" data-scope="char">이 캐릭터</button>
+                            <button type="button" class="llmt-gl-scope" data-scope="global">전체</button>
+                            <span class="llmt-gl-count"></span>
+                            <button type="button" class="llmt-gl-icon llmt-gl-sort" id="llm_glossary_sort" aria-label="정렬">가</button>
+                        </div>
+                        <div class="llmt-gl-list"></div>
+                        <div class="llmt-gl-add">
+                            <input type="text" class="text_pole" id="llm_glossary_src" placeholder="원문" autocomplete="off">
+                            <i class="fa-solid fa-arrow-right llmt-gl-arrow"></i>
+                            <input type="text" class="text_pole" id="llm_glossary_dst" placeholder="번역" autocomplete="off">
+                            <button type="button" class="llmt-gl-icon llmt-gl-addbtn" id="llm_glossary_add" aria-label="넣기"><i class="fa-solid fa-plus"></i><i class="fa-solid fa-check"></i></button>
+                        </div>
+                        <div class="llmt-gl-suggest" hidden></div>
+                        <div class="llmt-gl-actions">
+                            <button type="button" class="menu_button llmt-gl-extract" id="llm_glossary_extract"><i class="fa-solid fa-wand-magic-sparkles"></i><span>번역문에서 뽑기</span></button>
+                            <button type="button" class="menu_button llmt-gl-extract" id="llm_glossary_from_wi"><i class="fa-solid fa-book-atlas"></i><span>월드인포에서 뽑기</span></button>
+                            <label class="checkbox_label llmt-check" for="llm_glossary_apply_send">
+                                <input type="checkbox" id="llm_glossary_apply_send" checked><span>보내기 번역에도 (거꾸로)</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-comments"></i><span>프리필 · 문맥</span></header>
+                    <div class="llmt-card-body">
+                        <label class="checkbox_label llmt-check" for="llm_prefill_toggle">
+                            <input type="checkbox" id="llm_prefill_toggle"><span>프리필 사용</span>
+                        </label>
+                        <small class="llmt-desc">프롬프트 목록의 「보조 · 프리필」 내용을 AI 응답 앞에 미리 채워서 보내요.</small>
+
+                        <div class="llmt-divider"></div>
+
+                        <!-- llmContext 설정 -->
+                        <label class="llmt-label" for="llm_context_message_mode">참고할 최근 대화</label>
+                        <div id="llm_context_unused" class="llmt-context-unused" hidden>
+                            <small class="llmt-desc">지금 번역 프롬프트에 <code>{{llmContext}}</code> 자리가 없어 채팅 번역에는 아래 설정이 쓰이지 않아요.</small>
+                            <button id="llm_context_slot_insert" class="menu_button" type="button"><i class="fa-solid fa-plus"></i><span>프롬프트에 넣기</span></button>
+                        </div>
+                        <select id="llm_context_message_mode" class="neo-select">
+                            <option value="manual">개수 지정</option>
+                            <option value="auto">자동 · 현재 컨텍스트</option>
+                        </select>
+                        <small id="llm_context_auto_summary" class="llmt-desc" style="display:none">본채팅의 현재 컨텍스트에 맞춰 요청마다 계산해요.</small>
+                        <div id="llm_context_manual_range" class="range-block">
+                            <input type="range" id="llm_context_message_count" aria-label="참고할 최근 대화 개수" class="neo-range-slider" min="1" max="20" value="5">
+                            <input type="number" id="llm_context_message_count_value" aria-label="참고할 최근 대화 개수" class="neo-range-input" min="1" max="Infinity"
+                                value="5">
+                        </div>
+                        <label class="checkbox_label llmt-check" for="llm_context_include_user">
+                            <input type="checkbox" id="llm_context_include_user"><span>{{llmContext}}에 유저 메시지 포함</span>
+                        </label>
+                        <label class="checkbox_label llmt-check" for="llm_context_exclude_last">
+                            <input type="checkbox" id="llm_context_exclude_last" checked><span>{{llmContext}}에서 마지막 메시지 제외 (채팅 번역용)</span>
+                        </label>
+                        <small class="llmt-desc">
+                            프롬프트의 <code>{{llmContext}}</code>와 보내기 번역의 최근 대화 참고에 함께 적용돼요. 자동은 기본 지시와 응답 길이를 빼고 대화 전체 단위로 골라요.<br>
+                            "마지막 메시지 제외"는 채팅 번역에만 적용돼요 (번역 대상과 중복 방지).
+                        </small>
+                    </div>
+                </section>
+
+                <!-- 숨겨진 텍스트 영역들 (데이터 보관용) -->
+                <textarea id="llm_prompt_chat" style="display: none;"></textarea>
+                <textarea id="llm_prompt_retranslate_correction" style="display: none;"></textarea>
+                <textarea id="llm_prompt_retranslate_guidance" style="display: none;"></textarea>
+                <textarea id="llm_prompt_retranslate_paragraph" style="display: none;"></textarea>
+                <textarea id="llm_prompt_input" style="display: none;"></textarea>
+                <textarea id="llm_prompt_send" style="display: none;"></textarea>
+                <textarea id="llm_prefill_content" style="display: none;"></textarea>
+            </div>
+
+            <!-- ───────────── 데이터 탭 ───────────── -->
+            <div class="llmt-panel" role="tabpanel" data-llmt-panel="data">
+                <p class="llmt-desc">원문을 수정하면 저장된 문단 번역을 재사용하고 바뀐 문단만 번역해요. 새 방식으로 번역한 글부터 적용되며, 첫 번역은 문단들을 묶어서 한 번에 요청하고, 수정할 때는 바뀐 문단만 묶어서 요청해요. 긴 글은 응답 길이에 맞춰 몇 묶음으로 나눠요. 문단 캐시는 이 브라우저에 최대 30일 보관하고, 번역 DB 전체 삭제 시 함께 지워요. 번역 지침·연결 설정이 달라지거나 HTML·코드를 안전하게 나눌 수 없으면 다시 번역해요.</p>
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-language"></i><span>전체 번역</span></header>
+                    <div class="llmt-card-body">
+                        <div class="llmt-field">
+                            <label for="throttle_delay" class="llmt-label">전체 번역 딜레이 <small>(ms)</small></label>
+                            <small class="llmt-desc">채팅 전체를 번역할 때 메시지 사이에 기다릴 시간이에요. API 호출 한도에 걸리면 늘려 주세요.</small>
+                            <input type="number" id="throttle_delay" min="0" value="0" class="text_pole" step="1">
+                        </div>
+                        <!-- 번역 삭제 -->
+                        <div id="llm_translation_clear" class="menu_button">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>번역 삭제</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-database"></i><span>번역 DB</span></header>
+                    <div class="llmt-card-body">
+                        <div class="translation-backup-buttons bl-btn-grid">
+                            <button id="llm_translation_download" class="menu_button">
+                                <i class="fa-solid fa-download"></i>
+                                <span>번역DB 다운로드</span>
+                            </button>
+                            <label for="llm_translation_restore" class="menu_button">
+                                <i class="fa-solid fa-upload"></i>
+                                <span>번역DB 복원</span>
+                            </label>
+                            <input type="file" id="llm_translation_restore" style="display:none;">
+                            <button id="llm_translation_delete" class="menu_button">
+                                <i class="fa-solid fa-trash"></i>
+                                <span>번역DB 삭제</span>
+                            </button>
+                            <div id="llm_translator_db_tool_setup_button" class="menu_button">
+                                <i class="fa-solid fa-tools"></i>
+                                <span>DB 관리 도구 준비</span>
+                            </div>
+                        </div>
+                        <label class="checkbox_label llmt-check" for="llm_db_tool_qr">
+                            <input type="checkbox" id="llm_db_tool_qr"><span>입력창에 DB 관리 단추 두기</span>
+                        </label>
+                        <small class="llmt-desc">끄면 입력창의 DB 관리 단추를 숨기고 다시 만들지 않아요.</small>
+                    </div>
+                </section>
+
+                <section class="llmt-card">
+                    <header class="llmt-card-head"><i class="fa-solid fa-box-archive"></i><span>설정 백업</span></header>
+                    <div class="llmt-card-body">
+                        <small class="llmt-desc">프롬프트와 프리셋을 JSON 파일로 내보내거나 다시 가져와요.</small>
+                        <div class="translation-backup-buttons bl-btn-grid">
+                            <button id="llm_preset_export" class="menu_button">
+                                <i class="fa-solid fa-file-export"></i>
+                                <span>설정 내보내기</span>
+                            </button>
+                            <label for="llm_preset_import_file" class="menu_button">
+                                <i class="fa-solid fa-file-import"></i>
+                                <span>설정 가져오기</span>
+                            </label>
+                            <input type="file" id="llm_preset_import_file" accept=".json" style="display: none;">
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

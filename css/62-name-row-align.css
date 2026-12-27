@@ -1,0 +1,72 @@
+/* ===== css/62-name-row-align.css =====
+   5.8.3 정보 정렬 — 큰 프로필이 아닐 때(작은 프로필 · 프로필 없음). 채팅 › 캐릭터 이름·시간 / 내 이름·시간 › 정보 정렬 (profile/userProfile.nameRowAlign).
+   전에는 정보 정렬이 상단 큰 프로필(40 · 42 · 43)에만 먹어서 메신저 모양(내 말풍선 = 오른쪽)에서 오른쪽을 골라도 아무 일이 없었다.
+   apply.js 가 왼쪽(기본)이 아닐 때만 body 에 salty-namerow-<가운데|오른쪽>(캐릭터) · salty-user-namerow-<…>(내 메시지)를 붙인다
+   → 기본값이면 이 파일은 아무것도 안 바꾼다. 큰 프로필이면 클래스가 안 붙는다 (그쪽은 nameAlign 그대로).
+   · 이름 줄: 오른쪽 = 이름 · 시간(· 모델 아이콘)을 버튼(⋯ · 연필, 그대로 줄 끝) 바로 옆으로. 가운데 = 이름 · 시간 · 버튼을 한 묶음으로 줄 가운데.
+   · 메타 줄(#번호 · 걸린 시간 · 토큰): 05-chat 격자의 남는 칸(1fr)을 메타 앞으로 옮긴다 — 세 칸 뒤 --bl-meta-trail 은 카드 안쪽 여백.
+     내 말풍선(프로필 없음)은 메타가 한 줄 묶음(06-chat-text)이라 묶음 안에서 끝/가운데로.
+     작은 사진은 '번호 · 시간 줄 위치'(metaSide)가 '사진 따라'일 때 정보 정렬을 따른다 (apply.js → salty-user-meta-right · -center).
+   · 실리태번 안내(.smallSysMes) · 해설(type=narrator) · 시스템 글은 그대로 — 숨긴 메시지(type 빈 값)는 주인 메시지처럼. */
+
+/* 이름 줄 */
+body.salty.salty-namerow-right :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])) .ch_name > .flex1,
+body.salty.salty-namerow-right :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])) .ch_name > .flex1 > .alignItemsBaseline,
+body.salty.salty-user-namerow-right :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes[is_user="true"]:not(.smallSysMes) .ch_name > .flex1,
+body.salty.salty-user-namerow-right :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes[is_user="true"]:not(.smallSysMes) .ch_name > .flex1 > .alignItemsBaseline {
+  justify-content: flex-end;
+  text-align: right;
+}
+body.salty.salty-namerow-center :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])) .ch_name > .flex1,
+body.salty.salty-namerow-center :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])) .ch_name > .flex1 > .alignItemsBaseline,
+body.salty.salty-user-namerow-center :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes[is_user="true"]:not(.smallSysMes) .ch_name > .flex1,
+body.salty.salty-user-namerow-center :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes[is_user="true"]:not(.smallSysMes) .ch_name > .flex1 > .alignItemsBaseline {
+  justify-content: center;
+  text-align: center;
+}
+/* 가운데는 이름 · 시간 · 버튼을 한 묶음으로 줄 가운데에 — 메타 줄과 같은 가운데 선 (버튼만 줄 끝에 두면 두 줄의 가운데가 버튼 폭의 절반만큼 어긋났다: 412px 에서 56~68px) */
+body.salty.salty-namerow-center :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])) .ch_name,
+body.salty.salty-user-namerow-center :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes[is_user="true"]:not(.smallSysMes) .ch_name {
+  justify-content: center;
+}
+body.salty.salty-namerow-center :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])) .ch_name > .flex1,
+body.salty.salty-user-namerow-center :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes[is_user="true"]:not(.smallSysMes) .ch_name > .flex1 {
+  flex: 0 1 auto;
+}
+
+/* 메타 줄 — 05-chat 격자(체크칸 · 아바타 · 들여쓰기 · 메타 세 칸 · 나머지): 캐릭터, 그리고 내 메시지 중 글자만 · 카드 · 테이블(프로필 없음) */
+body.salty.salty-namerow-right:not(.no-timer.no-tokenCount.no-mesIDDisplay) :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])),
+body.salty.salty-user-namerow-right:not(.salty-user-bubble, .salty-user-profile-custom):not(.no-timer.no-tokenCount.no-mesIDDisplay) :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes[is_user="true"]:not(.smallSysMes) {
+  grid-template-columns: auto auto var(--salty-meta-inset, 0px) minmax(0, 1fr) auto auto auto var(--bl-meta-trail, 0px);
+}
+body.salty.salty-namerow-center:not(.no-timer.no-tokenCount.no-mesIDDisplay) :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])),
+body.salty.salty-user-namerow-center:not(.salty-user-bubble, .salty-user-profile-custom):not(.no-timer.no-tokenCount.no-mesIDDisplay) :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes[is_user="true"]:not(.smallSysMes) {
+  grid-template-columns: auto auto var(--salty-meta-inset, 0px) minmax(0, 1fr) auto auto auto minmax(0, 1fr) var(--bl-meta-trail, 0px);
+}
+body.salty:is(.salty-namerow-right, .salty-namerow-center):not(.no-timer.no-tokenCount.no-mesIDDisplay) :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])) > .mesAvatarWrapper > .mesIDDisplay,
+body.salty:is(.salty-user-namerow-right, .salty-user-namerow-center):not(.salty-user-bubble, .salty-user-profile-custom):not(.no-timer.no-tokenCount.no-mesIDDisplay) :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes[is_user="true"]:not(.smallSysMes) > .mesAvatarWrapper > .mesIDDisplay {
+  grid-area: 1 / 5;
+}
+body.salty:is(.salty-namerow-right, .salty-namerow-center):not(.no-timer.no-tokenCount.no-mesIDDisplay) :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])) > .mesAvatarWrapper > .mes_timer,
+body.salty:is(.salty-user-namerow-right, .salty-user-namerow-center):not(.salty-user-bubble, .salty-user-profile-custom):not(.no-timer.no-tokenCount.no-mesIDDisplay) :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes[is_user="true"]:not(.smallSysMes) > .mesAvatarWrapper > .mes_timer {
+  grid-area: 1 / 6;
+}
+body.salty:is(.salty-namerow-right, .salty-namerow-center):not(.no-timer.no-tokenCount.no-mesIDDisplay) :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])) > .mesAvatarWrapper > .tokenCounterDisplay,
+body.salty:is(.salty-user-namerow-right, .salty-user-namerow-center):not(.salty-user-bubble, .salty-user-profile-custom):not(.no-timer.no-tokenCount.no-mesIDDisplay) :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes[is_user="true"]:not(.smallSysMes) > .mesAvatarWrapper > .tokenCounterDisplay {
+  grid-area: 1 / 7;
+}
+
+body.salty.salty-profile-mode-none:is(.salty-namerow-right, .salty-namerow-center) :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not([is_system="true"]):not(.smallSysMes, [type="narrator"]),
+body.salty.salty-user-profile-mode-none:is(.salty-user-table, .salty-user-plain):is(.salty-user-namerow-right, .salty-user-namerow-center) :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes[is_user="true"]:not([is_system="true"]):not(.smallSysMes) {
+  --salty-meta-inset: 0px;
+}
+
+/* 늘 펼쳐 두기(실리태번 설정): 버튼이 이름 줄 아래 한 줄 — 05-chat 은 왼쪽부터 늘어놓으니 그 줄도 같은 쪽으로 */
+body.salty.expandMessageActions.salty-namerow-right :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])) .mes_buttons,
+body.salty.expandMessageActions.salty-user-namerow-right :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes[is_user="true"]:not(.smallSysMes) .mes_buttons {
+  justify-content: flex-end;
+}
+body.salty.expandMessageActions.salty-namerow-center :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])) .mes_buttons,
+body.salty.expandMessageActions.salty-user-namerow-center :is(#chat, #salty-nochat, .salty-preview[data-prev="chat"]) .mes[is_user="true"]:not(.smallSysMes) .mes_buttons {
+  justify-content: center;
+}

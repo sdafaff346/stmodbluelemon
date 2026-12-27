@@ -1,0 +1,45 @@
+#regex-link-settings{--rl-version:"1.2.1"}
+#regex-link-settings .inline-drawer-content{display:flex;flex-direction:column;gap:12px;text-align:left}
+.rl-summary{margin:0}
+.rlk-empty{margin:0;opacity:.75}
+.rlk-keep{display:grid;grid-template-columns:auto minmax(0,1fr) 72px;align-items:center;gap:10px;margin:0}
+.rlk-keep span{display:flex;flex-direction:column;min-width:0}
+.rlk-keep small{opacity:.7}
+.rlk-keep input[type="number"]{width:72px;min-width:0}
+.rl-modules{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.rl-module{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:var(--salty-shade,var(--SmartThemeBlurTintColor,#3333))}
+.rl-module-head{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rl-module-head b{text-transform:capitalize}
+.rl-module-head small{opacity:.7}
+.rl-owners{display:flex;flex-wrap:wrap;gap:4px}
+.rl-owner{padding:1px 8px;border-radius:999px;background:var(--salty-shade-2,#4444);font-size:.85em;opacity:.65}
+.rl-owner.on{background:var(--salty-accent-13,var(--salty-shade-2,#4444));color:var(--salty-accent-ink,var(--salty-accent,inherit));opacity:1}
+.rl-mode{align-self:flex-start;min-width:0}
+@media (max-width:600px){.rl-modules{grid-template-columns:1fr}}
+/* 촘촘하게 (번역 설정 창 결): 설명은 작게 · 팝업에서는 접기 꺾쇠 없이 제목만 */
+#regex-link-settings .salty-note{margin:0;font-size:var(--bl-ts-meta,12.5px);line-height:1.5;color:var(--salty-muted,inherit);opacity:1}
+#regex-link-settings .rlk-keep b{font-weight:inherit}
+#regex-link-settings .rlk-keep small{font-size:var(--bl-ts-meta,12.5px);line-height:1.5;color:var(--salty-muted,inherit);opacity:1}
+#regex-link-settings .rl-module-head small{font-size:var(--bl-ts-meta,12.5px);line-height:1.5;color:var(--salty-muted,inherit);opacity:1}
+.popup-content #regex-link-settings:not(.bl-embedded-settings)>.inline-drawer-header{min-height:0!important;padding:0 0 2px!important;cursor:default;pointer-events:none}
+.popup-content #regex-link-settings:not(.bl-embedded-settings)>.inline-drawer-header .inline-drawer-icon{display:none}
+/* 2026-10-12 쓸데없는 줄바꿈: 「최근 메시지에 그 모듈이 있으면 켜 둠」 줄은 설명이 이름 칸(239px)에 갇혀 두 줄이고, 폰 큰 글씨에서는 이름도 1px 모자라 두 줄이었다
+   → 「체크 · 이름 · 숫자」 한 줄, 설명은 그 아래 이름 칸부터 끝까지(숫자 칸 폭까지). 체크 바깥 여백 0 · 칸 사이 8 로 이름 칸 +11px */
+#regex-link-settings .rlk-keep{column-gap:8px;row-gap:2px}
+#regex-link-settings .rlk-keep>span{display:contents}
+#regex-link-settings .rlk-keep>input[type="checkbox"]{grid-column:1;grid-row:1;margin:0}
+#regex-link-settings .rlk-keep>span>b{grid-column:2;grid-row:1;min-width:0}
+#regex-link-settings .rlk-keep>input[type="number"]{grid-column:3;grid-row:1}
+#regex-link-settings .rlk-keep>span>small{grid-column:2/-1;grid-row:2;min-width:0}
+/* 1.1.2 직접 바꾼 정규식: 이름(보조 글자) · 「자동으로」 한 줄 — 이름이 길면 이름 칸만 꺾인다 */
+#regex-link-settings .rl-manual{display:flex;align-items:center;gap:8px;min-width:0}
+#regex-link-settings .rl-manual small{flex:1 1 auto;min-width:0;font-size:var(--bl-ts-meta,12.5px);line-height:1.5;color:var(--salty-muted,inherit);overflow-wrap:anywhere}
+#regex-link-settings .rl-manual .rl-auto{flex:0 0 auto;min-height:36px;margin:0;padding:0 10px;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){#regex-link-settings .rl-manual .rl-auto{min-height:34px}}
+
+/* 실행 시간과 최적화 옵션도 같은 창의 공용 부품으로 보여요. */
+#regex-link-settings .rlk-performance { border: 1px solid var(--salty-line); border-radius: var(--bl-r-md,12px); padding: 10px 12px; min-width: 0; }
+#regex-link-settings .rlk-performance > summary { cursor: pointer; font-weight: 650; }
+#regex-link-settings .rlk-performance > :not(summary) { margin-top: 10px; }
+#regex-link-settings [data-performance-panel] { min-width: 0; max-width: 100%; }
+#regex-link-settings [data-performance-panel][hidden] { display: none !important; }

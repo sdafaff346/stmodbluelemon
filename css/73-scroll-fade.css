@@ -1,0 +1,53 @@
+/* ===== css/73-scroll-fade.css =====
+   8.2.3 세로 스크롤 칸의 넘친 쪽 흐림 — src/scroll-fade.js 가 scroll · resize 때 넘친 쪽만 data-bl-fade-y="top|bottom|both" 를 붙인다(가로 data-bl-fade 와 따로).
+   스크롤바(77 에서 숨김) 대신 「더 있음」을 보여 준다(스크롤바는 숨긴 채 넘친 쪽만 흐리게).
+   넘칠 때만 속성이 붙으므로 맞는 칸에는 흐림 규칙이 아예 없다. 끄기는 탭 줄 흐림과 같은 길(html#bl-tab-scroll-off).
+   98-tab-strips 는 「높이 · 글꼴을 바꾸지 않는다」는 시험이 지키는 파일이라 따로 둔다.
+   ① 흐림은 전부 mask-image — 스크롤 칸 안에 아무것도 더하지 않는다. 서랍(.drawer-content)에 가상 요소 자식(sticky 덮개)을 두면 그것이 있기만 해도
+      (sticky 가 아니고 opacity 가 고정이어도) 확장 설정 서랍의 폰 4배 CPU 스크롤 80프레임에 긴 작업 4~6개(0.8~1.3초)가 생기고 mask 는 0개다(리그 10-29 · 10-30 재확인).
+   ② 흐림은 「칸 안에 내용이 더 있다」는 표시라 칸 안 내용만 가리고 칸의 바탕은 그대로여야 한다. 자기 바탕이 없는 칸(캐릭터 목록 · 접힘 칸 · 팝업 본문 · 월드인포 목록 ·
+      테마 설정 창 · 애드온 창)은 비치는 것이 같은 면에 있는 부모(시트 · 팝업)의 바탕뿐이라 mask 로 충분하다. 서랍은 01-smear 가 같은 요소에 시트 바탕(--bl-fill-page)을
+      칠하는데 실리태번은 서랍 자신을 스크롤시켜(.openDrawer { overflow-y: auto }) mask 가 바탕까지 투명하게 만든다 — 폰은 서랍이 입력줄 위까지 내려와
+      (mobile-styles: fixed · 100dvh - 45px) 채팅 입력줄의 깃털 · 폰 · 보내기 아이콘이 서랍 아래 가장자리에 그대로 보였다(8.2.4 폰). PC 는 서랍 바닥 뒤의 채팅이 같은 식.
+      그래서 서랍 뒤에 같은 자리 · 같은 색의 받침을 깐다: 서랍 바깥 실제 요소(#top-settings-holder > .bl-drawer-backing — scroll-fade.js 가 hidden 으로 한 번 붙이고 여기서만 보임, fixed, z -1)를 CSS 앵커 위치로 서랍 상자에 맞춘다 —
+      서랍 안에는 아무것도 더하지 않아 스크롤 비용이 그대로고, 열리는 전환 · 창 크기 · 이동 UI 끌기도 배치가 따라간다. 앵커 위치(Chrome 125 · Safari 26 이상)가 없는
+      브라우저는 서랍 흐림만 끈다(비치는 것보다 낫다). 받침은 넘친 서랍이 없으면 폴백값(0 크기)으로 보이지 않는다.
+   ③ 1.0.0 퇴행 고침: 처음엔 받침을 #top-settings-holder::after 가상 요소로 그렸는데, 실리태번 코어의 #top-settings-holder:has(…) 규칙 때문에 서랍 안이 바뀔 때마다
+      #top-settings-holder 가 다시 계산되고 그때마다 가상 요소 스타일도 새로 맞춰, 월드인포 서랍을 한 번 연 뒤 프롬프트 토글 · 토큰 세기 · 서랍 열기가 느려졌다
+      (폰 4배 리그 · 같은 판에서 가상 요소만 끄면 토글 1,462 → 694ms · 실리태번 설정 서랍 987 → 483ms. 앵커 함수 · 앵커 이름 · fixed 를 바꿔도 그대로 느렸고 가상 요소가 있다는 것 자체가 비용).
+      같은 규칙을 실제 요소에 걸면 가상 요소 없음과 같다(토글 799 · 서랍 435ms ↔ 없음 839 · 513ms). 그래서 #top-settings-holder 에는 가상 요소를 두지 않는다. ===== */
+/* 1.5.x 껍데기 CSS 무게: 흐림 폭(28px)은 값으로 바로 적어요. 예전엔 넘친 칸에 사용자 속성(--bl-fade-y)으로 달았는데, 사용자 속성은 아래로 물려져서
+   서랍을 열어 넘침 표시(data-bl-fade-y)가 붙는 순간 서랍 안 요소 전부(설정 서랍 790개)를 한 번 더 다시 계산했어요(추적: 서랍 열기의 큰 재계산 2번 중 1번). */
+html:not(#bl-tab-scroll-off) body.salty [data-bl-fade-y="bottom"] { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
+html:not(#bl-tab-scroll-off) body.salty [data-bl-fade-y="top"] { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28px); mask-image: linear-gradient(to bottom, transparent, #000 28px); }
+html:not(#bl-tab-scroll-off) body.salty [data-bl-fade-y="both"] { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+/* 1.5.2 받침이 없는 서랍 꼴 창은 흐림을 걸지 않아요(사용자 「이야기 리듬 투명하게 보인다」 — 프롬프트 편집 창을 내리면 맨 위로 뒤의 프롬프트 목록 줄이 비쳤어요):
+   .drawer-content 는 제 바탕을 칠하는 면이라 mask 가 바탕까지 투명하게 만들어요. 아래 ② 의 받침은 위 막대 묶음(#top-settings-holder) 안 서랍에만 깔리는데,
+   프롬프트 편집 창(#completion_prompt_manager_popup)과 이동 UI 로 옮긴 창(#movingDivs)은 그 밖이라 받침 없이 mask 만 걸려 뒤가 그대로 비쳤어요. 묶음 밖의 서랍 꼴 창은 mask 없이(불투명 그대로). */
+html:not(#bl-tab-scroll-off) body.salty .drawer-content[data-bl-fade-y]:not(#top-settings-holder .drawer-content) { -webkit-mask-image: none; mask-image: none; }
+/* 1.6.9 미트볼 상태창 창(과 그 안 스크롤 칸)은 흐림을 걸지 않아요 — 11-17 사용자 폰 「또」(1.5.1 · 1.6.8 두 번): 관계 카드 하나에서
+   위치 지정 요소(단추 넷 · 막대 길과 막대 — 손가락 화면에서 단추는 누를 자리 상자 때문에 position: relative)만 통째로 안 칠해지고 글자 · 얼굴 · 단계 딱지는 보였어요.
+   그 카드 안 요소를 하나씩 대 보면 빠진 것 = 위치 지정 요소 전부 · 보인 것 = 아닌 것 전부예요. 원작 창에는 mask 가 없고, 테마만 그 스크롤 칸에 mask(넘친 쪽 흐림)를 걸고
+   스크롤할 때마다 top · bottom · both 로 바꿔 다시 칠하게 해요 — 폰 크롬의 mask 스크롤 칸 안 위치 지정 층 덜 칠하기로 봐요(PC 리그 · 같은 자료로는 안 생겨 폰 확인은 사용자 몫). */
+/*   상태창 창(.ss-panel-pop 를 담은 창)만 — 만들기 창 등 다른 미트볼 창은 그대로(mask 를 빼면 만들기 창 머리 아이콘이 관문에서 0.81px 어긋나 재요). */
+html:not(#bl-tab-scroll-off) body.salty dialog.ss-dlg .popup-content[data-bl-fade-y]:has(> .ss-panel-pop), html:not(#bl-tab-scroll-off) body.salty .ss-panel-pop [data-bl-fade-y] { -webkit-mask-image: none; mask-image: none; }
+/* ② 서랍 받침 — 위 막대 묶음 안의 서랍만(이동 UI 로 #movingDivs 에 옮긴 서랍은 다른 쌓임 맥락이라 받침이 위로 올라올 수 있어 제외) */
+@supports (anchor-name: --bl-drawer) and (width: anchor-size(--bl-drawer width, 0px)) {
+  html:not(#bl-tab-scroll-off) body.salty #top-settings-holder .drawer-content:is([data-bl-fade-y="top"], [data-bl-fade-y="bottom"], [data-bl-fade-y="both"]) { anchor-name: --bl-drawer; }
+  html:not(#bl-tab-scroll-off) body.salty #top-settings-holder > .bl-drawer-backing { display: block; position: fixed; z-index: -1; pointer-events: none; top: anchor(--bl-drawer top, 0px); left: anchor(--bl-drawer left, 0px); width: anchor-size(--bl-drawer width, 0px); height: anchor-size(--bl-drawer height, 0px); background: var(--bl-fill-page, var(--bl-page)); border-radius: 0 0 var(--bl-r-lg) var(--bl-r-lg); }
+  /* 1.9.8 폰 서랍 아래끝 가림(사용자 11-21 「패널 열었을 때 흐려지는 건 다 상태창 쪽에 맞춰 줘 · 확장 쪽 패널은 별로 안 흐려서 입체감 없음」):
+     채팅 위 상태 띠는 띠 높이까지 바탕색 그대로, 그 아래 16px 를 바탕색 → 투명으로 옅게 해 굴린 본문이 띠 밑으로 사라져요(그림자 · 흐림(backdrop) 없음 · 굴림 값 0).
+     서랍도 같은 꼴로: 열린 위 서랍은 넘치지 않아도 받침을 깔고, 받침을 서랍 아래끝에서 16px 더 내려 그 16px 를 바탕색 → 투명으로 옅게 해요.
+     넘친 서랍의 아래 mask(28px)는 그대로라 넘친 서랍은 서랍 안 끝 28px + 서랍 밖 16px 가 이어져 사라져요. 넘친 서랍은 mask 가 서랍 그림자까지 잘라 아래끝에 층이 없었던 것도 이 받침이 채워요.
+     받침 아래끝은 화면 밑을 넘지 않게(max-height = 화면 − 위 막대 · 폰 서랍 위끝은 위 막대 밑) — 높이 + 16px 만 두면 화면 끝까지 내려온 서랍에선 받침이 화면 밖 11px 를 넘어 문서가 그만큼 굴렀어요(관문 kt-wi 표시 상자 7px 어긋남).
+     받침의 기준 상자는 html(변형이 걸려 있어 높이 0)이라 bottom 앵커 식으로는 화면 밑을 못 잡아요(리그: bottom 이 −827px 로 풀림).
+     서랍 안에는 아무것도 안 더해요(가상 요소 · 사용자 속성 없음 — ① ③) · 받침은 이미 있는 실제 요소 하나 · 꾸밈은 바탕 그라데이션뿐.
+     폰(1000px 아래)만 — PC 서랍은 떠 있는 카드라 가로 전체 가림이 어울리지 않아요. 끄기 길은 탭 줄 흐림과 따로(#bl-drawer-scrim-off). */
+  @media screen and (max-width: 1000px) {
+    html:not(#bl-drawer-scrim-off) body.salty #top-settings-holder .drawer-content.openDrawer:not(.fillLeft, .fillRight) { anchor-name: --bl-drawer; }
+    html:not(#bl-drawer-scrim-off) body.salty #top-settings-holder > .bl-drawer-backing { display: block; position: fixed; z-index: -1; pointer-events: none; top: anchor(--bl-drawer top, 0px); left: anchor(--bl-drawer left, 0px); width: anchor-size(--bl-drawer width, 0px); height: calc(anchor-size(--bl-drawer height, 0px) + 16px); max-height: calc(100dvh - var(--topBarBlockSize, 40px)); background: linear-gradient(to bottom, var(--bl-page) calc(100% - 16px), transparent); border-radius: 0; }
+  }
+}
+@supports not ((anchor-name: --bl-drawer) and (width: anchor-size(--bl-drawer width, 0px))) {
+  html:not(#bl-tab-scroll-off) body.salty .drawer-content[data-bl-fade-y] { -webkit-mask-image: none; mask-image: none; }
+}

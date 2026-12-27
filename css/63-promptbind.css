@@ -1,0 +1,170 @@
+/* ===== css/63-promptbind.css =====
+   프롬프트 귀속 (6.0.4, src/promptbind.js): 실리태번 프롬프트 편집 창 맨 아래 「자동 켜기」 줄과 고르기 창.
+   ===== */
+body.salty .bl-pbind {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--SmartThemeBorderColor, var(--bl-fb-rgb-128-128-128-p35));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body.salty .bl-pbind-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+body.salty .bl-pbind-title {
+  font-weight: 650;
+  margin-right: 4px;
+}
+body.salty .bl-pbind .menu_button {
+  margin: 0;
+  padding: 4px 10px;
+  flex: 0 0 auto;
+  white-space: nowrap;   /* 6.0.5: 폰에서 「+ 지금 캐릭터」가 세 줄로 꺾였다 */
+}
+body.salty .bl-pbind .menu_button:disabled {
+  opacity: .45;
+  pointer-events: none;
+}
+body.salty .bl-pbind-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+body.salty .bl-pbind-chips[hidden] { display: none; }   /* 8.0.9 버그: 묶음이 없어 hidden 인데 flex 가 이겨 빈 줄이 그려졌어요(리그 사냥 10-27) */
+body.salty .bl-pbind-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 10px;
+  border: 1px solid var(--SmartThemeBorderColor, var(--bl-fb-rgb-128-128-128-p35));
+  border-radius: 999px;
+  font-size: .92em;
+  line-height: 1.3;
+  max-width: 100%;
+}
+body.salty .bl-pbind-chip.is-chat {
+  border-style: dashed;
+}
+body.salty .bl-pbind-x {
+  all: unset;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.05em;
+  line-height: 1;
+  opacity: .75;
+}
+body.salty .bl-pbind-x:hover,
+body.salty .bl-pbind-x:focus-visible {
+  opacity: 1;
+  background: var(--bl-grey-25);
+}
+body.salty .bl-pbind-hint {
+  line-height: 1.4;
+}
+/* 고르기 창 */
+body.salty .bl-pbind-dialog {
+  width: min(92vw, 520px);
+  padding: 12px;
+  border: 1px solid var(--SmartThemeBorderColor, var(--bl-fb-rgb-128-128-128-p35));
+  border-radius: 12px;
+  background: var(--SmartThemeBlurTintColor, var(--bl-fb-222));
+  color: var(--SmartThemeBodyColor, var(--bl-fb-eee));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+body.salty .bl-pbind-dialog::backdrop {
+  background: var(--bl-scrim);
+}
+body.salty .bl-pbind-dhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.salty .bl-pbind-dhead b {
+  flex: 0 1 auto;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.salty .bl-pbind-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+body.salty .bl-pbind-list {
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+}
+body.salty .bl-pbind-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+body.salty .bl-pbind-item:hover {
+  background: var(--bl-grey-15);
+}
+body.salty .bl-pbind-item input {
+  margin: 0;
+}
+body.salty .bl-pbind-item img,
+body.salty .bl-pbind-noimg {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  background: var(--bl-grey-20);
+}
+body.salty .bl-pbind-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.salty .bl-pbind-empty {
+  opacity: .7;
+  margin: 0;
+}
+/* 6.0.6: 정규식 목록은 한 줄에 하나 — 「DEM - …」 처럼 앞이 같은 긴 이름이 79개라 두 칸 격자에선 다 잘렸다. 곳(전역 · 이 캐릭터 · 프리셋)마다 작은 제목 줄. */
+body.salty .bl-pbind-list.is-regex {
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+body.salty .bl-pbind-list.is-regex .bl-pbind-item {
+  padding: 4px 8px;
+}
+body.salty .bl-pbind-list.is-regex .bl-pbind-item span:last-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+body.salty .bl-pbind-noimg.is-regex {
+  width: var(--bl-deco-pbind-mark);
+  height: var(--bl-deco-pbind-mark);
+  display: inline-grid;
+  place-items: center;
+  font-size: .75em;
+  font-weight: 650;
+  opacity: .8;
+}
+body.salty .bl-pbind-group {
+  grid-column: 1 / -1;
+  font-size: .85em;
+  font-weight: 650;
+  opacity: .7;
+  padding: 8px 8px 2px;
+}

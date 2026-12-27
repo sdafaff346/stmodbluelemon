@@ -1,0 +1,173 @@
+/* ===== css/86-touch-targets.css =====
+   7.0.5 손가락 화면(pointer: coarse)에서만 작은 칸의 「눌리는 넓이」를 44×44 까지 — 보이는 크기 · 배치 · 글자는 그대로.
+   7.2.4 설정 창 · 테마 자신의 칸은 테마가 꺼져 있어도(확장만 모드) 같은 상자 (html body …) — 실리태번 쪽 칸만 body.salty 아래 (디자인 전수조사: 확장만 모드의 설정 창에 작은 칸 수백 개).
+   칸마다 투명한 상자(가운데 맞춤, 너비 · 높이 = max(칸 크기, 44px))를 그 칸이 모양에 쓰지 않는 ::before 나 ::after 로 덧댄다
+   (66-ui-rhythm.css 의 머리 스위치와 같은 방식). 상자는 칸의 일부라 누르면 그 칸이 눌린다. 이웃이 44px 보다 가까우면
+   겹치는 곳은 뒤 칸이 받는다. 측정 · 사진: ../blue-lemonade-audit/touch-targets-20261017 (시험 tools/tests/touch-targets.mjs).
+   11-14 정규식 줄 켜고 끄기(실리태번 scriptTemplate: <label for="regex_disable"> 안에 숨은 input.disable_regex + 아이콘 둘)는 라벨에 상자를 달지 않는다(for 속성으로 고름 — :has 를 늘리지 않게) —
+   그 라벨은 for 가 없는 id 를 가리켜 눌러도 아무 칸도 안 바뀌고, 실리태번은 아이콘(.regex-toggle-on/off) click 으로만 값을 바꾼다.
+   라벨 상자(::before)가 켜짐 아이콘을 덮어 폰에서 「끄기」가 안 먹었다(꺼짐 아이콘은 실리태번이 준 filter: grayscale 로 쌓임 맥락이 생겨 상자보다 위라 「켜기」는 됐다 · 깡통 질문 11-14).
+   대신 아이콘 자신에 ::after 상자(Font Awesome 글자는 ::before) — 시험 tools/tests/regex-toggle-touch.mjs.
+   1.4.7 감사 표4: 묶음 제목 옆 「?」(.bl-help-btn — 설정 창 · 메모 창 등)는 17px 만 눌렸어요 — 낱말 가림 ?(.bl-word-help)와 같은 ::before 상자. 원 그림은 자식 <i> 라 ::before 는 비어 있어요.
+   ===== */
+@media (pointer: coarse) {
+  /* 기준점: 원래 static 인 칸만 relative (이미 relative 인 스위치 · ↺ 는 그대로)
+     「예시 접기」(높이 20)는 뺀다: 위는 미리보기 높이 손잡이(.bl-view-grip)라 덮으면 끌기 자리를 뺏고, 아래는 .bl-editor-stage 의 overflow:hidden 에 잘린다 */
+  /* 설정 창 · 서랍 머리 등 테마 자신의 칸은 테마가 꺼져 있어도(확장만) 같은 상자 — 실리태번 쪽 칸(#chat · 왼쪽 서랍)만 테마가 켜졌을 때
+     7.7.4 ? 단추(.bl-word-help) · 미리보기 예시 단추의 relative 는 56 · 21 의 body.salty 아래에만 있었다 — 확장만 모드에서 static 이라
+     상자가 카드 · 미리보기 크기로 번져 성능 보조 「기능 켜기」를 덮었다(누르면 도움말만 뜸). 상자와 같은 범위에서 기준점을 준다 */
+  html body :is(
+    .salty-panel .salty-seg > button,
+    .salty-panel .salty-btn,
+    .salty-panel .bl-view-toggle,
+    .salty-panel .bl-word-help,
+    .salty-panel .bl-help-btn,
+    dialog .bl-help-btn,
+    .salty-panel .bl-preview-samples > button,
+    .salty-panel .bl-addon-ver,
+    .salty-panel .bl-addon-credit-all,
+    .salty-panel .bl-rule-swap,
+    .salty-panel [data-rule-delete],
+    .salty-panel .salty-mode-switch button,
+    .salty-panel .bl-tool-heading,
+    .salty-panel .bl-settings-toprow button,
+    .salty-panel label[data-bl-row-check]:is(bl-s, *):not(.salty-switch),
+    .salty-panel .bl-ss-btn,
+    :is(dialog, #rm_extensions_block, #pt-panel) label.checkbox_label,
+    #pt-panel label.pt-check,
+    #rm_extensions_block label.flex-container:has(> input[type="checkbox"]):where(:not([for="regex_disable"])),
+    :is(dialog, #rm_extensions_block) label:not([class]):has(> input[type="checkbox"]),
+    #model-switch-settings label:is(.ms-target, .ms-lock),
+    #regex-link-settings label.rlk-keep,
+    #rm_extensions_block label.qr--visible,
+    :where(#rm_extensions_block .regex-script-label) label > :is(.regex-toggle-on, .regex-toggle-off)
+  ),
+  html body.salty :is(
+    #chat .mes .mes_media_enlarge,
+    #chat .mes .mes_media_container .right_menu_button,
+    #chat .mes .mes_buttons .mes_button,
+    #left-nav-panel label.checkbox_label,
+    #left-nav-panel .editor_maximize,
+    :is(#left-nav-panel, #rm_extensions_block) .menu_button,
+    #rm_extensions_block .editor_maximize,
+    #rm_extensions_block .right_menu_button,
+    #bl-onehand .bl-onehand-btn
+  ) {
+    position: relative;
+  }
+
+  /* ::before 가 비어 있는 칸 */
+  html body :is(
+    .salty-panel .salty-seg > button,
+    .salty-panel .salty-btn,
+    .salty-panel .bl-view-toggle,
+    .salty-panel .bl-word-help,
+    .salty-panel .bl-help-btn,
+    dialog .bl-help-btn,
+    .salty-panel .bl-addon-ver,
+    .salty-panel .bl-addon-credit-all,
+    .salty-panel .bl-rule-swap,
+    .salty-panel [data-rule-delete],
+    .salty-panel .salty-mode-switch button,
+    .salty-panel .bl-tool-heading,
+    .salty-panel label[data-bl-row-check]:is(bl-s, *):not(.salty-switch),
+    .salty-panel .bl-ss-btn,
+    :is(dialog, #rm_extensions_block, #pt-panel) label.checkbox_label,
+    #pt-panel label.pt-check,
+    #rm_extensions_block label.flex-container:has(> input[type="checkbox"]):where(:not([for="regex_disable"])),
+    :is(dialog, #rm_extensions_block) label:not([class]):has(> input[type="checkbox"]),
+    #model-switch-settings label:is(.ms-target, .ms-lock),
+    #regex-link-settings label.rlk-keep,
+    #rm_extensions_block label.qr--visible
+  )::before,
+  html body.salty :is(
+    #left-nav-panel label.checkbox_label
+  )::before,
+  /* ::before 로 아이콘을 그리는 칸 (설정 창 머리 아이콘 · ↺ · Font Awesome 아이콘 단추) */
+  html body :is(
+    .salty-panel .bl-settings-toprow button,
+    .salty-panel .bl-setting-reset,
+    .salty-panel .bl-preview-samples > button,
+    .salty-panel .bl-view-resize > button:not(.bl-view-toggle),
+    :where(#rm_extensions_block .regex-script-label) label > :is(.regex-toggle-on, .regex-toggle-off)
+  )::after,
+  html body.salty :is(
+    #chat .mes .mes_media_enlarge,
+    #chat .mes .mes_media_container .right_menu_button,
+    #chat .mes .mes_buttons .mes_button,
+    #left-nav-panel .editor_maximize,
+    :is(#left-nav-panel, #rm_extensions_block) .menu_button,
+    #rm_extensions_block .editor_maximize,
+    #rm_extensions_block .right_menu_button,
+    #bl-onehand .bl-onehand-btn
+  )::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  /* 1.7.7 설정 창 맨 윗줄 아이콘 단추(되돌리기 · 다시 실행 · 찾기 · 비교 · 크게 · 닫기 — 폭 32 · 틈 2 ~ 4): 가로 44 상자는 옆 단추의 보이는 면 안으로 4px 들어가서
+     단추 가장자리를 누르면 옆 단추가 눌렸어요(뒤 칸이 받는 약속 — 되돌리기 오른쪽 끝을 누르면 다시 실행). 가로는 제 칸 + 틈(34)까지만, 세로는 44 그대로예요.
+     보이는 모습은 같고 서로 겹치는 자리가 없어요(관문 「차」: 가로 34 · 세로 44 — 둘 다 40 미만이 아니에요). */
+  html body .salty-panel .bl-settings-toprow .bl-editor-actions > button::after { width: calc(100% + 2px); }
+
+  /* 7.0.6 스위치(36×36)는 줄 오른쪽 끝에 붙어 있다 — 상자를 스위치 오른쪽 끝에 맞춰 왼쪽으로만 넓힌다 (44×44 그대로).
+     7.0.5 는 가운데 맞춤이라 오른쪽으로 4px 삐져나가 「설정 선택」 목록(overflow:auto)에 가로 스크롤 줄이 생겼다 */
+  html body .salty-panel label.salty-switch::before {
+    content: '';
+    position: absolute;
+    left: auto;
+    right: 0;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translateY(-50%);
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  /* 왼쪽 서랍: 체크 줄의 상자가 위아래 이웃 줄의 링크 · 고르기 · 아이콘 단추를 덮지 않게 그것들을 한 층 위로
+     「크게 보기」(.editor_maximize — 실리태번 1.19 의 빠른 프롬프트 편집 세 칸 · Claude 미리 채우기)의 상자는 글 칸 모서리에 걸쳐서 글 칸도 한 층 위로 */
+  html body.salty #left-nav-panel :is(a, select, textarea, .menu_button):not(label *) {
+    position: relative;
+    z-index: 1;
+  }
+  /* 8.1.x 애드온 창 · 확장 서랍 · 한글화 패널의 체크 줄(label.checkbox_label · 한글화 패널 .pt-check · 실리태번 확장의 체크박스를 품은 label.flex-container · 클래스 없는 label · 모델 전환 대상 줄 · 정규식 연결 「켜 둠」 줄)도
+     위 ::before 상자를 단다(보이는 높이 20~36 그대로). 클래스 없는 label 만 고르는 건 다른 확장이 클래스로 그린 스위치(::before 트랙)를 건드리지 않으려고.
+     줄 안에 링크 · 단추 · 글 칸이 있으면 상자가 덮지 않게 그것들만 한 층 위로 — :where 라 특이도 0, 다른 모듈이 준 position 이 이긴다 */
+  :where(html body :is(:is(dialog, #rm_extensions_block, #pt-panel) label.checkbox_label, #pt-panel label.pt-check, #rm_extensions_block label.flex-container, :is(dialog, #rm_extensions_block) label:not([class]), #model-switch-settings label:is(.ms-target, .ms-lock), #regex-link-settings label.rlk-keep, #rm_extensions_block label.qr--visible) :is(a, button, select, textarea, .menu_button, input:not([type="checkbox"], [type="radio"]))) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 확장 서랍 머리 스위치: 66-ui-rhythm.css 의 위아래 7px 를 44×44 상자로
+     8.1.x 그 규칙(body.salty …, 특이도 1,2,2)이 이 규칙(html body …, 1,1,3)을 이겨 폰에서도 상자가 34(20 + 7 + 7)로 남았다 — :is(.salty, *) 로 특이도만 올린다(확장만 모드도 그대로 걸림)
+     8.1.x 스위치(폭 34)는 줄 오른쪽 끝에 붙어 있다 — 가운데 맞춤 44 상자는 오른쪽으로 5px 삐져나가 번역 창 본문(.inline-drawer-content)이 가로로 5px 넘쳤다(matrix 32조합).
+     설정 창 스위치(7.0.6, label.salty-switch)처럼 상자를 스위치 오른쪽 끝에 맞춰 왼쪽으로만 넓힌다(44×44 그대로) */
+  html body:is(.salty, *) :is(#rm_extensions_block, .bl-assets-dialog, dialog) .bl-hs-switch::before {
+    inset: auto;
+    left: auto;
+    right: 0;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translateY(-50%);
+  }
+
+  /* 슬라이더: 위아래로 늘리고 같은 만큼 바깥 여백을 빼서 자리 · 트랙 위치는 그대로 (바탕이 투명한 range 만) */
+  html body .salty-panel .salty-slider > input[type="range"] {
+    height: 44px !important;
+    margin-block: calc((44px - 24px) / -2) !important;
+  }
+  /* 11-14 감사: 상단 바 아이콘 아홉 칸 — 칸(.drawer)은 폰 384 에서 43px 인데 누르는 토글은 아이콘 폭 26px 만이라 칸 사이 17px 를 누르면 아무것도 안 열렸어요.
+     토글이 제 칸을 다 채우게만 해요(아이콘은 가운데 그대로 · 보이는 모습 같음 — 사진 화소 비교 차이 0) */
+  html body.salty #top-settings-holder > .drawer > .drawer-toggle { flex: 1 1 auto; }
+}

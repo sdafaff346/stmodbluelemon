@@ -1,0 +1,116 @@
+/* ===== css/75-version-pill.css ===== */
+/* 7.7.9 판 알약 하나로 (알약이 유독 크던 것 — 확장마다 글자 · 높이 · 여백이 달랐다):
+   확장 서랍 머리줄 · 애드온 창 머리 · 한글화 패널 · 테마 설정 창 제목의 판 알약을 한 규칙으로 — UI 15px일 때 글자 12px · 높이 20 · padding 0 8 · 1px 선 · 모서리 10 · 보조 글자색 · 자간 0,
+   제목 글자 세로 중심에 맞춤, 제목과 8px. 공용 조각 ext-design/version-pill.css 와 같은 값(개인 확장도 같은 파일) — 값을 바꿀 땐 두 파일만.
+   검사: work/public-ui-778/pills.mjs(확장 서랍 알약 전부 computed 같음 · 세로 중심 ±1). 끄기: html#bl-pill-off */
+html:not(#bl-pill-off) body.salty :is(#rm_extensions_block :is(.ext-version, .bl-version, .pt-drawer-version, .rl-version, .sv-version), dialog :is(.ext-version, .pt-version, .rl-version), #pt-panel :is(.pt-version, .ext-version), .salty-panel .salty-title > .salty-ver, .bl-addon-header .bl-addon-ver, .dq-version):not([hidden]) {
+  dialog.popup :is(.ext-version, .pt-version, .bl-notes-ver, .pa-hub-version, .lv-version, .bwr-version, .mr-version, .po-version, .rl-version),
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: none !important;
+  width: auto !important;
+  height: calc(var(--mainFontSize, 15px) * 20 / 15) !important;
+  min-height: calc(var(--mainFontSize, 15px) * 20 / 15) !important;
+  min-width: 0 !important;
+  margin: 0 0 0 8px !important;
+  padding: var(--bl-pill-nudge, 0.5px) calc(var(--mainFontSize, 15px) * 8 / 15) 0 !important;
+  border: 1px solid var(--bl-ui-pill-line, var(--salty-line)) !important; /* 1.0.0 이름 없는 혼색(글자 16%) → 팔레트 선(88-ui-parts 토큰) */
+  border-radius: calc(var(--mainFontSize, 15px) * 10 / 15) !important;
+  background: var(--bl-fill-hover, var(--bl-hover)) !important;
+  box-shadow: none !important;
+  color: var(--salty-muted) !important;
+  font-family: inherit !important;
+  font-size: calc(var(--mainFontSize, 15px) * 12 / 15) !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  transform: none !important;
+}
+/* 7.9.4: UI 글자 크기에 글자·높이·안쪽 여백·모서리를 비례시켜요. 제목과의 공통 8px 간격은 유지해요. */
+/* 7.9.9: 알약 글자 잉크가 알약 세로 중심보다 위에 있었어요(리그 사진 픽셀 실측 — 폰 360×4 −0.23 · 384×3.75 −0.19 · PC 1280×1 −1.11, 음수 = 위. 숫자 글자는 내림획이 없어 줄 상자 가운데보다 위에 놓여요).
+   위쪽 안쪽 여백(--bl-pill-nudge, 기본 0.5px)만큼 글자 줄을 내려요 — 가운데 정렬이라 글자 상자는 그 절반만 내려가고, 브라우저는 글자를 CSS 1px 단위로 붙여 그려서 잉크는 1px 씩만 뛰어요(여백 0~1.5px 같은 자리 · 2px 부터 +0.8).
+   그래서 PC 는 0.5px 로 −1.11 → −0.11 이 되고, 폰은 −0.2 가 가능한 가장 가운데(다음 칸은 +0.8)라 그대로예요. 높이 · 가로 여백 · 선 · 글자 크기는 그대로예요. */
+/* 머리줄 제목(<b>)이 flex 면 알약을 글자와 같은 줄 중심에 — 서랍 머리줄은 아이콘 · 이름 · 알약 순 */
+html:not(#bl-pill-off) body.salty :is(#rm_extensions_block, dialog.popup) .inline-drawer-header > :is(b, strong) { display: inline-flex; align-items: center; flex-wrap: wrap; min-width: 0; }
+html:not(#bl-pill-off) body.salty :is(#rm_extensions_block, dialog.popup) .inline-drawer-header > :is(b, strong) > :is(.ext-version, [class*="-version"]) { margin-inline: 8px 0 !important; }
+/* 테마 설정 창 제목의 알약은 상태 색(새 공지 · 새 판)만 제 색을 지킨다 */
+html:not(#bl-pill-off) body.salty .salty-panel .salty-title > .salty-ver.is-new { color: var(--salty-accent) !important; border-color: var(--salty-accent) !important; }
+
+/* 머리줄 간격 규칙(철칙 §7): [아이콘] 8 [제목] 8 [판 알약] 8 [부가 아이콘] — <b> 를 flex 로 두고 gap 8, 아이콘 · 알약 · ⓒ 의 제 여백은 0 (공백 글자는 flex 에서 사라진다) */
+html:not(#bl-pill-off) body.salty :is(#rm_extensions_block, dialog.popup) .inline-drawer-header > :is(b, strong) { gap: 8px !important; }
+html:not(#bl-pill-off) body.salty :is(#rm_extensions_block, dialog.popup) .inline-drawer-header > :is(b, strong) > :is(i, svg, .ext-version, [class*="-version"], [data-bl-credits], .bl-copyright-icon, button, span) { margin: 0 !important; }
+html:not(#bl-pill-off) body.salty #rm_extensions_block .inline-drawer-header > :is(b, strong) > [data-bl-credits] { display: inline-flex !important; align-items: center !important; padding: 0 !important; }
+/* 7.7.9 © 단추는 30px 누름 영역 안에 18px 원 — 눈에 보이는 원 테두리와 알약 사이가 8 이 되게 안 보이는 6px 만큼 당긴다(누름 영역은 그대로) */
+/* 7.9.7: 상자를 18px 원에 딱 맞추고(상자 간격 = 눈에 보이는 간격 = 8, 머리줄 간격 규칙), 누름 영역 44 는 투명 상자로 */
+html:not(#bl-pill-off) body.salty #rm_extensions_block .inline-drawer-header > :is(b, strong) > .bl-copyright { position: relative; width: 18px; min-width: 18px; min-height: 18px; padding: 0 !important; margin-inline-start: 0 !important; }
+html:not(#bl-pill-off) body.salty #rm_extensions_block .inline-drawer-header > :is(b, strong) > .bl-copyright::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+/* 테마 설정 창 제목도 같은 규칙: [Blue Lemonade] 8 [판 알약] 8 [© 원] */
+html:not(#bl-pill-off) body.salty .salty-panel .salty-title[data-bl-row~="copy"] { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+html:not(#bl-pill-off) body.salty .salty-panel .salty-title[data-bl-row~="copy"] > .salty-ver { margin: 0 !important; }
+html:not(#bl-pill-off) body.salty .salty-panel .salty-title[data-bl-row~="copy"] > .bl-copyright { margin: 0 0 0 calc((18px - var(--bl-h-icon, 34px)) / 2) !important; padding-block: 0 !important; }
+/* 애드온 카드 머리줄도 같은 8 (철칙 §7): 번역 용어집 카드 [아이콘] 8 [제목] … [크게 보기] 8 [체크] 8 [사용] */
+html body.salty .llmt-settings .llmt-card-head { gap: 8px !important; }
+html body.salty .llmt-settings .llmt-card-head > :is(i, span, label) { margin: 0 !important; }
+html body.salty .llmt-settings .llmt-card-head > .llmt-head-action { margin-left: auto !important; }
+html body.salty .llmt-settings .llmt-card-head > .llmt-gl-enable { display: inline-flex !important; align-items: center !important; gap: 8px !important; }
+html body.salty .llmt-settings .llmt-card-head > .llmt-gl-enable > input { margin: 0 !important; }
+/* 애드온 창 머리(번역 · 에셋 … header, 성능 보조 h3.pa-hub-title, 한글화 패널 머리): [아이콘] 8 [제목] 8 [판 알약] … [×] */
+
+html body.salty :is(dialog.bl-translator-dialog, dialog.bl-assets-dialog, dialog.bl-ctsi-dialog, dialog.bl-direction-dialog, dialog.blzi-dialog, dialog.bl-mermaid-dialog, dialog.blpt-dialog, dialog.bl-notes-dialog, dialog.bl-mart, dialog.bl-xc) > header > :is(i, b, span, h2, h3) { margin: 0 !important; }
+html body.salty :is(dialog.bl-translator-dialog, dialog.bl-assets-dialog, dialog.bl-ctsi-dialog, dialog.bl-direction-dialog, dialog.blzi-dialog, dialog.bl-mermaid-dialog, dialog.blpt-dialog, dialog.bl-notes-dialog, dialog.bl-mart, dialog.bl-xc) > header > button:last-child { margin-left: auto !important; }
+html body.salty .pa-hub .pa-hub-title, html body.salty .po-dialog .po-title, html body.salty #pt-panel #pt-panel-header h3 { display: flex !important; align-items: center !important; gap: 8px !important; }
+html body.salty :is(.pa-hub .pa-hub-title, .po-dialog .po-title, #pt-panel #pt-panel-header h3) > :is(i, span, .ext-version, [class*="-version"]) { margin: 0 !important; }
+/* 카드 머리 아이콘(TTS .lv-card-head): 글자 중심보다 1.6px 아래로 재져 보정
+   1.0.1 다시 쓰기 .bwr_card_title 은 따로(아래) — 이 −0.75px 그림 이동으로 토글 아이콘(fa-toggle-on)이 기본 글자 15.5 에서 1.07px 위에 떴어요(화소 기준 · 문턱 0.5) */
+/* 1.9.0 위로 0.75px 올리던 그림 이동(transform)을 걷었어요 — 지금 글꼴 · 머리 꼴에서는 그 보정이 아이콘을 글자보다 0.9 ~ 2.0px 위로 띄웠어요(머리줄 검사 16줄 · 화소 기준 문턱 0.5).
+   걷은 뒤 TTS 창 네 탭 16개 모두 문턱 안(리그 실측 · 보정 후보 top .5px · 1px · .045em · .065em 은 3 ~ 8줄이 아래로 넘음) */
+/* 1.0.1 다시 쓰기 카드 머리 토글 아이콘: 그림 이동(transform)은 배율 3.75 에서 0.27 · 0.53px 계단으로 붙어 크기마다 −1.07 ~ +0.86 으로 갈렸어요.
+   배치 이동(top)은 글자처럼 정수 px 로 붙어 글자와 같은 계단을 타요 — 제 글자 크기의 0.058em(15.5 → 0.9px) 위로.
+   잰 값(아이콘 잉크 − 제목 글자 잉크, 384×3.75): 글자 13 −0.22 · 15.5 −0.27 · 17 −0.26 · 19 −0.24 · 22 0.78(전 1.84) / 1280 · 15.5 −0.15 */
+html body.salty .bwr_settings .bwr_card_title > i:first-child { position: relative; top: -.058em; }
+/* 1.0.1 TTS 카드 머리 오른쪽 모델 이름(.lv-card-note, 「gpt-4o-mini」 .85em): 영문 소문자 잉크(x 높이 띠)가 제목 한글 잉크보다 0.95px(384) · 2.2px(1280) 아래 —
+   제 글자 크기의 0.1em 올려요(글자 크기를 바꿔도 같은 비율). 뒤(384): 글자 13 0.37 · 15.5 −0.12 · 17 −0.42 · 19 −0.23 / 1280 · 15.5 0.22(전 1.71 · 1.22 · 1.18 · 1.37) */
+html body.salty #lv_settings .lv-card-head > .lv-card-note { translate: 0 -.1em; }
+html body.salty :is(#lv_settings .lv-card-head, .bwr_settings .bwr_card_title) { gap: 8px !important; }
+html body.salty :is(#lv_settings .lv-card-head, .bwr_settings .bwr_card_title) > :is(i, span) { margin: 0 !important; }
+/* 창 머리의 제목 묶음(<b>: 아이콘 · 이름 · 알약)과 도구 줄도 8 — 번역 · ZIP 설치 · 메모 창 header > b, 메모 머리 도구 줄 */
+html body.salty dialog > header > b, html body.salty dialog.popup .inline-drawer-header > b { display: inline-flex !important; align-items: center !important; gap: 8px !important; min-width: 0; }
+html body.salty dialog > header > b > :is(i, svg, span, .ext-version, [class*="-version"], button) { margin: 0 !important; }
+/* 1.0.1 애드온 창 머리 제목 묶음 세로: 크롬은 제목 줄의 위쪽 반행간 소수점을 버려(24.025 줄 · 글자 칸 19 → 2.51 → 2) 제목 글자가 0.5px 위에 뜨고,
+   한글 잉크 가운데는 글자 칸 가운데보다 0.0142em 위예요 → 닫기 ✕(머리 가운데)보다 제목 잉크가 0.6~0.9px(384) · 0.9~1.0px(1280) 위였어요(groups-survey 화소 기준 · 문턱 0.5).
+   버린 소수점(--bl-text-nudge-frac, 56 의 공용 식 · 글꼴 비율로 계산) + 0.0142em 만큼 묶음을 내려 잉크 가운데를 머리 가운데에 — 글자 크기 · 줄 높이가 바뀌어도 같은 식.
+   0.0142em 은 제목 17px 미만에서만 더해요: 17 이상은 이 몫이 0.24px 를 넘어 상자 차이가 0.25 를 넘고, 글자가 정수 px 로 붙는 것과 겹쳐 1px 가까이 내려갔어요(19 · 22 실측).
+   뒤(384 · 7창): 글자 15.5 −0.45 ~ −0.17 · 13 상자 −0.17 · 17 · 19 · 22 상자 0 / 1280 · 15.5 −0.07 ~ 0.03. 상자 크기 · 자리는 그대로(position: relative) */
+html body.salty :is(dialog.bl-translator-dialog, dialog.bl-assets-dialog, dialog.bl-ctsi-dialog, dialog.bl-direction-dialog, dialog.blzi-dialog, dialog.bl-mermaid-dialog, dialog.blpt-dialog) > header > b { position: relative; top: calc(var(--bl-text-nudge-frac, 0px) + clamp(0px, (17px - 1em) * 100, .0142em)); }
+html body.salty dialog.bl-notes-dialog > header { flex-wrap: nowrap !important; }
+html body.salty dialog.bl-notes-dialog > header > .bl-notes-head-tools { display: inline-flex !important; align-items: center !important; gap: 8px !important; margin-left: auto !important; }
+html body.salty dialog.bl-notes-dialog > header > .bl-notes-head-tools > * { margin: 0 !important; }
+/* flex 머리 안의 알약은 gap 이 간격을 맡는다 — 알약 자신의 왼쪽 여백 8 은 0 (위 기본 규칙보다 특이도 높게) */
+html:not(#bl-pill-off):not(#bl-pill-off2) body.salty :is(.pa-hub .pa-hub-title, .po-dialog .po-title, #pt-panel #pt-panel-header h3, dialog > header > b, .inline-drawer-header > b, #lv_settings .lv-card-head, .bwr_card_title) > :is(.ext-version, [class*="-version"], .bl-notes-ver) { margin: 0 !important; }
+/* 7.8.1 (화면 감사 PILLGAP · HEADROW): 설정 선택 목록 아래 「Blue Lemonade [판] ⓒ」 줄은 gap 8 에 알약 제 여백 8 이 더해져 16 이었다 → 알약 여백 0.
+  html body.salty dialog.bl-notes-dialog > header { flex-wrap: wrap !important; column-gap: 8px !important; row-gap: 6px !important; }
+  html body.salty dialog.bl-notes-dialog > header > b > .bl-notes-count { display: none !important; }
+  html body.salty dialog.bl-notes-dialog > header > b { flex: 1 1 auto !important; order: 0; }
+  html body.salty dialog.bl-notes-dialog > header > .bl-notes-head-tools { display: contents !important; }
+  html body.salty dialog.bl-notes-dialog > header > .bl-notes-head-tools > [data-act="close"] { order: 1; }
+  html body.salty dialog.bl-notes-dialog > header::after { content: ''; order: 2; flex: 0 0 100%; height: 0; }
+  html body.salty dialog.bl-notes-dialog > header > .bl-notes-head-tools > :not([data-act="close"]) { order: 3; }
+  html body.salty dialog.bl-notes-dialog > header > .bl-notes-head-tools > :not([data-act="close"]):first-child { margin-left: auto !important; }
+   애드온 창 머리(번역 창 dialog > header > b)는 아이콘 · 제목 · 알약 사이 6 → 8 */
+html:not(#bl-pill-off):not(#bl-pill-gap-off) body.salty .salty-panel .salty-title[data-bl-row~="copy"] > .salty-ver { margin: 0 !important; top: 0 !important; } /* 7.8.2: 예전 top:-1px(20-panel)이 남아 ⓒ(여백 0) 보다 1px 위 · 이름 글자보다도 1px 위였다(폰 사진 1.2 · 리그 1.0) — 한 줄 flex 가운데 정렬에 맡김 */
+html:not(#bl-pill-off) body.salty dialog > header > b:has(> .ext-version, > i) { display: inline-flex; align-items: center; gap: 8px !important; min-width: 0; }
+html:not(#bl-pill-off):not(#bl-pill-gap-off) body.salty dialog > header > b > :is(i, .ext-version, [class*="-version"]):where(header > b > *):is(.ext-version, i, .ext-version ~ *, i ~ *, :has(~ .ext-version), :has(~ i)) { margin: 0 !important; } /* 8.0.5: :has 를 고를 칸 쪽으로(뜻 · 특이도 같음) */
+
+/* 별도 대화창의 버전 표시도 같은 비율을 쓰되, 그 창의 팔레트와 바깥 간격은 유지해요. */
+html:not(#bl-pill-off) body.salty :is(dialog,[role="dialog"]) > header :is([class$="-version"],[class*="-version "],[class$="-ver"],[class*="-ver "]):not([hidden]) {
+  height:calc(var(--mainFontSize,15px) * 20 / 15)!important;
+  min-height:calc(var(--mainFontSize,15px) * 20 / 15)!important;
+  padding:var(--bl-pill-nudge, 0.5px) calc(var(--mainFontSize,15px) * 8 / 15) 0!important;
+  border-radius:calc(var(--mainFontSize,15px) * 10 / 15)!important;
+  font-family:inherit!important;
+  font-size:calc(var(--mainFontSize,15px) * 12 / 15)!important;
+}

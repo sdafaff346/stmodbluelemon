@@ -1,0 +1,767 @@
+/* 다시 쓰기 설정 화면 — 다른 확장(캐릭터 에셋·전개지시)과 같은 설정 앱 모양:
+   1px 테 대신 옅은 톤 칸, 이름 왼쪽 · 스위치 오른쪽 줄, 알약 모양 탭. 테마가 없어도 실리태번 색으로 보인다. */
+.bwr_settings {
+    --bwr-accent: var(--customThemeColor, var(--SmartThemeQuoteColor, #4a8fe7));
+    --bwr-text: var(--SmartThemeBodyColor, #d8d8d8);
+    --bwr-tint: color-mix(in srgb, var(--bwr-text) 7%, transparent);
+    --bwr-well: color-mix(in srgb, var(--bwr-text) 11%, transparent);
+    --bwr-track: color-mix(in srgb, var(--bwr-text) 28%, transparent);
+    --bwr-accent-soft: color-mix(in srgb, var(--bwr-accent) 18%, transparent);
+    --bwr-accent-ink: var(--salty-accent-ink, var(--bwr-accent)); /* 옅은 포인트 면 위 글자 — 블루 레몬에이드 밝은 테마면 진한 잉크 */
+    --bwr-danger: #e5484d;
+    /* Compared with index.js after load: a mismatch may be a packaging, cache, or installation issue. */
+    --bwr-css-version: "2.2.3";
+}
+
+/* 서랍 안쪽 — .inline-drawer-content 는 실리태번이 열고 닫으므로 display 를 주지 않고 안에 한 겹 더 둔다 */
+.bwr_settings .bwr_body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 6px 0 8px;
+    container-type: inline-size;
+}
+
+.bwr_settings .text_pole,
+.bwr_settings .menu_button {
+    margin: 0;
+}
+
+.bwr_settings .bwr_hint {
+    display: block;
+    font-size: 0.82em;
+    line-height: 1.5;
+    opacity: 0.7;
+}
+
+/* ── 스위치 칸: 이름 왼쪽 · 스위치 오른쪽 ─────────────────── */
+.bwr_settings .bwr_card {
+    display: flex;
+    flex-direction: column;
+    padding: 0 10px;
+    border-radius: 12px;
+    background: var(--bwr-tint);
+}
+
+.bwr_settings .bwr_switch_row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 36px;
+    margin: 0;
+    cursor: pointer;
+    -webkit-user-select: none; user-select: none;
+}
+
+.bwr_settings .bwr_switch_row > span:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 진짜 체크박스는 보이지 않게만 두고(값·이벤트는 index.js 가 그대로 씀) 옆 칸을 스위치로 그린다.
+   테마가 모든 체크박스 모양을 !important 로 바꾸므로 이쪽도 !important 로 숨긴다. */
+.bwr_settings .bwr_switch_row > input[type="checkbox"] {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 0 !important;
+    clip-path: inset(50%) !important;
+    pointer-events: none !important;
+}
+
+.bwr_settings .bwr_switch {
+    position: relative;
+    flex: 0 0 auto;
+    width: 36px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--bwr-track);
+    transition: background 0.2s;
+}
+
+.bwr_settings .bwr_switch::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s;
+}
+
+.bwr_settings input:checked + .bwr_switch {
+    background: var(--bwr-accent);
+}
+
+.bwr_settings input:checked + .bwr_switch::after {
+    transform: translateX(16px);
+}
+
+.bwr_settings input:focus-visible + .bwr_switch {
+    outline: 2px solid var(--bwr-accent);
+    outline-offset: 2px;
+}
+
+/* 편집 칸 머리의 작은 '사용' 스위치 */
+.bwr_settings .bwr_switch_row.bwr_compact {
+    flex: 0 0 auto;
+    gap: 8px;
+    min-height: 36px;
+}
+
+.bwr_settings .bwr_compact > span:first-child {
+    flex: 0 0 auto;
+    font-size: 0.9em;
+}
+
+/* ── 버튼 ───────────────────────────────────────────── */
+.bwr_settings .bwr_wide {
+    width: 100%;
+    min-height: 36px;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 8px;
+}
+
+.bwr_settings .bwr_danger_btn,
+.bwr_settings .bwr_delete i {
+    color: var(--bwr-danger);
+}
+
+.bwr_settings .bwr_row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+/* 버튼 두 개가 반씩 */
+.bwr_settings .bwr_row_split > .menu_button {
+    flex: 1 1 140px;
+    min-height: 36px;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.bwr_settings .menu_button.bwr_busy {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.bwr_settings .menu_button.bwr_busy i {
+    animation: bwr-spin 1s linear infinite;
+}
+
+@keyframes bwr-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── 탭 · 연결 고르기: 오목한 알약 줄 ─────────────────── */
+.bwr_settings .bwr_tabs,
+.bwr_settings .bwr_segment {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 3px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--bwr-well);
+}
+
+.bwr_settings .bwr_segment {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bwr_settings .bwr_tab,
+.bwr_settings .bwr_seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 36px;
+    padding: 6px 4px;
+    border-radius: 9px;
+    font-size: 0.88em;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-user-select: none; user-select: none;
+    opacity: 0.72;
+    transition: background 0.15s, color 0.15s;
+}
+
+.bwr_settings .bwr_tab > span:not(.bwr_badge) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bwr_settings .bwr_tab i {
+    font-size: 0.9em;
+}
+
+.bwr_settings .bwr_tab:hover,
+.bwr_settings .bwr_seg:hover {
+    opacity: 1;
+}
+
+.bwr_settings .bwr_tab.active,
+.bwr_settings .bwr_seg.active {
+    opacity: 1;
+    font-weight: 600;
+    color: var(--bwr-accent-ink);
+    background: var(--bwr-accent-soft);
+}
+
+.bwr_settings .bwr_badge {
+    flex: 0 0 auto;
+    min-width: 18px;
+    padding: calc(1px + 1px * (1 - var(--bl-ink-k, 1))) 6px calc(1px * var(--bl-ink-k, 1)); /* 5.6.4 세로 중앙(높이 그대로 · 폰 폭 배지는 아래 @container 규칙 그대로). 재 본 글꼴만: --bl-ink-k 0(프리젠테이션)이면 아래 1px 를 위로, 1(Pretendard) · 모르는 글꼴(없음 → 1)은 예전 1px/1px — Pretendard 는 1px 옮기면 폰에서 -1px 로 넘어갔다 */
+    border-radius: 999px;
+    font-size: 0.75em;
+    font-weight: 600;
+    text-align: center;
+    background: var(--bwr-well);
+}
+
+.bwr_settings .bwr_badge:empty {
+    display: none;
+}
+
+/* ── 탭 내용: 고른 탭만 보임 ───────────────────────────── */
+.bwr_settings .bwr_panel,
+.bwr_settings .bwr_stack {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bwr_settings .bwr_panel.active,
+.bwr_settings .bwr_stack {
+    display: flex;
+}
+
+/* ── 입력 칸 ────────────────────────────────────────── */
+.bwr_settings .bwr_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.bwr_settings .bwr_field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+}
+
+.bwr_settings .bwr_field > span {
+    font-size: 0.82em;
+    font-weight: 600;
+    opacity: 0.75;
+}
+
+.bwr_settings .bwr_field .text_pole {
+    width: 100%;
+}
+
+/* 커스텀 주소: '모델 목록 불러오기' 옆 상태 글 */
+.bwr_settings #bwr_models_status {
+    flex: 1 1 160px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ── 칩(금지 묘사 · 예외 캐릭터 · 허용할 묘사) ──────────── */
+.bwr_settings .bwr_chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.bwr_settings .bwr_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    min-height: 32px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: var(--bwr-tint);
+    font-size: 0.9em;
+    cursor: pointer;
+    -webkit-user-select: none; user-select: none;
+    transition: background 0.15s, color 0.15s;
+}
+
+.bwr_settings .bwr_chip_label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bwr_settings .bwr_chip:hover {
+    background: var(--bwr-well);
+}
+
+.bwr_settings .bwr_chip.active {
+    font-weight: 600;
+    color: var(--bwr-accent-ink);
+    background: var(--bwr-accent-soft);
+}
+
+.bwr_settings .bwr_chip.bwr_off {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+/* 8.1.x 「추가」 글자는 잉크(흰 면 위 포인트 그대로 4.43:1) — 테두리는 옅은 포인트 그대로 */
+.bwr_settings .bwr_chip.bwr_add {
+    color: var(--bwr-accent-ink);
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--bwr-accent-soft);
+}
+
+.bwr_settings .bwr_chip .fa-xmark {
+    opacity: 0.5;
+}
+
+.bwr_settings .bwr_warn {
+    color: var(--warning, #e8a33d);
+}
+
+/* 특정 캐릭터에게만 적용되는 금지 묘사 칩의 표시 */
+.bwr_settings .bwr_chip .bwr_scope {
+    font-size: 0.8em;
+    opacity: 0.55;
+}
+
+/* 고른 칩의 편집 칸 */
+.bwr_settings .bwr_editor {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--bwr-tint);
+}
+
+.bwr_settings .bwr_editor_head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bwr_settings .bwr_editor_head > .text_pole,
+.bwr_settings .bwr_editor_head > .bwr_title {
+    flex: 1;
+    min-width: 0;
+}
+
+.bwr_settings .bwr_editor_head .bwr_delete {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.bwr_settings .bwr_error {
+    color: var(--warning, #e8a33d);
+    white-space: pre-wrap;
+}
+
+.bwr_settings .bwr_error:empty {
+    display: none;
+}
+
+/* 리롤 상태 줄 */
+.bwr_settings .bwr_status {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--bwr-tint);
+    font-size: 0.85em;
+}
+
+.bwr_settings .bwr_status:empty {
+    display: none;
+}
+
+/* 판정 색 (리롤 상태 · 테스트) */
+.bwr_settings .bwr_ok {
+    color: var(--okay, #7ec699);
+}
+
+.bwr_settings .bwr_no {
+    color: var(--warning, #e8a33d);
+}
+
+/* 테스트 결과 */
+.bwr_settings .bwr_spans {
+    margin: 4px 0;
+    padding-left: 18px;
+}
+
+.bwr_settings .bwr_preview {
+    max-height: 260px;
+    margin: 0;
+    padding: 10px 12px;
+    overflow: auto;
+    border-radius: 10px;
+    background: var(--bwr-tint);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* 설정 제목의 버전 배지 — 다른 확장(전개지시·캐릭터 에셋·단어 치환·모델 등록)과 같은 모양 */
+.bwr-version {
+    display: inline-block;
+    margin-left: 4px;
+    padding: calc(1px + 1px * (1 - var(--bl-ink-k, 1))) 7px calc(1px * var(--bl-ink-k, 1)); /* 5.6.4 세로 중앙(높이 그대로). 재 본 글꼴만: --bl-ink-k 0(프리젠테이션)이면 아래 1px 를 위로, 1(Pretendard) · 모르는 글꼴(없음 → 1)은 예전 1px/1px — Pretendard 는 1px 옮기면 폰에서 -1px 로 넘어갔다 */
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--SmartThemeBodyColor, #888) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor, #999) 28%, transparent);
+    font-size: 0.7em;
+    font-weight: 400;
+    color: color-mix(in srgb, var(--SmartThemeBodyColor, #999) 65%, transparent);
+    vertical-align: middle;
+}
+
+/* ── 1.8.0: 버전 배지 = 사용법 열기 · AI에게 부탁하기 · 사용법 글 ───────── */
+.bwr_settings .bwr-version[role="button"] {
+    cursor: pointer;
+}
+
+.bwr_settings .bwr-version[role="button"]:hover,
+.bwr_settings .bwr-version[role="button"]:focus-visible {
+    border-color: var(--bwr-accent);
+    color: var(--bwr-accent);
+    outline: none;
+}
+
+.bwr_settings .bwr_guide_link {
+    color: var(--bwr-accent);
+}
+
+.bwr_settings.bwr_ai,
+.bwr_settings .bwr_guide {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.bwr_settings.bwr_ai h3,
+.bwr_settings .bwr_guide h3 {
+    margin: 0 0 2px;
+    font-size: 1.1em;
+}
+
+.bwr_settings .bwr_ai_result {
+    white-space: pre-wrap;
+    min-height: 1.5em;
+}
+
+.bwr_settings .bwr_ai_prompt[hidden] {
+    display: none;
+}
+
+.bwr_settings .bwr_guide_lead {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.bwr_settings .bwr_guide details {
+    padding: 2px 14px;
+    border-radius: 14px;
+    background: var(--bwr-tint);
+}
+
+.bwr_settings .bwr_guide summary {
+    padding: 10px 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bwr_settings .bwr_guide details > :not(summary) {
+    margin: 0 0 10px;
+    font-size: 0.92em;
+    line-height: 1.65;
+}
+
+.bwr_settings .bwr_guide ol,
+.bwr_settings .bwr_guide ul {
+    padding-left: 1.3em;
+}
+
+.bwr_settings .bwr_guide li + li {
+    margin-top: 4px;
+}
+
+.bwr_settings .bwr_guide code {
+    padding: 1px 5px;
+    border-radius: 6px;
+    background: var(--bwr-well);
+    font-size: 0.92em;
+    word-break: break-word;
+}
+
+.bwr_settings .bwr_guide a {
+    color: var(--bwr-accent);
+    text-decoration: underline;
+}
+
+/* ── 1.8.2: 시원한 화면 ─────────────────────────────────
+   팝업 안(테마 내장 · AI 도우미 · 사용법)은 가운데 정렬을 물려받아 이름이 칸 가운데에 떠 있었다 → 왼쪽 정렬.
+   폰 폭 탭은 3 + 3 두 줄 대신 아이콘 위 · 이름 아래로 한 줄 여섯 칸. */
+.bwr_settings {
+    text-align: left;
+}
+
+@container (max-width: 560px) {
+    .bwr_settings .bwr_tab {
+        position: relative;
+        flex-direction: column;
+        gap: 3px;
+        min-height: 48px;
+        padding: 7px 2px 6px;
+        font-size: 0.74em;
+    }
+
+    .bwr_settings .bwr_tab i {
+        font-size: 1.25em;
+    }
+
+    .bwr_settings .bwr_tab .bwr_badge {
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        min-width: 15px;
+        padding: 0 4px;
+        font-size: 0.85em;
+    }
+}
+
+/* 우리 팝업은 화면을 넓게: 실리태번 · 테마 기본값(폭 90% · 안쪽 12px · 양쪽 스크롤바 자리 두 겹)이면 412px 폰에서
+   설정이 315px 만 썼다. 남의 규칙이 !important 라 여기도 그렇게 건다 (우리 팝업에만 붙는 클래스). */
+dialog.popup.bwr_dialog {
+    width: min(760px, calc(100dvw - 12px)) !important;
+    max-width: calc(100dvw - 12px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 12px 8px 10px !important;
+}
+
+dialog.popup.bwr_dialog .popup-body,
+dialog.popup.bwr_dialog .popup-content {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    scrollbar-gutter: auto !important;
+}
+
+/* 1.8.3: 스크롤바 자리는 양쪽에 똑같이 — 한쪽만 잡히면 오른쪽 여백이 스크롤바 폭만큼 더 넓어 보인다 */
+dialog.popup.bwr_dialog .popup-content {
+    padding: 2px 0 4px !important;
+    scrollbar-gutter: stable both-edges !important;
+}
+
+/* 테마 설정 창 오른쪽에 들어갈 때: 제목 줄은 테마가 이미 보여 주므로 버전 표시만 남긴다 */
+.bwr_settings.bl-embedded-settings .inline-drawer-header {
+    padding: 0 2px 6px;
+    min-height: 0;
+}
+
+/* 1.8.3: 이름 옆 ? 동그라미 */
+.bwr_settings .bwr_help {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background: var(--bwr-well);
+    font-size: 0.78em;
+    font-weight: 700;
+    line-height: 1;
+    vertical-align: middle;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.bwr_settings .bwr_help:hover,
+.bwr_settings .bwr_help:focus-visible {
+    background: var(--bwr-accent-soft);
+    color: var(--bwr-accent-ink);
+    opacity: 1;
+    outline: none;
+}
+
+/* ── 1.9.0: 채팅에서 고른 낱말 옆 금지 칩 (quick-ban.js) ── */
+.bwr_quickban {
+    position: fixed;
+    z-index: 4100;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: min(70vw, 260px);
+    margin: 0;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--salty-accent, var(--bwr-accent, var(--SmartThemeQuoteColor)));
+    color: var(--salty-on-accent, #fff); /* 5.1.3 body 에 붙는 칩이라 .bwr_settings 변수는 상속 안 됨 */
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.2;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.bwr_quickban[hidden] { display: none; }
+/* 7.0.2 손가락 화면: 누르는 칩 높이 36px (손잡이를 피해 놓아도 누르기 쉽게) */
+@media (pointer: coarse) { .bwr_quickban { min-height: 36px; } }
+.bwr_quickban > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bwr_spans .bwr_repeat_of { display: block; opacity: .7; margin-top: 2px; }
+
+/* Keep every setting reachable when menu text or tracking is enlarged. */
+body.salty .bwr_settings {
+    --bwr-accent: var(--salty-accent, var(--SmartThemeQuoteColor));
+    --bwr-text: var(--salty-text, var(--SmartThemeBodyColor));
+    --bwr-accent-ink: var(--salty-accent-ink, var(--bwr-accent));
+    --bwr-danger: var(--salty-danger, #e5484d);
+    font-family: var(--salty-font-ui, inherit);
+    font-size: var(--bl-ts-ui, var(--mainFontSize, 15px));
+    font-weight: var(--salty-ui-weight, normal);
+    letter-spacing: var(--salty-ui-ls, normal);
+}
+body.salty .bwr_settings :is(.bwr_tabs, .bwr_segment) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5em), 1fr));
+    gap: 8px max(10px, .6em);
+    border-radius: var(--bl-r-md, 12px);
+}
+body.salty .bwr_settings :is(.bwr_tab, .bwr_seg) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px max(10px, .6em);
+    min-height: max(34px, 1.5em + 12px);
+    padding: 6px 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    font-weight: var(--salty-ui-weight, normal);
+    letter-spacing: inherit;
+    border-radius: var(--bl-r-sm, 8px);
+}
+body.salty .bwr_settings .bwr_tab > span:not(.bwr_badge) { min-width: 0; overflow: visible; text-overflow: clip; }
+body.salty .bwr_settings .bwr_tab .bwr_badge { position: static; min-width: 0; flex: none; }
+body.salty .bwr_settings :is(.bwr_tab, .bwr_seg):is(.active, .is-active) { font-weight: bolder; }
+body.salty .bwr_settings :is(.menu_button, .text_pole, .bwr_chip) {
+    height: auto;
+    min-height: max(34px, 1.5em + 12px);
+    gap: 8px max(10px, .6em);
+    border-radius: var(--bl-r-sm, 8px);
+    font-weight: var(--salty-ui-weight, normal);
+    letter-spacing: var(--salty-ui-ls, normal);
+    line-height: 1.5;
+}
+body.salty .bwr_settings .bwr_editor_head .bwr_delete { width: auto; min-width: 36px; height: auto; }
+body.salty .bwr_settings .bwr_grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); }
+body.salty .bwr_settings .bwr_switch_row { gap: max(10px, .6em); }
+/* 8.1.0 스위치 줄이 둘 이상 이어지는 카드(기능: 금지 묘사 · 씬 플랜 리롤 · 글 선택 시 단어 밴 버튼 표시 · 알림)는 2열 격자(철칙 §5).
+   칸 최소 12em = 가장 긴 이름 + 스위치 — 폰 서랍(≈352px)은 1열 그대로(이름이 꺾이는 2열은 안 만들어요), PC 서랍에서 2열. 제목 줄은 한 줄 전체 */
+body.salty .bwr_settings .bwr_card:has(> .bwr_switch_row + .bwr_switch_row) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12em, calc((100% - 12px) / 2))), 1fr)); gap: 0 12px; align-items: start; } /* 최대 2열 */
+body.salty .bwr_settings .bwr_card > .bwr_card_title { grid-column: 1 / -1; }
+body.salty .bwr_settings .bwr_switch_row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+/* 2.1.3 switch knobs stay white in every palette, like the theme switches */
+body.salty .bwr_settings .bwr_switch::after,
+body.salty .bwr_settings input:checked + .bwr_switch::after { background: #fff; }
+body.salty .bwr_settings :is(.bwr_card, .bwr_editor, .bwr_status, .bwr_guide) { border-radius: var(--bl-r-md, 12px); }
+body.salty dialog.popup.bwr_dialog { border-radius: var(--bl-r-lg, 16px) !important; }
+
+/* Muted text conveys inactive UI without dimming every descendant a second time. */
+body.salty .bwr_settings :is(.bwr_tab, .bwr_seg) { color: var(--salty-muted, var(--bwr-text)); opacity: 1; }
+body.salty .bwr_settings :is(.bwr_tab, .bwr_seg):is(.active, .is-active) {
+    background: var(--salty-fill-accent-10, var(--salty-accent-10));
+    color: var(--bwr-accent-ink);
+    box-shadow: inset 0 0 0 1px var(--salty-accent);
+}
+body.salty .bwr_settings .bwr_chip.bwr_off { color: var(--salty-muted, var(--bwr-text)); opacity: 1; }
+/* 8.1.x 고르기 칸(직접 선택 · 프로필)은 홈이 파인 면(--bwr-well) 위라 흐린 글자가 4.4:1 — 안 고른 칸 글자는 본문색, 고른 칸은 위처럼 잉크 + 면 */
+body.salty .bwr_settings .bwr_seg:not(.active, .is-active) { color: var(--salty-text, var(--bwr-text)); }
+/* 8.1.x 「마지막 요청: 아직 없음」 같은 주의 글자는 테마의 주의 잉크(밝은 팔레트 흰 면에서도 4.5:1) — 실리태번 --warning(빨강)은 3.7:1 */
+body.salty .bwr_settings .bwr_no { color: var(--bl-pop-ink, var(--salty-pop-ink, var(--warning, #e8a33d))); }
+/* 5.6.4 세로 중앙: 칩은 위아래 padding 0 에 최소 높이 가운데 정렬 — 반행간 보정 n 만큼 내리려면 위에 2n (높이 그대로) */
+body.salty .bwr_settings .bwr_chip { padding-top: calc(2 * var(--bl-text-nudge, 0px)); }
+body.salty .bwr_settings .bwr_chip .bwr_scope { font-size: var(--bl-ts-meta, .9em); color: inherit; opacity: 1; }
+body.salty .bwr_settings .bwr_badge { color: var(--salty-text); background: var(--bl-well); }
+
+/* 6.2 촘촘하게 (번역 창 결): 탭 여섯 개 한 줄 · 칸 36 · 라벨 14/400 · 설명 12.5 · 스위치 36×20 · 카드 = 테 + 면 */
+body.salty .bwr_settings .bwr_tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; padding: 3px; }
+body.salty .bwr_settings .bwr_segment { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; }
+body.salty .bwr_settings .bwr_tab {
+    --bl-tab-optical-shift: clamp(1px, .17em, 4px);
+    position: relative;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 4px;
+    min-height: 0;
+    padding: calc(7px + var(--bl-tab-optical-shift)) 2px calc(7px - var(--bl-tab-optical-shift));
+    font-size: var(--bl-ts-meta, 12.5px);
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+body.salty .bwr_settings .bwr_tab i { font-size: 1.1em; }
+body.salty .bwr_settings .bwr_tab > span:not(.bwr_badge) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+body.salty .bwr_settings .bwr_tab .bwr_badge { position: absolute; top: 3px; right: 3px; min-width: 15px; padding: 0 4px; font-size: .8em; line-height: 1.5; }
+body.salty .bwr_settings .bwr_seg { min-height: 34px; padding: 4px 6px; font-size: var(--bl-ts-meta, 12.5px); line-height: 1.35; }
+/* 2026-10-12 화면 다듬기: 40em(테마 설정 창 601px)에서 가로 탭이 되면 「금지 묘사 + 개수」가 칸 97 에 안 들어가 「금지 …」로 잘렸다 → 가로 탭은 50em 부터 */
+@container (min-width: 50em) {
+    body.salty .bwr_settings .bwr_tab { flex-direction: row; gap: 8px; min-height: var(--bl-h-ctl, 36px); padding-block: 4px; }
+    body.salty .bwr_settings .bwr_tab .bwr_badge { position: static; }
+}
+body.salty .bwr_settings :is(.menu_button, .text_pole) { min-height: var(--bl-h-ctl, 36px); }
+body.salty .bwr_settings .bwr_chip { min-height: 32px; padding-inline: 12px; font-size: var(--bl-fs-ctl, 13.5px); }
+body.salty .bwr_settings .bwr_editor_head .bwr_delete { min-width: var(--bl-h-icon, 34px); min-height: var(--bl-h-icon, 34px); padding: 0; }
+body.salty .bwr_settings .bwr_field { gap: 6px; }
+body.salty .bwr_settings .bwr_field > span { color: var(--salty-text); font-weight: inherit; line-height: 1.35; opacity: 1; }
+/* 칸 이름은 라벨 크기 — 테마 글자 눈금(16-typescale)이 설명 크기로 !important 를 걸어 한 단 올려 이긴다 */
+body.salty .bwr_settings.bwr_settings .bwr_field > span { font-size: var(--bl-ts-ui, 14px) !important; }
+body.salty .bwr_settings .bwr_hint { color: var(--salty-muted); font-size: var(--bl-ts-meta, 12.5px); line-height: 1.5; opacity: 1; }
+body.salty .bwr_settings :is(.bwr_card, .bwr_editor) { border: 1px solid var(--salty-line); background: var(--salty-fill-surface, var(--salty-surface)); }
+body.salty .bwr_settings .bwr_editor { padding: 10px; }
+/* 밤 팔레트: 카드 면을 salty 면으로 바꾸자 칸(테마 --bl-well)이 카드와 같은 색이 되어 안 보였다 → 번역 설정 창처럼 칸 색 */
+body.salty .bwr_settings :is(.bwr_card, .bwr_editor) :is(input:is([type=text],[type=number],[type=password],[type=url],[type=search],:not([type])),textarea,select):not(:focus) { background-color: var(--salty-fill-field, var(--salty-field, var(--bl-well))) !important; }
+body.salty .bwr_settings .bwr_compact > span:first-child { font-size: var(--bl-ts-meta, 12.5px); }
+
+/* ── 6.2.0 번역 탭 결 (ui-density-620b): 탭 줄의 우물 바탕 없이 칸마다 shade, 켜진 칸 = accent-13 바탕 · 테두리 고리 없음 · 굵기 그대로 (번역 .llmt-tab 과 같은 모양) ── */
+body.salty .bwr_settings .bwr_tabs { gap: 4px; padding: 0; background: none; }
+body.salty .bwr_settings .bwr_tab { border-radius: var(--bl-r-sm, 8px); background: var(--salty-shade); }
+body.salty .bwr_settings :is(.bwr_tab, .bwr_seg):is(.active, .is-active) { background: var(--salty-accent-13, var(--salty-shade)); box-shadow: none; color: var(--salty-accent-ink, var(--salty-accent)); font-weight: inherit; }
+
+/* ── 6.2.0 (ui-density-620c): 맨 위 스위치 묶음에 「기능」 제목 띠 (카드 padding 0 10 → 띠만 -10 으로 끝까지) ── */
+.bwr_settings .bwr_card_title { display: flex; align-items: center; gap: 8px; min-height: 37px; margin: 0 -10px; padding: 8px 12px; border-bottom: 1px solid var(--salty-line, rgba(127, 127, 127, .25)); border-radius: calc(var(--bl-r-md, 12px) - 1px) calc(var(--bl-r-md, 12px) - 1px) 0 0; background: var(--salty-shade, rgba(127, 127, 127, .12)); color: var(--salty-text, inherit); font-size: var(--bl-ts-ui, 14px); font-weight: 600; line-height: 20px; }
+.bwr_settings .bwr_card_title > i { width: 1.2em; text-align: center; color: var(--salty-accent, currentColor); }
+
+/* ── 2026-10-12 쓸데없는 줄바꿈 · 화면 다듬기 ──
+   ① 좁은 2열: 리롤 탭의 글자 칸 둘(답변 시작 글자 · 프롬프트에 이 글자가 있을 때만)이 폰 2열 반 칸(≈183)에 들어가
+      긴 이름이 두 줄로 꺾였다(메뉴 글씨 15.5) → 글자 칸 둘은 한 줄 전체, 숫자 칸 둘(횟수 · 제한 시간)만 나란히. 칸 높이 · 글자 크기는 그대로.
+      넓은 서랍(56em 이상 — PC 1100 은 891px 에 네 칸 215)은 네 칸이 한 줄에 다 들어가 꺾이지 않으므로 원래 한 줄 그대로 */
+@container (max-width: 56em) {
+  .bwr_settings .bwr_panel[data-panel="reroll"] .bwr_grid > .bwr_field:is([for="bwr_scene_start"], [for="bwr_scene_marker"]) { grid-column: 1 / -1; }
+}
+
+/* ── 6.4.5 「검열당했을 때」 칸 (modelswitch/fallback-field.js): 연결 탭 맨 아래, 공급자 · 모델 칸과 같은 격자 · 짧은 알림만 한 줄 전체 (설명 글 모양) ── */
+.bwr_settings #bwr_fallback_field .bl-fb-note { grid-column: 1 / -1; display: block; font-size: 0.82em; line-height: 1.5; opacity: 0.7; }
+body.salty .bwr_settings #bwr_fallback_field .bl-fb-note { color: var(--salty-muted); font-size: var(--bl-ts-meta, 12.5px); opacity: 1; }

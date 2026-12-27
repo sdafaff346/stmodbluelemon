@@ -1,0 +1,346 @@
+/* ===== css/35-qr-bar.css =====
+   3.5.4 퀵 리플라이: 설정 창 미리보기 줄(.bl-qr-sample, 채팅 › 화면 › 퀵 리플라이) + 세로 스크롤 모드(body.salty-qr-y).
+   미리보기는 입력판 #qr--bar 규칙(21-witidy)과 같은 모양 · 같은 휠/끌기/스냅 (layout.js bindQrScroller).
+   세로 스크롤: 버튼이 줄바꿈되어 --bl-qr-rows 줄만큼 보이고 위아래로 넘긴다. 세트 묶음(.qr--buttons)은 풀어 한 흐름으로 —
+   묶음마다 줄이 새로 시작하면 짧은 세트가 줄을 낭비함 (세로 · 가로 둘 다 쓰임)
+   ===== */
+.salty-panel .bl-qr-sample-wrap {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--salty-fill-surface, var(--salty-surface));
+  box-shadow: inset 0 0 0 1px var(--salty-shade-2, var(--bl-fb-rgb-0-0-0-0p08));
+}
+.salty-panel .bl-qr-sample {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 2px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: var(--bl-qr-snap, 0px);
+  outline: none;
+}
+.salty-panel .bl-qr-sample::-webkit-scrollbar {
+  display: none;
+}
+.salty-panel .bl-qr-sample > .qr--buttons {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 4px;
+  width: max-content;
+}
+.salty-panel .bl-qr-sample .qr--button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--bl-hover, var(--bl-fb-rgb-127-127-127-0p1));
+  color: var(--salty-text);
+  font-size: 12px;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  -webkit-user-select: none; user-select: none;
+}
+/* 1.0.1 QR 줄 접기 · 펴기 단추(#bl-qr-fold · layout.js syncQrFold): 돋보기와 같은 모양으로 앞에 붙어요.
+   접힌 줄(body[data-salty-qr-folded] — class 에서 속성으로: 누를 때마다 실리태번 keyboard.js 가 문서 전체를 다시 훑던 것 · 무게는 class 하나와 같아요)은 단추만 남기고 나머지(세트 묶음 · 창 띄우기 · 돋보기)를 숨겨요 — 줄은 단추 폭만큼만 */
+body.salty #send_form #qr--bar #bl-qr-fold { position: sticky; left: 0; z-index: 1; flex-shrink: 0; order: -1; display: grid; place-items: center; min-width: 34px; min-height: 34px; margin: 0; padding: 0 8px; border: 0; border-radius: 8px; background: var(--bl-fill-card, var(--bl-card)); color: var(--salty-muted, var(--salty-text)); box-shadow: none; font-size: 12px; }
+body.salty #send_form #qr--bar #bl-qr-fold:hover { color: var(--salty-text); }
+body.salty[data-salty-qr-folded] #send_form #qr--bar > :not(#bl-qr-fold, #bl-qr-shelf) { display: none !important; }
+/* 1.0.3 QR 책장 단추(#bl-qr-shelf · layout.js syncQrShelf): 접기 단추와 같은 모양으로 그 뒤에 — 줄과 같이 넘어가요(붙어 있지 않음). 접어도 남아요(위 규칙) */
+body.salty #send_form #qr--bar #bl-qr-shelf { position: relative; flex-shrink: 0; order: -1; display: grid; place-items: center; min-width: 34px; min-height: 34px; margin: 0; padding: 0 8px; border: 0; border-radius: 8px; background: var(--bl-fill-card, var(--bl-card)); color: var(--salty-muted, var(--salty-text)); box-shadow: none; font-size: 12px; cursor: pointer; }
+body.salty #send_form #qr--bar #bl-qr-shelf:hover { color: var(--salty-text); }
+body.salty #send_form #qr--bar #bl-qr-shelf:focus-visible { outline: 2px solid var(--salty-accent); outline-offset: -2px; }
+/* 1.0.3 접기 · 책장 단추도 스냅 자리 — 첫 QR 단추만 스냅 자리라 줄 왼쪽 끝(0)이 늘 「첫 QR 이 돋보기 옆」 자리로 끌려가 두 단추가 돋보기 밑에 깔리던 것(QR 줄 입력창 위 배치 · 폰).
+   돋보기가 있으면 접기 단추는 붙어 있어도 늘 돋보기 밑이라 붙지 않게(붙은 채 스냅 자리가 되면 끝까지 밀었다 돌아올 때 0 에 못 닿아요). 돋보기가 없으면 전처럼 왼쪽에 붙어요 */
+body.salty #send_form #qr--bar > #bl-qr-shelf,
+body.salty #send_form #qr--bar.bl-qr-has-find > #bl-qr-fold { scroll-snap-align: start; }
+body.salty #send_form #qr--bar.bl-qr-has-find > #bl-qr-fold { position: relative; left: auto; }
+/* 접은 줄은 단추 둘뿐이라 오른쪽 끝 흐림이 책 단추를 덮지 않게 */
+body.salty[data-salty-qr-folded] #send_form #qr--bar::after { display: none; }
+body.salty[data-salty-qr-folded] #send_form #qr--bar { width: max-content; max-width: 100%; overflow: visible; }
+body.salty.salty-qr-y[data-salty-qr-folded] #send_form #qr--bar { height: auto; min-height: 0; }
+/* 7.9.7 QR 세트 색: 실리태번은 세트 색으로 묶음 뒤 띠를 꽉 칠해, 색 고르기 기본값(검정)이 저장된 세트가 새까만 띠로 보였다
+   → 테마에서는 고른 색을 16% 만 섞은 옅은 바탕으로, 검정이면 칠하지 않는다(src/layout.js 가 bl-qr-color-none). 테두리만 쓰기(onlyBorderColor)는 실리태번 그대로 */
+body.salty :is(#send_form #qr--bar, #qr--popout > .qr--body) > .qr--buttons.qr--color { background-color: color-mix(in srgb, var(--qr--color) 16%, transparent); }
+body.salty :is(#send_form #qr--bar, #qr--popout > .qr--body) > .qr--buttons.qr--color.bl-qr-color-none { background-color: transparent; }
+/* 7.9.7 하위 세트를 묶은 QR: 실제 줄처럼 오른쪽에 ⋮(또는 세트 이름) 칸 */
+.salty-panel .bl-qr-sample .qr--button.qr--hasCtx { padding-right: 0; }
+.salty-panel .bl-qr-sample .qr--button.qr--hasCtx > .qr--button-expander {
+  display: grid; place-items: center; align-self: stretch; flex: none; max-width: 14ch; margin: -4px 0 -4px 8px; padding: 0 8px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+.salty-panel .bl-qr-sample .bl-qr-find-sample {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  display: grid;
+  flex-shrink: 0;
+  order: -1;
+  place-items: center;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: linear-gradient(var(--bl-hover, var(--bl-fb-rgb-127-127-127-0p1)), var(--bl-hover, var(--bl-fb-rgb-127-127-127-0p1))), var(--salty-surface);
+  box-shadow: var(--bl-gap-halo);
+  color: var(--salty-muted);
+  font-size: 12px;
+}
+.salty-panel .bl-qr-sample .bl-qr-find-sample::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  right: 100%;
+  width: 8px;
+  background: var(--salty-fill-surface, var(--salty-surface));
+  pointer-events: none;
+}
+.salty-panel .bl-qr-sample .bl-qr-find-sample::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 100%;
+  width: 29px;
+  background: linear-gradient(to right, var(--salty-surface) 5px, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.salty-panel .bl-qr-sample.bl-qr-cut-left .bl-qr-find-sample::after {
+  opacity: 1;
+}
+.salty-panel .bl-qr-sample::after {
+  content: '';
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  flex: 0 0 28px;
+  align-self: stretch;
+  margin-left: -32px;
+  background: linear-gradient(to left, var(--salty-surface), transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.salty-panel .bl-qr-sample.bl-qr-more-right::after {
+  opacity: 1;
+}
+.salty-panel .bl-qr-sample.bl-qr-dragging {
+  scroll-snap-type: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .salty-panel .bl-qr-sample:is(.bl-qr-more-left, .bl-qr-more-right) { cursor: grab; }
+  .salty-panel .bl-qr-sample.bl-qr-dragging { cursor: grabbing; }
+}
+
+/* ---------- 세로 스크롤 ---------- */
+body.salty.salty-qr-y :is(#send_form #qr--bar, .salty-panel .bl-qr-sample) {
+  flex-wrap: wrap;
+  align-content: flex-start;
+  max-height: calc(var(--bl-qr-rows, 2) * 35px - 1px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 2px;
+}
+body.salty.salty-qr-y :is(#send_form #qr--bar, .salty-panel .bl-qr-sample) > .qr--buttons {
+  display: contents;
+}
+body.salty.salty-qr-y :is(#send_form #qr--bar, .salty-panel .bl-qr-sample)::after,
+body.salty.salty-qr-y :is(#send_form #qr--bar, .salty-panel .bl-qr-sample) :is(#bl-qr-find, .bl-qr-find-sample)::after {
+  display: none;
+}
+/* 가로 넘김용으로 붙여 둔 앞 단추는 제자리 (세로로 넘기면 같이 올라감) */
+body.salty.salty-qr-y :is(#send_form #qr--bar, .salty-panel .bl-qr-sample) > :is(#bl-qr-find, #qr--popoutTrigger, .bl-qr-find-sample) {
+  position: relative;
+  left: auto !important;
+}
+
+/* ---------- 3.7.4 QR ⋮ 버튼 · 하위 목록 (QR 이 아주 많은 세트의 ⋮ 목록이 화면 위로 솟아 잘리던 것) ----------
+   ⋮ (.qr--button-expander): 실리태번 기본은 margin-left 1em + 폭 2em 이라 글자 한두 개짜리 버튼이 쓸데없이 넓었다 → 좁은 칸 · 옅은 구분선.
+   하위 목록 (.ctx-blocker > ul.ctx-menu, quick-reply/src/ui/ctx/ContextMenu.js): 누른 자리를 바닥으로 위로 자라고(bottom = 화면 높이 − 누른 y)
+   높이 제한이 없었다. 폰(1000px 이하)은 항목마다 padding 1em 이라 한 칸이 글자보다 훨씬 컸다.
+   → 칸을 줄이고 글자는 가운데, 높이는 layout.js 가 누른 자리 위 남는 높이(--bl-ctx-max)로 잡고 넘치면 안에서 스크롤.
+   3.7.5: 중첩 메뉴도 예외 없이 스크롤한다. 하위 단계는 같은 목록 안에서 펼쳐 옆으로 잘리지 않게 한다. */
+body.salty #send_form #qr--bar .qr--button.qr--hasCtx,
+body.salty #qr--popout .qr--button.qr--hasCtx {
+  width: max-content !important;
+  min-width: 0;
+  flex: 0 0 auto;
+  gap: 0;
+  padding: 0 0 0 8px !important;
+}
+body.salty #send_form #qr--bar .qr--button.qr--hasCtx > .qr--button-expander,
+body.salty #qr--popout .qr--button.qr--hasCtx > .qr--button-expander {
+  display: grid !important;
+  place-items: center;
+  align-self: stretch;
+  flex: none;
+  box-sizing: border-box;
+  width: auto;
+  max-width: 14ch;
+  min-width: 0;
+  min-height: 34px;
+  margin: 0 0 0 8px;
+  padding: 0 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 0 8px 8px 0;
+  border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  font-size: 12px;
+  line-height: 1;
+}
+body.salty .ctx-blocker .ctx-menu {
+  box-sizing: border-box;
+  min-width: 88px;
+  max-width: min(280px, calc(100vw - 16px));
+  margin: 0 !important;
+  padding: 4px !important;
+  border: 0 !important;
+  border-radius: 12px;
+  background: var(--bl-overlay, var(--salty-surface)) !important;
+  box-shadow: var(--bl-e4);
+}
+body.salty:not(#salty-none) .ctx-blocker > .ctx-menu {
+  max-height: min(var(--bl-ctx-max, 50svh), 50svh, 360px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  clip-path: inset(0 round 12px);
+}
+/* Chromium's scrollbar-color/width replace the ::-webkit-scrollbar rules with
+   native controls (including arrow buttons). Use the custom track on Chromium. */
+@supports selector(::-webkit-scrollbar) {
+  body.salty:not(#salty-none) .ctx-blocker > .ctx-menu {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+}
+body.salty:not(#salty-none) .ctx-blocker > .ctx-menu::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: transparent;
+}
+body.salty:not(#salty-none) .ctx-blocker > .ctx-menu::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 8px;
+}
+body.salty:not(#salty-none) .ctx-blocker > .ctx-menu::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--salty-accent) 55%, transparent);
+  border: 0;
+  border-radius: 999px;
+  min-height: 24px;
+}
+body.salty:not(#salty-none) .ctx-blocker > .ctx-menu::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+body.salty .ctx-blocker > .ctx-menu.bl-ctx-single > .ctx-header {
+  display: none;
+}
+body.salty .ctx-blocker .ctx-has-children {
+  flex-wrap: wrap;
+}
+body.salty .ctx-blocker .ctx-sub-menu {
+  position: static !important;
+  flex: 0 0 100%;
+  order: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  max-height: none;
+  overflow: visible;
+  margin-top: 4px !important;
+  box-shadow: inset 2px 0 0 var(--bl-line, var(--bl-fb-rgb-127-127-127-0p2));
+}
+/* :not(#salty-none) — 일반 메뉴 규칙(css/03-menus.css '.list-group > .list-group-item', :is(#options …) 때문에 아이디 무게)이
+   min-height · padding 을 이겨 칸이 PC 44px · 폰 36px 로 남았다 */
+body.salty:not(#salty-none) .ctx-blocker .ctx-menu > .list-group-item.ctx-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 40px;
+  margin: 0 !important;
+  padding: 4px 10px !important;
+  border: 0 !important;
+  border-radius: 8px;
+  background: transparent !important;
+  color: var(--salty-text);
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: center;
+}
+body.salty .ctx-blocker .ctx-menu > .ctx-item + .ctx-item {
+  margin-top: 1px !important;
+}
+@media (hover: hover) {
+  body.salty .ctx-blocker .ctx-menu > .list-group-item.ctx-item:hover {
+    background: var(--bl-fill-hover, var(--bl-hover)) !important;
+  }
+}
+body.salty .ctx-blocker .ctx-menu > .list-group-item.ctx-item:active {
+  background: var(--bl-fill-hover, var(--bl-hover)) !important;
+}
+body.salty .ctx-blocker .ctx-menu .ctx-item > .qr--button-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.salty .ctx-blocker .ctx-menu .ctx-item > .qr--button-icon:not(.qr--hidden) {
+  flex: none;
+  margin: 0;
+}
+body.salty .ctx-blocker .ctx-menu .ctx-expander {
+  flex: none;
+  width: 14px;
+  margin-left: 4px;
+  padding-left: 4px;
+  border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+body.salty:not(#salty-none) .ctx-blocker .ctx-menu > .list-group-item.ctx-header {
+  justify-content: center;
+  text-align: center;
+  min-height: 0;
+  padding: 6px 10px 4px !important;
+  color: var(--salty-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+body.salty .ctx-blocker .ctx-menu > .ctx-item + .ctx-header {
+  margin-top: 4px !important;
+  border-top: 1px solid var(--bl-line, var(--bl-fb-rgb-127-127-127-0p2)) !important;
+}
+/* Keep the sticky background mask while showing keyboard focus. */
+html body.salty #send_form #qr--bar :is(#bl-qr-find, #qr--popoutTrigger):focus-visible {
+  outline:2px solid var(--salty-accent)!important;
+  outline-offset:-2px;
+}
+@media (max-width:1000px) {
+  body.salty #nonQRFormItems > #qr--bar::after { right:-4px; margin-right:-4px; }
+}
+@media (pointer:coarse) {
+  html body.salty #send_form #qr--bar :is(.qr--button, #bl-qr-find, #qr--popoutTrigger) { min-height:32px; }
+  html body.salty #send_form #qr--bar #bl-qr-shelf::after { content:''; position:absolute; left:50%; top:50%; width:max(100%,44px); height:max(100%,44px); transform:translate(-50%,-50%); }
+  /* QR 하위 목록 칸: 위의 :not(#salty-none) 규칙(아이디 무게, min-height 30px)이 이겨 예전 32px 선언이 적용되지 않았다 → 같은 무게로 36px */
+  body.salty:not(#salty-none) .ctx-blocker .ctx-menu > .list-group-item.ctx-item { min-height:36px; }
+}

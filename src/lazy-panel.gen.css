@@ -1,0 +1,393 @@
+
+body.salty #user-settings-block#user-settings-block [name="ChatMessageHandlingToggles"] > div:where([data-bl-row~="lsel2"]):is(bl-s, *):is(bl-s, *) > select { width: 100% !important; max-width: none !important; }
+body.salty #WorldInfo#WorldInfo .world_entry_form_control[data-bl-row~="logic"]:is(bl-s, *) > small { justify-content: flex-start !important; text-align: left !important; height: auto !important; }
+body.salty :is(.flex-container, .parameterbox)[data-bl-row~="sneo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child,
+body.salty :is(.flex-container, .parameterbox)[data-bl-row~="sneo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > label:first-child { grid-column: 1 !important; grid-row: 1 !important; min-width: 0; }
+body.salty :is(.flex-container, .parameterbox)[data-bl-row~="sneo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > .neo-range-input { grid-column: 2 !important; grid-row: 1 !important; }
+body.salty :is(.flex-container, .parameterbox)[data-bl-row~="sneo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > .neo-range-slider { grid-column: 1 / -1 !important; grid-row: 2 !important; width: 100% !important; }
+body.salty :is(.flex-container, .parameterbox)[data-bl-row~="sneo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > :not(:is(small, label):first-child, .neo-range-slider, .neo-range-input) { grid-column: 1 / -1 !important; }
+body.salty #user-settings-block [name="FontBlurChatWidthBlock"] .flex-container[data-bl-row~="slider"] > small { grid-column: 1 !important; grid-row: 1 !important; width: auto !important; }
+body.salty #WorldInfo #wiSliders > .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child { grid-column: 1 !important; grid-row: 1 !important; }
+body.salty #WorldInfo #wiSliders > .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > .neo-range-input { grid-area: 1 / 2 !important; }
+body.salty #WorldInfo #wiSliders > .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > .neo-range-slider { grid-area: 2 / 1 / 3 / -1 !important; }
+body.salty #WorldInfo #wiSliders > .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child { flex-wrap: wrap !important; gap: 2px var(--bl-s1) !important; }
+body.salty #WorldInfo #wiSliders > .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child > span { flex: 0 1 auto; min-width: min-content; }
+body.salty #user-settings-block #user-settings-block-content .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child { flex-wrap: wrap !important; gap: 0 var(--bl-s1) !important; }
+body.salty #user-settings-block #user-settings-block-content .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child > span { flex: 0 1 auto; min-width: min-content; }
+body.salty #WorldInfo > .flex-container:where(body.salty #WorldInfo > .flex-container):has(> #WI_panel_pin_div) > h3 {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  white-space: normal;
+  line-height: 1.4;
+}
+body.salty #WorldInfo > .flex-container > #WI_panel_pin_div ~ h3 > span {
+  min-width: 0;
+  max-width: 100%;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+body.salty #WorldInfo #wiSliders > .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 0;
+  font-size: var(--bl-fs-body) !important;
+  font-weight: 500;
+  line-height: 1.35;
+}
+body.salty #WorldInfo #wiSliders > .flex-container:where([data-bl-row~="wics"]):is(#bl-s, *) > small {
+  flex: 1 1 10em;
+  min-width: 0;
+  color: var(--salty-text) !important;
+  font-size: var(--bl-fs-body) !important;
+  font-weight: 500;
+}
+body.salty #WorldInfo .world_entry_edit [name="keywordsAndLogicBlock"] > .world_entry_form_control[data-bl-row~="logic"]:is(bl-s, *) > small {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 2px;
+  color: var(--salty-text) !important;
+  font-size: var(--bl-fs-body) !important;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: normal;
+}
+body.salty #right-nav-panel #right-nav-panel-tabs:where(body.salty #right-nav-panel #right-nav-panel-tabs):has(> #result_info[style*="none"]) #rm_button_selected_ch h2 {
+  color: var(--salty-muted) !important;
+}
+body.salty #left-nav-panel .range-block:is([data-bl-row~="num"], [data-bl-row~="numd"]):is(.bl-s, *):is(.bl-s, *):is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > .wide100p > input {
+  width: 100% !important;
+  height: auto !important;
+  min-height: var(--bl-h-ctl) !important;
+  margin: 0 !important;
+  padding: 0 6px !important;
+  border-radius: 8px !important;
+  font-size: var(--bl-fs-ctl) !important;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+body.salty #completion_prompt_manager #completion_prompt_manager_list > li.completion_prompt_manager_prompt:where(body.salty #completion_prompt_manager #completion_prompt_manager_list > li.completion_prompt_manager_prompt):has(.prompt_manager_prompt_controls > :last-child:not(.prompt-manager-toggle-action)) + li:has(.prompt_manager_prompt_controls > :last-child:not(.prompt-manager-toggle-action)) {
+  --pm-top: inset 0 0 transparent;
+}
+body.salty #completion_prompt_manager #completion_prompt_manager_list > li.completion_prompt_manager_prompt:where(body.salty #completion_prompt_manager #completion_prompt_manager_list > li.completion_prompt_manager_prompt):has(.prompt_manager_prompt_controls > :last-child:not(.prompt-manager-toggle-action)) {
+  --bl-pm-group-name: 1;
+}
+@container style(--bl-pm-group-name: 1) {
+  body.salty #completion_prompt_manager #completion_prompt_manager_list > li.completion_prompt_manager_prompt:not(.bl-x.bl-x.bl-x) .completion_prompt_manager_prompt_name .prompt-manager-inspect-action:is(bl-s, *),
+body.salty #completion_prompt_manager #completion_prompt_manager_list > li.completion_prompt_manager_prompt:not(.bl-x.bl-x.bl-x) .completion_prompt_manager_prompt_name span:not(.fa-solid) {
+    font-weight: 650;
+  }
+}
+body.salty #completion_prompt_manager_popup .completion_prompt_manager_popup_entry_form_control:where(body.salty #completion_prompt_manager_popup .completion_prompt_manager_popup_entry_form_control):has(#completion_prompt_manager_popup_entry_form_prompt:disabled) > div:first-child::after {
+  flex-basis: 100%;
+  margin: var(--bl-s1) 0 var(--bl-s2);
+  padding: var(--bl-s3) var(--bl-inset);
+  border-radius: 12px;
+  background: var(--bl-fill-hover, var(--bl-hover));
+  font-size: var(--bl-fs-sub);
+  font-weight: 500;
+  text-align: left;
+  color: var(--salty-muted);
+}
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > span,
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > small,
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > label,
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > label small,
+body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) small,
+body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) label {
+flex:0 1 auto;
+min-width:0;
+margin:0 !important;
+padding:0 !important;
+font-size:var(--bl-fs-body) !important;
+font-weight:500 !important;
+line-height:1.35;
+}
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > span:where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > small:where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > label:where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > label small:where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) small:where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) label:where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))) {
+color:var(--salty-text) !important;
+}
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > span,
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > small,
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > label,
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > label small,
+body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) small,
+body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) label {
+opacity:1 !important;
+}
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) select, body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) select {
+flex:1 1 0% !important;
+width:auto !important;
+min-width:0 !important;
+max-width:none !important;
+height:var(--bl-h-icon) !important;
+min-height:var(--bl-h-icon) !important;
+margin:0 !important;
+padding:0 24px 0 8px !important;
+}
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) select:where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) select:where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))) {
+background-color:transparent !important;
+background-position:right 6px center !important;
+box-shadow:none !important;
+color:var(--salty-muted) !important;
+}
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) select, body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) select {
+font-size:var(--bl-fs-body);
+text-align:right;
+text-align-last:right;
+text-overflow:ellipsis;
+field-sizing:content;
+}
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) select:focus-visible,
+body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) select:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--salty-accent) !important;
+}
+body.salty #user-settings-block-content .flex-container[data-bl-row~="lneo"]:is(.bl-s, *):is(bl-s, *) > label {
+  grid-column: 1;
+  grid-row: 1;
+}
+body.salty #user-settings-block-content .flex-container[data-bl-row~="lneo"]:is(.bl-s, *):is(bl-s, *) > label small {
+padding:0 !important;
+font-size:var(--bl-fs-body) !important;
+font-weight:500 !important;
+}
+body.salty #user-settings-block-content .flex-container[data-bl-row~="lneo"]:is(.bl-s, *):is(bl-s, *) > label small:where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))) {
+color:var(--salty-text) !important;
+}
+body.salty #user-settings-block-content .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--bl-fs-body) !important;
+  font-weight: 500 !important;
+}
+body.salty #user-settings-block-content .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child span,
+body.salty #user-settings-block-content .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child i,
+body.salty #user-settings-block-content .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child div {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+body.salty #user-settings-block-content .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child :where(i):is(.bl-s, *):not(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle),
+body.salty #user-settings-block-content .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child .fa-solid:not(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle) {
+font-size:12px !important;
+}
+body.salty #user-settings-block-content .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child :where(i):is(.bl-s, *):not(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty #user-settings-block-content .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child .fa-solid:not(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))) {
+color:var(--salty-faint) !important;
+}
+body.salty #user-settings-block-content .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child :where(i):is(.bl-s, *):not(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle),
+body.salty #user-settings-block-content .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child .fa-solid:not(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle) {
+opacity:1 !important;
+}
+body.salty #user-settings-block-content .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:not(:first-child) {
+  font-size: var(--bl-fs-micro) !important;
+}
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer:not(.inline-drawer .inline-drawer)[data-bl-row~="idro"]:is(.bl-s, *):is(.bl-s, *) > .inline-drawer-header b,
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer:not(.inline-drawer .inline-drawer)[data-bl-row~="idro"]:is(.bl-s, *):is(.bl-s, *) > .inline-drawer-header strong {
+  font-weight: 650;
+}
+body.salty #AdvancedFormatting .flex-container[data-bl-row~="pm"]:is(bl-s, *) > select {
+  flex: 1 1 180px !important;
+  min-width: 0;
+  margin: 0 !important;
+  text-overflow: ellipsis;
+}
+body.salty #AdvancedFormatting .flex-container:where(body.salty #AdvancedFormatting .flex-container):has(> label[for^="reasoning_"]) > div:has(> #reasoning_max_additions) {
+  flex-direction: row-reverse;
+  align-items: center !important;
+  justify-content: space-between;
+  min-height: var(--bl-h-row);
+}
+body.salty #AdvancedFormatting .flex-container:where(body.salty #AdvancedFormatting .flex-container):has(> label[for^="reasoning_"]) > div:has(> #reasoning_max_additions) > small {
+padding:0 !important;
+font-size:var(--bl-fs-body) !important;
+font-weight:500;
+}
+body.salty #AdvancedFormatting .flex-container:where(body.salty #AdvancedFormatting .flex-container):has(> label[for^="reasoning_"]) > div:has(> #reasoning_max_additions) > small:where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))) {
+color:var(--salty-text) !important;
+}
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > span,
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > small,
+body.salty #user-settings-block-content :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"], [name="AutoCompleteToggle"] .inline-drawer-content, [name="AutoCompleteToggle"] .inline-drawer-content > .flex-container) > div:is(:where([data-bl-row~="sel"]):is(bl-s, *), [data-bl-row~="sel2"]:is(bl-s, *):is(bl-s, *)) > label,
+body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) > small,
+body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) > label {
+  flex: 0 1 auto !important;
+  max-width: 60%;
+}
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) label.checkbox_label > span:where(label.checkbox_label > *):where(body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) label.checkbox_label > span):is(input[type="checkbox"] + span:has(+ small:last-child), :has(~ input[type="checkbox"] + span + small:last-child)) {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) label.checkbox_label:where(body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) label.checkbox_label):has(> input[type="checkbox"] + span + small:last-child) > small {
+  flex: 1 1 100%;
+  padding-left: 44px;
+}
+body.salty #user-settings-block-content .flex-container:where(body.salty #user-settings-block-content .flex-container):has(> #blur_strength) > small:first-child::after, body.salty #user-settings-block-content .flex-container:where(body.salty #user-settings-block-content .flex-container):has(> #shadow_width) > small:first-child::after {
+content:"테마가 끔";
+font-size:var(--bl-fs-sub);
+font-weight:400;
+}
+body.salty #user-settings-block-content .flex-container:where(body.salty #user-settings-block-content .flex-container):has(> #blur_strength) > small:first-child:where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*)))::after, body.salty #user-settings-block-content .flex-container:where(body.salty #user-settings-block-content .flex-container):has(> #shadow_width) > small:first-child:where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*)))::after {
+color:var(--salty-muted);
+}
+@media (max-width: 1000px) {
+body.salty #user-settings-block [name="FontBlurChatWidthBlock"] .flex-container[data-bl-row~="slider"] > small { grid-column: 1 / -1; width: 100%; text-align: left; }
+body.salty #user-settings-block #user-settings-block-content .flex-container:where([data-bl-row~="lsel"]):is(bl-s, *):is(bl-s, *):not(#UI-language-block) > span,
+body.salty #user-settings-block #user-settings-block-content .flex-container:where([data-bl-row~="lsel"]):is(bl-s, *):is(bl-s, *):not(#UI-language-block) > label { width: 100%; min-width: 0; text-align: left; line-height: 1.4; }
+body.salty #user-settings-block #user-settings-block-content .flex-container:where([data-bl-row~="lsel"]):is(bl-s, *):is(bl-s, *):not(#UI-language-block) > select { width: 100% !important; max-width: none !important; min-width: 0 !important; text-align: left !important; text-align-last: left !important; background-color: var(--bl-control) !important; border-radius: 8px !important; }
+}
+@media (max-width: 1000px) {
+body.salty #user-settings-block :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"]) > div:where([data-bl-row~="sel"]):is(bl-s, *) > small,
+body.salty #user-settings-block :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"]) > div:where([data-bl-row~="sel"]):is(bl-s, *) > span,
+body.salty #user-settings-block :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"]) > div:where([data-bl-row~="sel"]):is(bl-s, *) > label {
+    width: 100%; flex: none !important; min-width: 0; max-width: none; text-align: left; font-size: var(--bl-fs-body) !important;
+  }
+body.salty #user-settings-block :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"]) > div:where([data-bl-row~="sel"]):is(bl-s, *) > select { width: 100%; min-width: 0; max-width: none !important; flex: none !important; margin: 0; font-size: var(--bl-fs-body); }
+body.salty:not(#salty-none) #user-settings-block [name="AvatarAndChatDisplay"]:not(#salty-none) > div:where([data-bl-row~="sel"]):is(bl-s, *) > small,
+body.salty:not(#salty-none) #user-settings-block [name="AvatarAndChatDisplay"]:not(#salty-none) > div:where([data-bl-row~="sel"]):is(bl-s, *) > span,
+body.salty:not(#salty-none) #user-settings-block [name="AvatarAndChatDisplay"]:not(#salty-none) > div:where([data-bl-row~="sel"]):is(bl-s, *) > label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--bl-fs-body) !important; line-height: 1.3 !important; }
+body.salty:not(#salty-none) #user-settings-block [name="AvatarAndChatDisplay"]:not(#salty-none) > div:where([data-bl-row~="sel"]):is(bl-s, *) > select { height: 34px !important; min-height: 34px !important; }
+}
+@media not all and (max-width: 1000px) {
+body.salty #user-settings-block [name="ChatMessageHandlingToggles"] > div:where([data-bl-row~="sel"]):is(bl-s, *) > select { min-width: 0; max-width: 60%; }
+}
+@media (max-width: 1000px) {
+body.salty #user-settings-block #user-settings-block-content [name="ChatMessageHandlingToggles"] > div:where([data-bl-row~="sel"]):is(bl-s, *) > span,
+body.salty #user-settings-block #user-settings-block-content [name="ChatMessageHandlingToggles"] > div:where([data-bl-row~="sel"]):is(bl-s, *) > small,
+body.salty #user-settings-block #user-settings-block-content [name="ChatMessageHandlingToggles"] > div:where([data-bl-row~="sel"]):is(bl-s, *) > label,
+body.salty #user-settings-block #user-settings-block-content [name="ChatMessageHandlingToggles"] > div:where([data-bl-row~="sel"]):is(bl-s, *) > label small {
+    max-width: none; font-size: var(--bl-fs-body) !important; font-weight: 400 !important; line-height: 1.35;
+  }
+body.salty #user-settings-block #user-settings-block-content [name="ChatMessageHandlingToggles"] > div:where([data-bl-row~="sel"]):is(bl-s, *) select {
+flex:none !important;
+width:100% !important;
+height:auto !important;
+min-height:var(--bl-h-ctl) !important;
+font-size:var(--bl-fs-body) !important;
+text-align:left;
+text-align-last:left;
+background-color:var(--bl-control) !important;
+border-radius:8px !important;
+}
+}
+body.salty #WorldInfo #wiSliders > .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child { grid-column: 1 / -1; grid-row: 1;  }
+body.salty #left-nav-panel #range_block_openai > .range-block[data-bl-row~="range"]:is(.bl-s, *) .range-block-counter input { width: var(--bl-num-w) !important; font-size: var(--bl-fs-ctl) !important; }
+body.salty #left-nav-panel #range_block_openai > .range-block:is([data-bl-row~="num"], [data-bl-row~="numd"]):is(.bl-s, *):is(.bl-s, *):is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > .wide100p > input { font-size: var(--bl-fs-ctl) !important; }
+body.salty #left-nav-panel #range_block_openai > .range-block[data-bl-row~="chk"]:is(.bl-s, *):is(bl-s, *) > label.checkbox_label > span { font-size: var(--bl-fs-body) !important; font-weight: 500; line-height: 1.3; }
+body.salty #rm_api_block #openai_api :is(form, div):where([data-bl-row~="h4"]):is(bl-s, *):not(.flex-container) > h4 {
+  grid-column: 1;
+  padding: 0 !important;
+  font-size: var(--bl-fs-sub) !important;
+  line-height: 1.3;
+}
+body.salty #rm_api_block #openai_api :is(form, div):where([data-bl-row~="h4"]):is(bl-s, *):not(.flex-container) > :where(select):is(.bl-s, *):is(.bl-s, *), body.salty #rm_api_block #openai_api :is(form, div):where([data-bl-row~="h4"]):is(bl-s, *):not(.flex-container) > :where(input.text_pole):is(.bl-s, *):is(.bl-s, *), body.salty #rm_api_block #openai_api :is(form, div):where([data-bl-row~="h4"]):is(bl-s, *):not(.flex-container) > .flex-container:where(body.salty #rm_api_block #openai_api :is(form, div):where([data-bl-row~="h4"]):is(bl-s, *):not(.flex-container) > .flex-container):has(> .text_pole), body.salty #rm_api_block #openai_api :is(form, div):where([data-bl-row~="h4"]):is(bl-s, *):not(.flex-container) > :where(.flex-container:where([data-bl-row~="sel"]):is(bl-s, *)):is(.bl-s, *):is(.bl-s, *) {
+  grid-column: 2;
+}
+body.salty #rm_api_block #openai_api :is(form, div):where([data-bl-row~="h4"]):is(bl-s, *) > div:where(body.salty #rm_api_block #openai_api :is(form, div):where([data-bl-row~="h4"]):is(bl-s, *) > div):has(> small:only-child), body.salty #rm_api_block #openai_api :is(form, div):where([data-bl-row~="h4"]):is(bl-s, *) > .neutral_warning:is(bl-s, *):is(bl-s, *) {
+  display: none !important;
+}
+body.salty #left-nav-panel #openai_api-presets > div[data-bl-row~="soh"] > .standoutHeader > strong {
+  padding-left: 2px;
+}
+body.salty #left-nav-panel #openai_api-presets > div[data-bl-row~="soh"] > .standoutHeader + .flex-container > :not(.flex-container) :where(select):is(.bl-s, *),
+body.salty #left-nav-panel #openai_api-presets > div[data-bl-row~="soh"] > .standoutHeader + .flex-container > :not(.flex-container) .select2-container {
+  width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+}
+body.salty #right-nav-panel .hotswap:where(body.salty #right-nav-panel .hotswap):not(:has(.avatar)) > small { display:none; }
+body.salty .popup:is(#bl-s, *) .popup-content > #qr--modalEditor > #qr--main > .qr--labels > :where(label):is(.bl-s, *),
+body.salty .popup:is(#bl-s, *) .popup-content > #qr--modalEditor > #qr--main > .qr--labels > .label {
+  flex:1 1 15em;
+  min-width:0;
+  gap:8px;
+}
+body.salty #left-nav-panel #advanced-ai-config-block .flex-container[data-bl-row~="neo"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > small:first-child {
+  grid-column:1 / -1;
+  grid-row:1;
+  min-width:0;
+  opacity:1;
+  line-height:1.45;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+body.salty #left-nav-panel #range_block_openai > .range-block[data-bl-row~="range"]:is(.bl-s, *) .range-block-counter input {
+  width:var(--bl-num-w)!important;
+  max-width:100%;
+  height:auto!important;
+  min-height:max(var(--bl-h-ctl),calc(1.45em + 8px))!important;
+  font-size:var(--bl-fs-ctl)!important;
+  line-height:1.45;
+}
+body.salty #left-nav-panel #range_block_openai > .range-block:is([data-bl-row~="num"], [data-bl-row~="numd"]):is(.bl-s, *):is(.bl-s, *):is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > .wide100p > input {
+  height:auto!important;
+  min-height:max(var(--bl-h-ctl),calc(1.45em + 8px))!important;
+  font-size:var(--bl-fs-ctl)!important;
+  line-height:1.45;
+}
+body.salty #AdvancedFormatting .flex-container[data-bl-row~="pm"]:is(bl-s, *) > select {
+  flex:1 1 12em!important;
+  max-width:100%;
+}
+body.salty #AdvancedFormatting > .spaceEvenly label.flex-container[data-bl-row~="smax"]:is(bl-s, *) > small {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) > small,
+body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) > label {
+  max-width:100%;
+}
+body.salty #AdvancedFormatting :is(#context_story_string_position_block, #instructSettingsBlock div:where([data-bl-row~="instr"]):is(#bl-s, *)) select {
+  flex:1 1 12em!important;
+  height:auto!important;
+  min-height:max(var(--bl-prompt-control-height),calc(1.45em + 8px))!important;
+}
+body.salty .range-block[data-bl-row~="range"]:is(.bl-s, *) > * {
+  grid-column: 1 / -1;
+}
+body.salty #left-nav-panel .range-block:is([data-bl-row~="num"], [data-bl-row~="numd"]):is(.bl-s, *):is(.bl-s, *):is(.bl-s, *):is(.bl-s, *):is(bl-s, *) > * {
+  grid-column: 1 / -1;
+}
+body.salty #top-settings-holder:has(#main_api option[value="openai"]:checked) #AdvancedFormatting #InstructSettingsColumn:is(bl-s, *)[data-cc-null], body.salty #top-settings-holder:has(#main_api option[value="openai"]:checked) #AdvancedFormatting :is(#SystemPromptColumn > h4)[data-cc-null], body.salty #top-settings-holder:has(#main_api option[value="openai"]:checked) #AdvancedFormatting #SystemPromptBlock:is(bl-s, *)[data-cc-null], body.salty #top-settings-holder:has(#main_api option[value="openai"]:checked) #AdvancedFormatting :where([name="tokenizerSettingsBlock"]):is(#bl-s, *):is(bl-s, *)[data-cc-null] {
+  --bl-cc-null-dim: 1;
+}
+@container style(--bl-cc-null-dim: 1) {
+  body.salty:not(bl-x#bl-x#bl-x.bl-x.bl-x) #AdvancedFormatting :is(#InstructSettingsColumn, #SystemPromptColumn > h4, #SystemPromptBlock, [name="tokenizerSettingsBlock"])[data-cc-null] > * {
+    opacity: 0.5;
+  }
+}
+body.salty #AdvancedFormatting .flex-container > :where(.flex-container > *):where(body.salty #AdvancedFormatting .flex-container > *):is(label[for^="reasoning_"], label[for^="reasoning_"] ~ *, :has(~ label[for^="reasoning_"])) {
+  flex: 1 1 100% !important;
+}
+body.salty #rm_api_block #openai_api > *,
+body.salty #rm_api_block #openai_api :is(form, div):where([data-bl-row~="h4"]):is(bl-s, *):not(.flex-container) > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0 !important;
+}
+@media (max-width: 1000px) {
+  .salty-panel .salty-group[data-bl-row~="sl2"]:is(.bl-s, *) > :not(.salty-slider), .salty-panel .salty-group[data-bl-row~="sl2"]:is(.bl-s, *) > .salty-slider:not(.salty-slider + *):where(.salty-panel .salty-group[data-bl-row~="sl2"]:is(.bl-s, *) > .salty-slider):not(:has(+ .salty-slider)) {
+    grid-column: 1 / -1;
+  }
+}
+@media not all and (max-width: 1000px) {
+  .salty-panel.in-popup .salty-group > :where(.salty-group > *):not(.salty-row, .salty-slider):where(.salty-panel.in-popup .salty-group > *):is(:has(~ :is(.salty-row, .salty-slider) + :is(.salty-row, .salty-slider)), :is(.salty-row, .salty-slider) + :is(.salty-row, .salty-slider) ~ *), .salty-panel.in-popup .salty-group:where(.salty-panel.in-popup .salty-group):has(> :is(.salty-row, .salty-slider) + :is(.salty-row, .salty-slider)) > .salty-row:not(:is(.salty-row, .salty-slider) + *):not(:has(+ :is(.salty-row, .salty-slider))), .salty-panel.in-popup .salty-group:where(.salty-panel.in-popup .salty-group):has(> :is(.salty-row, .salty-slider) + :is(.salty-row, .salty-slider)) > .salty-slider:not(:is(.salty-row, .salty-slider) + *):not(:has(+ :is(.salty-row, .salty-slider))) {
+    grid-column: 1 / -1;
+  }
+}
+.bl-editor-actions [data-compare]{touch-action:none;-webkit-user-select:none; user-select:none;white-space:nowrap;}
+.bl-editor-actions [data-compare][aria-pressed="true"]{background:var(--salty-accent);color:var(--salty-on-accent);}
+@container bl-controls (width < 41em) {
+  .salty-panel.in-popup .salty-group:not(.bl-setting-locks) > :where(.salty-group > *):not(.salty-slider):where(.salty-panel.in-popup .salty-group:not(.bl-setting-locks) > *):is(:is(.salty-row, .salty-slider):has(+ :is(.salty-row, .salty-slider)), :is(.salty-row, .salty-slider) + :is(.salty-row, .salty-slider), :has(~ :is(.salty-row, .salty-slider) + :is(.salty-row, .salty-slider)), :is(.salty-row, .salty-slider) + :is(.salty-row, .salty-slider) ~ *):where(.salty-row:has(> span > small, > .salty-seg), :has(~ .salty-row > span > small, ~ .salty-row > .salty-seg), .salty-row:has(> span > small, > .salty-seg) ~ *):not(.bl-x.bl-x), .salty-panel.in-popup .salty-group:not(.bl-setting-locks):where(.salty-panel.in-popup .salty-group):has(> :is(.salty-row, .salty-slider) + :is(.salty-row, .salty-slider)):has(> .salty-row > span > small, > .salty-row > .salty-seg) > .salty-slider:not(.salty-slider + *):not(:has(+ .salty-slider)), .salty-panel.in-popup .salty-group:not(.bl-setting-locks):where(.salty-panel.in-popup .salty-group):has(> :is(.salty-row, .salty-slider) + :is(.salty-row, .salty-slider)):has(> .salty-row > span > small, > .salty-row > .salty-seg) > :where(.salty-slider):is(:not(.salty-slider) + .salty-slider, .salty-slider:first-child) + .salty-slider + .salty-slider:not(:has(+ .salty-slider)) {
+    grid-column: 1 / -1;
+  }
+}

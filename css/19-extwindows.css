@@ -1,0 +1,409 @@
+/* ===== css/19-extwindows.css =====
+   확장이 들고 온 창 색 맞추기 (로그 발췌 · 북마크 · 타번 헬퍼).
+   ===== */
+/* ===== 실리태번 화면: 확장이 들고 온 창 색 맞추기 (surfaces:extwindows) ===== */
+/* 확장이 자기 색을 들고 오는 화면 셋 — 로그 발췌(--ui-*) · 북마크(--cg-*) · 타번 헬퍼 고르기 칸.
+   · 부품 규칙을 하나씩 덮지 않고 그 확장이 쓰는 '색 변수' 만 테마 색으로 바꿈 (모양 · 짜임새는 그대로)
+   · 확장의 밝게 · 어둡게 설정보다 테마를 앞세움: 남색 앱 안에 흰 창 하나가 뜨는 게 제일 어색했음
+   · html body.salty 로 확장의 html[data-tti-theme] · .cg-root[data-cg-theme] 보다 한 점 무겁게 */
+
+/* ---------- 로그 발췌: 제 설정이 '밝게' 라서 두 팔레트 모두 흰 창이었음 ---------- */
+html body.salty :is(.text-to-image-converter-settings, .tti-select-menu, .tti-modal-backdrop,
+  .tti-selection-float, .tti-highlight-float) {
+  --ui-canvas: var(--bl-page);
+  --ui-panel: var(--salty-surface);
+  --ui-surface: var(--salty-field);     /* 입력칸 · 작은 버튼 — 두 팔레트 다 창 면과 한 톤 다름 */
+  --ui-surface-raised: var(--bl-card);
+  --ui-hover: var(--bl-hover);
+  --ui-border: transparent;             /* 가는 선 없음 — 톤 · 그림자로 나눔 */
+  --ui-border-strong: var(--salty-shade-2);
+  --ui-text: var(--salty-text);
+  --ui-text-soft: var(--salty-muted);
+  --ui-text-muted: var(--salty-faint);
+  --ui-accent: var(--salty-accent);     /* 저장 = 꽉 찬 포인트 버튼 (예전엔 세이지 초록) */
+  --ui-accent-hover: var(--salty-accent-press);
+  --ui-on-accent: var(--salty-on-accent);
+  --ui-danger: var(--bl-danger);
+  --ui-shadow: var(--bl-e4);
+  --ui-shadow-soft: var(--bl-e2);
+}
+
+/* 팝업 뒤 어둠 — 확장은 #08080a 64% 로 고정돼 있음 */
+html body.salty .tti-modal-backdrop {
+  background: var(--bl-scrim);
+}
+
+/* ---------- 북마크: 창 · 시트 면이 제 검정(#141318) 이라 다른 앱 창처럼 보였음 ---------- */
+html body.salty .cg-root {
+  --cg-base: var(--bl-page);                 /* 창 = 페이지 톤 */
+  --cg-card: var(--salty-surface);           /* 그 위 카드 */
+  --cg-card-shadow: var(--bl-e1);
+  --cg-scrim: var(--bl-scrim);
+  --cg-window-shadow: var(--bl-e5);
+  --cg-tint: transparent;
+  --cg-line: transparent;                    /* 가는 선 없음 */
+  --cg-line-strong: var(--salty-shade-2);    /* 스크롤바 · 포커스 테 */
+  --cg-text: var(--salty-text);
+  --cg-danger: var(--bl-danger);             /* 확장 기본값은 분홍기 도는 빨강 */
+  --cg-accent-fallback: var(--salty-accent); /* 색을 안 고른 채팅 — 확장 기본값은 보라 */
+  --SmartThemeBodyColor: var(--salty-text);
+  --SmartThemeEmColor: var(--salty-em);
+}
+/* 시트는 떠 있는 창 → 카드 톤, 그 안의 칸은 오목하게 */
+html body.salty .cg-sheet {
+  --cg-base: var(--salty-surface);
+  --cg-card: var(--bl-page);
+  --cg-card-shadow: var(--bl-well-in);
+}
+/* 뒤 비침 흐림 없음 — 맨 위 목록엔 실리태번 것만 적혀 있어서 시트 오버레이 · 미리보기 바가 빠져 있었음 */
+html body.salty :is(.cg-overlay, .cg-sheet-overlay, .cg-window, .cg-sheet, .cg-settings-page, #cg-preview-bar) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ---------- 타번 헬퍼 고르기 칸: 고른 칸을 다른 세그먼트와 같은 '떠 있는 칩' 으로 ---------- */
+/* 설정 창 탭(.salty-tabs .on) · 실리태번 탭(.ui-tabs-active) 은 떠 있는 칩인데 여기만 꽉 찬 알약이라
+   나란히 놓으면 서로 다른 디자인처럼 보였음 (surfaces:sweep 의 앞 규칙을 한 점 무겁게 덮음) */
+html body.salty .TH-custom-tailwind .TH-radio-button--selected {
+  background: var(--salty-fill-surface, var(--salty-surface));
+  box-shadow: var(--bl-e2);
+  color: var(--salty-text) !important;
+}
+html body.salty.salty-dark .TH-custom-tailwind .TH-radio-button--selected {
+  background: color-mix(in srgb, var(--salty-text) 18%, var(--salty-surface));
+}
+/* ===== /surfaces:extwindows ===== */
+
+/* Request Log: muted cards and legible selected controls in both theme modes. */
+body.salty :is(.rl-root, .rl-settings) {
+  --rl-text: var(--salty-text);
+  --rl-muted: var(--salty-muted);
+  --rl-faint: var(--salty-muted);
+  --rl-line: var(--salty-line);
+  --rl-hover: var(--salty-shade);
+  --rl-accent: var(--salty-accent);
+  --rl-accent-soft: var(--salty-surface-shade);
+}
+body.salty :is(.rl-root, .rl-settings) :is(.rl-tab, .rl-chip)[aria-pressed="true"] {
+  background: var(--salty-fill-tint-14, var(--salty-tint-14));
+  color: var(--salty-text) !important;
+  border-color: var(--salty-accent-28);
+}
+body.salty .rl-root :is(.rl-tile, .rl-balance) {
+  background: var(--salty-fill-surface-shade, var(--salty-surface-shade));
+}
+
+/* Model management and prompt-linked regex share the theme's quiet card surfaces. */
+html body.salty :is(#model-switch-settings,#regex-link-settings,.mr-settings) {
+  color:var(--salty-text);
+}
+html body.salty :is(.ms-target,.ms-lock,.rlk-keep,.rl-module,.mr-item) {
+  border:0;
+  background:var(--salty-fill-surface,var(--salty-surface)); box-shadow:var(--bl-e1);
+}
+html body.salty :is(.ms-targets,.rl-modules,.mr-list) { gap:8px; }
+html body.salty :is(.ms-chip,.ms-options) {
+  border:0;background:var(--salty-fill-surface,var(--salty-surface)); color:var(--salty-text);
+}
+html body.salty .ms-chip.on { background:var(--salty-accent); color:var(--salty-on-accent); }
+html body.salty :is(.ms-icon,.ms-pull,.ms-option,.mr-item-buttons .menu_button) {border:0;}
+html body.salty :is(.ms-target,.ms-lock,.rlk-keep) small { color:var(--salty-muted); opacity:1; line-height:1.5; }
+html body.salty .rl-module-head small { color:var(--salty-muted); opacity:1; }
+/* 5.3.7: 테마 설정 창의 작은 글자 — 실리태번의 small{opacity:.7} 이 테마의 옅은 글자색과 겹쳐 라이트에서 대비 2.3~2.8:1 이었다. 일부러 더 옅게 둔 곳(.bl-script-card · 글꼴 표본 등)은 더 무거운 규칙이라 그대로 */
+.salty-panel small:where(:not(.mes_text small)) { opacity:1; } /* 미리보기 속 메시지 본문의 small 은 채팅과 같게 둔다 */
+/* 1.9.5: 같은 겹침이 애드온 창의 안내 글에 남아 있었어요(사용자 환경 리그 384 · 412 — 전개 지시 · 캐릭터 에셋 · 로그 복사 머리 · 커스텀 CSS · 번역 창 출처 줄: 낮 2.7 ~ 2.9:1 · 밤 3.2 ~ 4.0:1).
+   이미 옅은 글자색을 쓰는 작은 글자라 opacity 를 겹치지 않아요 — 글자색 · 크기는 그대로 */
+html body.salty :is(.jj-row-label small, small.jj-prompt-state, .eh-setting-text small, small.eh-hero-meta, #bl-lc-title > small, dialog.bl-ctsi-dialog > small, small.llmt-remote-credit) { opacity:1; }
+html body.salty .rl-owner { padding:4px 8px; color:var(--salty-muted); background:var(--salty-shade); opacity:1; }
+html body.salty .rl-owner.on { color:var(--salty-text); background:var(--salty-tint-14); }
+html body.salty .mr-item.is-picked { background:var(--bl-fill-selected, var(--bl-selected)); box-shadow:inset 0 0 0 1px var(--salty-accent); font-weight:650; }
+html body.salty .mr-empty { padding:16px 12px; border-radius:12px; color:var(--salty-muted); background:var(--salty-surface); opacity:1; }
+
+/* ---------- 그림 생성 확장: 제 팔레트(--ap-*)가 테마와 따로 놀아 라이트에서 글자가 안 보였음 ---------- */
+/* 확장 안의 '테마 설정'(다크 · 라이트 · 벚꽃) 이 무엇이든, 또 아직 아무 것도 안 골랐을 때도 테마 색을 앞세운다
+   — 로그 발췌(--ui-*) · 북마크(--cg-*) 와 같은 방식.
+   확장의 #autopic_settings_container.theme-dark 보다 한 점 무겁게 잡아야 덮인다 (html body.salty …).
+   클래스가 안 붙은 순간엔 --ap-* 가 통째로 빈 값이라 흰 글자가 흰 바탕에 얹혔다. */
+html body.salty #autopic_settings_container {
+  --ap-accent: var(--salty-accent);
+  --ap-bg-main: transparent;                /* 창 자체는 다른 확장 창처럼 비침 */
+  --ap-bg-card: var(--salty-surface);       /* 그 위 카드 */
+  --ap-bg-input: var(--salty-field);        /* 입력칸 · 작은 버튼 */
+  --ap-bg-item: var(--salty-shade);
+  --ap-text: var(--salty-text);
+  --ap-text-vague: var(--salty-muted);
+  --ap-border: var(--salty-shade-2);        /* 칸 나눔선 겸 hover 바탕으로 같이 쓰임 */
+  --ap-input-border: var(--salty-shade-2);
+}
+/* 창 머리에 인라인으로 박힌 배경 #1a1a1c · 글자 #ffffff — 확장이 제 규칙으로 덮지 못하는 판(옛 버전)도 있다 */
+html body.salty #autopic_settings_container .inline-drawer-content {
+  background-color: transparent !important;
+  color: var(--salty-text) !important;
+}
+/* 꽉 찬 포인트 바탕 위 글자 — 확장은 흰색으로 박아 뒀는데 나이트 팔레트의 포인트색은 밝다.
+   포인트색을 '바탕' 으로 쓴 것만 고른다 — 같은 변수를 글자색 · accent-color 로 쓰는 곳도 있어서. */
+html body.salty #autopic_settings_container :is(.nai-param-nav-item).active,
+html body.salty #autopic_settings_container [style*="background: var(--ap-accent)"] {
+  color: var(--salty-on-accent) !important;
+}
+
+/* 인라인으로 박힌 고정 색 셋 — 밝은 팔레트에서 흰 종이에 묻힌다 (각각 파일에 한 번씩만 쓰임) */
+html body.salty #autopic_settings_container [style*="#cccccc"] { color: var(--salty-muted) !important; }
+
+html body.salty #model-switch-settings .ms-actions .ms-apply { border-radius:var(--bl-r-sm,8px)!important; }
+/* Source and license notices: one click from the theme version. */
+.bl-copyright{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:34px;min-height:34px;padding:2px;border:0;border-radius:50%;font:500 20px/1 system-ui;background:transparent;color:var(--salty-muted, var(--bl-fb-64748b));cursor:pointer}
+/* 5.5.3 ⓒ 는 글자 대신 SVG(credits.js COPYRIGHT_ICON) — 글자 ⓒ 의 잉크가 글꼴마다 em 상자 아래로 처져 이름 · 알약보다 낮아 보였다. 원 가운데 = 상자 가운데 */
+.bl-copyright .bl-copyright-icon{display:block;flex:none;width:18px;height:18px;margin:0;overflow:visible}
+/* 설정 창 제목의 버전 알약은 굵은 제목에 맞춰 1px 올라가 있다(20-panel.css .salty-panel .salty-ver top:-1px) → ⓒ 도 같은 높이로.
+   위아래 padding 합(4px)은 그대로라 버튼 크기 · 누르는 곳 · 초점 테두리는 안 바뀐다 (실측 5.5.3: 1440 · 412 모두 알약 가운데와 1px 차이 → 0) */
+/* 7.8.6: 위 알약 top:-1px 이 확장만 모드에만 남아 이 보정도 그 모드에만 (테마 화면은 75 가 ⓒ padding-block 0) */
+:where(body:not(.salty)) .salty-panel .salty-title .bl-copyright{padding-top:1px;padding-bottom:4px}
+.bl-copyright:focus-visible{outline:2px solid var(--salty-accent, var(--bl-fb-3975b8))}
+/* 6.8.9 테마를 끈 채 서랍만 쓸 때: 다른 CSS 가 제목 글자 칸을 좁히면 ⓒ 가 다음 줄로 넘어가 제목 줄이 두 줄이 되고 접기 화살표가 글자보다 아래로 내려갔다 ·
+   서랍을 카드로 그리는 테마에서 제목 위 틈이 없었다 → 글자 칸은 한 줄(ⓒ 는 버전 옆), 제목 줄 위아래 8px. 테마를 켠 화면은 그대로 */
+body:not(.salty) #rm_extensions_block #salty-drawer > .inline-drawer-header{align-items:center!important;padding-top:8px!important;padding-bottom:8px!important}
+body:not(.salty) #rm_extensions_block #salty-drawer > .inline-drawer-header > b{display:inline-flex!important;align-items:center;flex-wrap:nowrap!important;gap:6px;white-space:nowrap!important;max-width:none!important;min-width:0}
+body:not(.salty) #rm_extensions_block #salty-drawer > .inline-drawer-header > b > :is(i,.bl-version,.bl-copyright){flex:none;margin-block:0}
+body:not(.salty) #rm_extensions_block #salty-drawer > .inline-drawer-header > b > .bl-version[hidden]{display:none}
+/* 출처 · 라이선스 창 (src/credits.js — 1.0.0 바탕에서 되살림) */
+.bl-credits-dialog{margin:auto;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--salty-line, var(--bl-fb-cdd9e8));border-radius:12px;background:var(--salty-surface, var(--bl-fb-fff));color:var(--salty-text, var(--bl-fb-24354c));overflow:hidden}
+.bl-credits-dialog[open]{display:flex;flex-direction:column}.bl-credits-dialog::backdrop{background:var(--bl-scrim)}
+.bl-credits-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;flex:none;border-bottom:1px solid var(--salty-line, var(--bl-fb-cdd9e8))}
+.bl-credits-dialog h2{font-size:var(--bl-ts-head);margin:0}.bl-credits-dialog header button{width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:inherit;font:400 var(--bl-deco-glyph-26)/1 system-ui;cursor:pointer}
+.bl-credits-body{overflow:auto;min-height:0;padding:4px 16px 16px;font-size:13px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}.bl-credits-body section{padding:10px 0;border-bottom:1px solid var(--salty-line, var(--bl-fb-cdd9e8))}.bl-credits-body h3{font-size:var(--bl-fs-body);margin:8px 0}.bl-credits-body a{color:var(--salty-accent, var(--bl-fb-3975b8));text-decoration:underline}
+
+/* Embedded tools also open outside the editor. Keep their controls on the same
+   palette and let text size determine when rows need another line. */
+html body.salty :is(.llmt-settings,.llmt-gl-expanded,.llmt-gl-pick,.mr-settings,
+  #model-switch-settings,#regex-link-settings,.pa-hub,.po-dialog,.bl-ctsi-dialog,.jj-settings) {
+  font-family:var(--salty-font-ui,inherit);
+  font-size:var(--salty-ui-size,var(--bl-ts-ui,15px));
+  font-weight:var(--salty-ui-weight,normal);
+  letter-spacing:var(--bl-settings-tracking,normal);
+  color:var(--salty-text);
+  min-width:0;
+}
+html body.salty :is(.llmt-settings,.llmt-gl-expanded,.llmt-gl-pick) {
+  --llmt-accent:var(--salty-accent);
+  --llmt-border:var(--salty-line);
+  --llmt-text:var(--salty-text);
+  --llmt-dim:var(--salty-muted);
+  --llmt-card-bg:var(--salty-fill-surface,var(--salty-surface));
+  --llmt-head-bg:var(--salty-shade);
+  --llmt-radius:var(--bl-r-md,12px);
+}
+html body.salty :is(.llmt-settings,.llmt-gl-expanded,.llmt-gl-pick,.mr-settings,
+  #model-switch-settings,#regex-link-settings,.pa-hub,.bl-ctsi-dialog)
+  :is(input[type=text],input[type=number],input[type=password],input[type=url],textarea,select) {
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+  background-color:var(--salty-fill-field,var(--salty-field))!important;   /* 7.8.5 배경 색만 — 통째로(background) 칠하면 고르기 칸 ▾ 화살표(02-controls)까지 지워졌음 */
+  color:var(--salty-text)!important;
+  border-radius:var(--bl-r-sm,8px)!important;
+  font-family:inherit;
+  font-size:inherit;
+  font-weight:inherit;
+  letter-spacing:inherit;
+}
+html body.salty :is(.llmt-settings,.llmt-gl-expanded,.llmt-gl-pick) :is(.llmt-desc,.llmt-tagline) {
+  color:var(--salty-muted); opacity:1; font-size:.85em; line-height:1.5;
+}
+html body.salty :is(.mr-settings,#model-switch-settings,#regex-link-settings,.pa-hub,.po-dialog,.bl-ctsi-dialog,.jj-settings)
+  :is(button,.menu_button):where(:not(.fa,.fas,.far,.fa-solid,.fa-regular,.fa-brands)) {
+  font-weight:var(--salty-ui-weight,normal); letter-spacing:var(--bl-settings-tracking,normal);
+}
+html body.salty .llmt-settings { container:bl-translator-settings / inline-size; }
+html body.salty .llmt-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 10px; overflow:visible; border:0; margin:8px 0 10px; }
+html body.salty .llmt-tab {
+  /* 줄 상자와 실제 아이콘·한글 잉크 중심의 차이만 보정. 총 패딩/클릭 높이는 유지. */
+  --bl-tab-optical-shift:clamp(1px,.17em,4px);
+  flex-direction:column; gap:8px; min-width:0; margin:0;
+  padding:calc(8px + var(--bl-tab-optical-shift)) 4px calc(8px - var(--bl-tab-optical-shift));
+  border:0; border-radius:var(--bl-r-sm,8px); white-space:normal;
+  background:var(--salty-shade); color:var(--salty-muted); line-height:1.45; word-break:keep-all;
+}
+html body.salty .llmt-tab > span { word-break:keep-all; overflow-wrap:normal; }
+@container bl-translator-settings (min-width:22em) {
+  html body.salty .llmt-tabs { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@container bl-translator-settings (min-width:40em) {
+  html body.salty .llmt-tab { --bl-tab-optical-shift:clamp(.25px,calc(.04em * (1 + var(--bl-ink-k, 1))),2px); flex-direction:row; gap:10px; } /* 5.6.4 가로 탭: 프리젠테이션(--bl-ink-k 0)은 .08em 이면 글자가 아이콘보다 0.7~0.95px 아래로 넘어가 .04em, Pretendard(k 1) · 모르는 글꼴은 예전 .08em (반으로 줄이면 아이콘이 1.1px 위로 갔다) */
+}
+html body.salty .llmt-tab.active { background:var(--salty-accent-13,var(--salty-shade)); color:var(--salty-accent-ink,var(--salty-accent)); font-weight:inherit; }
+html body.salty .llmt-tab.active i { color:inherit; }
+html body.salty .llmt-settings .preset-controls { flex-wrap:wrap; gap:8px 10px; }
+html body.salty .llmt-settings .preset-controls select { flex:1 1 10em; }
+html body.salty .llmt-settings :is(.llmt-card-body,.llmt-field,.llmt-inline-row) { min-width:0; }
+html body.salty .llmt-settings :is(.llmt-label,.llmt-section-title) { font-weight:inherit; }
+html body.salty .llmt-settings .llmt-field { gap:8px; }
+html body.salty .llmt-settings .llmt-checks--grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr)); gap:8px 10px; }
+/* 8.1.0 번역 탭의 체크 묶음(요술봉 표시 · 퀵 입력 번역 버튼 · 문단 순차 매칭 · 번역 점검, 다섯 줄)도 2열(철칙 §5) — 칸 최소 16em = 가장 긴 이름 「요술봉에 LLM으로 전체 번역 표시」+ 스위치.
+   폰 창은 1열 그대로(이름이 꺾이는 2열은 안 만들어요), 넓은 창에서 2열 */
+html body.salty .llmt-settings .llmt-checks:not(.llmt-checks--grid) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,max(16em,calc((100% - 10px) / 2))),1fr)); gap:6px 10px; } /* 최대 2열 */
+/* 설명(.llmt-desc)이 딸린 줄 · 설명 · 단추 묶음은 한 줄 전체 — 설명 없이 이어지는 체크 줄만 반 칸 */
+html body.salty .llmt-settings .llmt-checks:not(.llmt-checks--grid) > * { grid-column:1 / -1; min-width:0; }
+html body.salty .llmt-settings .llmt-checks:not(.llmt-checks--grid) > .llmt-check + .llmt-check,
+html body.salty .llmt-settings .llmt-checks:not(.llmt-checks--grid) > .llmt-check:has(+ .llmt-check) { grid-column:auto; }
+html body.salty .llmt-settings .llmt-card--accent { padding:10px;}
+html body.salty .llmt-settings .llmt-card-body { padding:10px; }
+html body.salty .llmt-settings :is(.menu_button,.llmt-gl-scope,.llmt-gl-sort) {
+  height:auto; min-height:var(--bl-h-ctl, 36px); max-width:100%; white-space:normal;
+  line-height:1.45; font-weight:inherit; letter-spacing:inherit;
+}
+/* 5.6.4 용어집 정렬 '가': padding 0 에 최소 높이 가운데 정렬이라 반행간 보정 n 만큼 내리려면 위에 2n (높이 36 그대로) — 1.2px 위였다 */
+html body.salty .llmt-settings .llmt-gl-sort { padding-top:calc(2 * var(--bl-text-nudge, 0px)); }
+/* 5.6.6 용어집 범위 단추(이 캐릭터 · 전체) 글자가 1.06px 위 (1440 실측) → 위 1 · 아래 −1 → +0.06. 마우스 기기만 */
+@media (hover: hover) and (pointer: fine) {
+  html body.salty .llmt-settings .llmt-gl-scope { padding-top:4px; padding-bottom:4px; }
+}
+/* 닫기는 내용만큼, 큰 메뉴 글자에서는 아이콘과 패딩 높이를 확보한다. */
+html body.salty .bl-translator-dialog > header > button {
+  --bl-translator-close-min:34px;
+  display:inline-grid; place-items:center; flex:0 0 auto; box-sizing:border-box;
+  width:auto; height:auto; min-width:max(var(--bl-translator-close-min),1em + 8px);
+  min-height:max(var(--bl-translator-close-min),1em + 8px); padding:4px;
+  border-radius:var(--bl-r-sm,8px); font-size:max(20px,var(--salty-ui-size,15px)); line-height:1;
+}
+@media(max-width:1000px) {
+  html body.salty .bl-translator-dialog > header > button { --bl-translator-close-min:36px; }
+}
+
+html body.salty :is(.ms-target,.ms-lock,.rlk-keep,.rl-module,.mr-item) { padding:8px 10px; border-radius:var(--bl-r-md,12px); }
+html body.salty :is(.ms-chip,.ms-options) { border-radius:var(--bl-r-sm,8px); }
+html body.salty :is(.ms-icon,.ms-pull,.ms-option,.mr-item-buttons .menu_button) {
+  min-width:34px; min-height:34px; border-radius:var(--bl-r-sm,8px);
+}
+/* 7.7.6 「모델 고르기」 ∨ 는 글리프 잉크가 아래쪽이라 폰에서 1.3~1.4px 아래(위−아래 여백 차이 +2.6 · +2.9, 리그 화면 사진) → 1px 위로. PC 는 +0.75 라 그대로 */
+@media (pointer: coarse) {
+  html body.salty .ms-icon[data-act="pick"] > .fa-chevron-down { transform:translateY(-1px); }
+}
+html body.salty .mr-item { flex-wrap:wrap; column-gap:10px; row-gap:8px; }
+html body.salty .mr-name { flex:1 1 9em; }
+html body.salty .mr-item-buttons { flex-wrap:wrap; gap:8px 10px; margin-inline-start:auto; }
+html body.salty .mr-row { gap:8px 10px; }
+
+html body.salty #model-switch-settings { container:bl-model-switch / inline-size; }
+html body.salty :is(.ms-row,.ms-form label) { grid-template-columns:minmax(4em,max-content) minmax(0,1fr); gap:8px 10px; }
+html body.salty .ms-presets { grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr)); gap:8px 10px; }
+html body.salty .ms-model { flex-wrap:wrap; gap:8px 10px; }
+html body.salty .ms-model .text_pole { flex:1 1 8em; }
+html body.salty .ms-actions { flex-wrap:wrap; gap:8px 10px; }
+html body.salty .ms-actions .menu_button { flex:0 1 auto; height:auto; white-space:normal; }
+html body.salty #model-switch-settings .ms-actions .ms-apply { flex:0 1 auto;padding:8px 12px!important;font-weight:inherit; }
+html body.salty :is(.ms-chip b,.ms-target b,.ms-lock b) { font-weight:inherit; }
+html body.salty :is(.ms-chip b,.ms-chip small,.ms-target small) { white-space:normal; overflow-wrap:anywhere; }
+/* 6.3.3 상태 칩 이름은 한 줄 말줄임 — 20자 이름이 위 줄바꿈 규칙으로 3줄이 되어 칩(같은 줄의 칩까지)이 두 배 가까이 컸다 (412 측정 54→97px); 조합 칩처럼 이름 · 요약 두 줄 높이. 특이도(0,4,3)로 위 규칙을 이긴다 (!important 없이) */
+/* 고침: 이름만 말줄임 — <b> 끝의 반쪽 원(.ms-part, 공급자 · 모델만)이 말줄임에 같이 잘려 안 보였다. <b> 를 한 줄 flex 로, 이름(.ms-state-name, index.js)만 줄어든다 */
+html body.salty .ms-chip.ms-state .ms-state-go > b { display:flex; align-items:baseline; max-width:100%; min-width:0; white-space:nowrap; overflow:hidden; overflow-wrap:normal; }
+html body.salty .ms-chip.ms-state .ms-state-go > b > .ms-state-name { flex:0 1 auto; min-width:0; margin-left:.3em; overflow:hidden; text-overflow:ellipsis; }
+html body.salty .ms-chip.ms-state .ms-state-go > b > i { flex:none; }
+@container bl-model-switch (width < 24em) {
+  html body.salty :is(.ms-row,.ms-form label) { grid-template-columns:minmax(0,1fr); }
+}
+
+html body.salty .pa-hub { --pa-hub-line:var(--salty-line); --pa-hub-accent:var(--salty-accent); }
+html body.salty .pa-hub-tabs { grid-template-columns:repeat(auto-fit,minmax(min(100%,7em),1fr)); gap:8px 10px; }
+html body.salty .pa-hub-tab {
+  --bl-tab-optical-shift:clamp(1px,.17em,4px);
+  justify-content:center;
+  padding:calc(7px + var(--bl-tab-optical-shift)) 8px calc(7px - var(--bl-tab-optical-shift));
+  border-radius:var(--bl-r-sm,8px); gap:6px;
+}
+html body.salty .pa-hub-tab > span { white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; }
+html body.salty .sw-settings .sw-row { flex-wrap:wrap; gap:8px 10px; }
+html body.salty .sw-settings .sw-num { margin-inline-start:auto; }
+html body.salty .rl-settings .rl-price-add { flex-wrap:wrap; gap:8px 10px; }
+html body.salty .rl-settings .rl-price-add input[type=number] { width:6em; max-width:100%; flex:1 1 6em; }
+html body.salty :is(.rl-root,.rl-settings) { --rl-ok:var(--salty-accent-ink,var(--salty-accent)); --rl-error:var(--bl-danger); --rl-warn:var(--bl-pop-ink,var(--salty-accent-ink)); }
+html body.salty .lt-table tr.is-error td { color:var(--bl-danger); }
+html body.salty .rl-msg.is-reasoning { border-left-color:var(--salty-em); }
+html body.salty :is(.rl-tab,.rl-chip) { height:auto; min-height:34px; padding:6px 10px; border-radius:var(--bl-r-sm,8px); white-space:normal; line-height:1.45; }
+
+html body.salty .bl-ctsi-dialog #ctsi-drawer-content { font-size:inherit!important; }
+html body.salty .bl-ctsi-dialog :is(p,small) { font-size:.85em; }
+html body.salty .bl-ctsi-dialog .ctsi-button-container { flex-wrap:wrap; gap:8px 10px; margin:12px 0; }
+html body.salty .bl-ctsi-dialog #ctsi-drawer-content .flex-container { flex-wrap:wrap; gap:8px 10px; }
+html body.salty .bl-ctsi-dialog #ctsi-drawer-content :is(span,select,input) { min-width:0; overflow-wrap:anywhere; }
+html body.salty .jj-settings .jj-switch span { background:var(--bl-knob-face); box-shadow:var(--bl-knob); } /* 5.5.6 전개 지시 스위치 손잡이는 켜짐 · 꺼짐 모두 흰색 (깃털 창과 같게) */
+
+/* Image pixels and their overlaid captions keep their own contrast. The viewer
+   chrome follows the palette like the settings dialog. */
+html body.salty .eh-root {
+  --eh-text:var(--salty-text); --eh-accent:var(--salty-accent);
+  --eh-accent-ink:var(--salty-on-accent)!important;
+  --eh-muted:var(--salty-muted); --eh-faint:var(--salty-muted);
+  --eh-line:var(--salty-line); --eh-line-strong:var(--salty-shade-2);
+  --eh-hover:var(--salty-shade); --eh-card:var(--salty-surface); --eh-well:var(--salty-field);
+  --eh-accent-text:var(--salty-accent-ink,var(--salty-accent)); --eh-danger:var(--bl-danger);
+}
+html body.salty .eh-viewer { background:var(--salty-bg); color:var(--salty-text); }
+html body.salty :is(.eh-viewer-meta,.eh-viewer.is-off .eh-viewer-name) { color:var(--salty-muted); }
+html body.salty .eh-viewer-state { background:var(--salty-shade); color:var(--salty-text); }
+html body.salty .eh-icon-btn--light { color:var(--salty-muted)!important; }
+html body.salty .eh-icon-btn--light:hover { background:var(--salty-shade); color:var(--salty-text)!important; }
+html body.salty :is(.eh-vbtn,.eh-viewer-nav) { background:var(--salty-control,var(--salty-surface)); color:var(--salty-text)!important; border-color:var(--salty-line); border-radius:var(--bl-r-sm,8px); }
+html body.salty .eh-vbtn { height:auto; min-height:36px; max-width:100%; padding:8px 10px; line-height:1.45; white-space:normal; gap:10px; }
+html body.salty .eh-vbtn--danger { color:var(--bl-danger)!important; }
+html body.salty .eh-vbtn--danger:hover { background:var(--salty-danger-soft); }
+html body.salty .eh-vbtn--accent > i { color:var(--salty-accent-ink,var(--salty-accent)); }   /* 그림 자리 「이 자리에」 ✓ — 아이콘만 포인트색 */
+html body.salty .eh-toolbar { flex-wrap:wrap; column-gap:10px; row-gap:8px; }
+html body.salty .eh-viewer-actions { gap:8px 10px; }
+
+/* 실리태번 기본 확장 칸 (확장 서랍: Regex · Quick Reply · Summarize · Image Captioning · Download Extensions & Assets ·
+   TTS · Vector Storage · Image Generation · Character Expressions · Translate) — 번역 애드온과 같은 글자 · 간격 눈금.
+   · 설명 · 체크 글 · 단추 글이 모두 <small> 이라 브라우저 기본값(smaller ≈ .83배)으로 11.3~11.7px 이었다 → 설명 12.5 · 체크 글 14 · 단추 글 13.5
+   · 소제목 h4 는 12px/650 + 위 16 → 라벨 크기 600 + 위 8 · 아래 6, 구분선 위아래 12 → 6, 묶음 위아래 14 · 16 → 6 · 8
+   · 칸 높이 · 안쪽 여백은 테마 값 그대로 (덮지 않음). 칸 · 동작 · 설정 키는 그대로 */
+html body.salty #rm_extensions_block :is(.regex_settings,#qr--settings,#memory_settings,.caption_settings,#assets_ui,#tts_settings,
+  .vectors_settings,.sd_settings,.expression_settings,.translation_settings:not(.llmt-settings)) {
+  --bl-core-ext-meta:var(--bl-ts-meta,12.5px);
+}
+html body.salty #rm_extensions_block :is(.regex_settings,#qr--settings,#memory_settings,.caption_settings,#assets_ui,#tts_settings,
+  .vectors_settings,.sd_settings,.expression_settings,.translation_settings:not(.llmt-settings)) .inline-drawer-content small {
+  font-size:var(--bl-core-ext-meta); line-height:1.5;
+}
+html body.salty #rm_extensions_block :is(.regex_settings,#qr--settings,#memory_settings,.caption_settings,#assets_ui,#tts_settings,
+  .vectors_settings,.sd_settings,.expression_settings,.translation_settings:not(.llmt-settings))
+  .inline-drawer-content :is(label.checkbox_label:not(:has(> span, > b, > strong)) > small, label.checkbox_label > span, .menu_button small, .menu_button span:not(.fa-solid)) {
+  font-size:inherit; line-height:inherit;
+}
+html body.salty #rm_extensions_block :is(.regex_settings,#qr--settings,#memory_settings,.caption_settings,#assets_ui,#tts_settings,
+  .vectors_settings,.sd_settings,.expression_settings,.translation_settings:not(.llmt-settings)) .inline-drawer-content h4 {
+  margin:8px 0 6px !important; font-size:var(--bl-ts-ui,14px) !important; font-weight:650 !important; line-height:1.4 !important;
+}
+html body.salty #rm_extensions_block :is(.regex_settings,#qr--settings,#memory_settings,.caption_settings,#assets_ui,#tts_settings,
+  .vectors_settings,.sd_settings,.expression_settings,.translation_settings:not(.llmt-settings)) .inline-drawer-content hr {
+  margin-block:6px !important;
+}
+html body.salty #rm_extensions_block :is(#assets_ui,.expression_settings) .inline-drawer-content .m-b-1 { margin-block:6px; }
+html body.salty #rm_extensions_block .expression_settings #open_chat_expressions > p { margin-block:6px; }
+html body.salty #rm_extensions_block .expression_settings #open_chat_expressions > #image_list { margin:8px 0; }
+html body.salty #rm_extensions_block .sd_settings #sd_dimensions_block { padding-top:8px; }
+/* Quick Reply: 체크 줄 글은 12.5 · 묶음 제목은 13.5/650 이었다 → 라벨 14 · 제목 14/600 (예전 규칙(27~57)보다 html 한 점 무겁게) */
+html body.salty #rm_extensions_block #qr--settings :is(.inline-drawer-content, #qr--set-settings) > label.flex-container { font-size:var(--bl-ts-ui,14px); }
+html body.salty #rm_extensions_block #qr--settings .qr--title:is(.bl-s, *):is(bl-s, *) { font-size:var(--bl-ts-ui,14px); font-weight:650; }
+/* 빠른 답 목록: 카드 묶음(8) 안에서 목록이 양옆 .5em 을 또 들여 써 항목 카드가 한 겹 더 좁았다 → 좌우 한 겹만 */
+html body.salty #rm_extensions_block #qr--settings #qr--set-qrList .qr--set-qrListContents { padding-inline:0; }
+/* 「Edit Quick Replies」: 고르기 칸(12em 이상) 옆에 아이콘 5개, 다음 줄에 지우기 하나만(고아) → 고르기 칸을 8em 부터 줄여 아이콘 6개와 한 줄에 */
+
+/* 실리태번 헬퍼(JS-Slash-Runner): 확장 칸 · 창. 15-drawers.css 의 헬퍼 규칙(탭 · 묶음 · 고르기 칸)을 그대로 두고 같은 무게로 뒤에서 덮는다.
+   · 스위치 44×26 → 36×20 (손잡이 14) · 묶음 안 12 → 10 · 줄 나눔 위아래 7.5 → 4
+   · 단추 글이 <small> 이라 11.3px → 단추 크기 그대로, 스크립트 탭 단추 2열은 내용 폭이 아니라 줄 폭을 나눠 채움 */
+body.salty .TH-custom-tailwind .relative.inline-block[data-bl-row~="peer"]:is(.bl-s, *):is(.bl-s, *):is(bl-s, *):is(bl-s, *) { width:36px; height:20px; }
+body.salty .TH-custom-tailwind .relative.inline-block > input.peer.sr-only[type="checkbox"] + label::after { top:3px; left:3px; width:14px; height:14px; }
+body.salty .TH-custom-tailwind .relative.inline-block > input.peer.sr-only[type="checkbox"]:checked + label::after { transform:translateX(16px); }
+body.salty .TH-custom-tailwind div.rounded-md.p-1.border-\(--grey5050a\),
+body.salty .TH-custom-tailwind fieldset.TH-fieldset > :not(legend) { padding:10px; }
+body.salty .TH-custom-tailwind .flex.w-full.items-center.my-0\.5:has(> .grow) { margin-block:4px; }
+body.salty .TH-custom-tailwind .menu_button small { font-size:inherit; line-height:inherit; }
+body.salty #tavern_helper .flex.flex-wrap[data-bl-row~="fplus"]:is(.bl-s, *) { width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+/* 헬퍼 스크립트 만들기 · 고치기 창: 묶음 아래 15 + 칸 위아래 5 (묶음 사이 20) → 묶음 사이 12 · 이름 → 칸 6.
+   변수 편집기 도구 줄은 32px 칸 열 개가 폰 창 폭을 넘어 하나만 둘째 줄로 → 30px 칸으로 한 줄 */
+body.salty .TH-script-editor-container { margin-bottom:12px; }
+body.salty .TH-script-editor-container > :is(input.text_pole, textarea.text_pole) { margin:6px 0 0; }
+body.salty .TH-script-editor-container .jse-main { --jse-menu-button-size:30px; }
+/* TTS 재생 속도: 묶음 안 구분선 + 바로 뒤 구분선이 겹쳐(테마엔 가는 선이 없어 둘 다 빈칸) 37px 틈 → 안쪽 것만 뺀다 */
+html body.salty #rm_extensions_block #tts_settings #playback_rate_block > hr { display:none; }
+

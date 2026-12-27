@@ -1,0 +1,448 @@
+/* ===== css/27-compact.css =====
+   압축 · 스크롤바 대칭 (surfaces:compact).
+   ===== */
+/* ===== 압축 · 스크롤바 대칭 (surfaces:compact, 2026-09-14) =====
+   스크롤바 때문에 오른쪽만 뜨는 곳 · 두꺼운 토글 · 이름/토큰 줄 · 프롬프트 위 두 줄 · API 화면 빈칸 정리 */
+
+/* ── 스크롤바: 폰은 숨김 — 폰 스크롤바(6~8px)는 잡을 수도 없고 오른쪽 여백만 먹는다. 홈 0 이라 좌우가 저절로 대칭이고 폭도 안 잃는다.
+   --bl-sbw 를 0 으로 두면 위 surfaces:gutter 의 '홈만큼 여백 줄이기' 식이 전부 원래 여백으로 돌아온다. #chat 은 건드리지 않음 (제 규칙이 있음) */
+@media (max-width: 1000px) {
+  body.salty { --bl-sbw: 0px; }
+  body.salty :is(#left-nav-panel, #right-nav-panel, .scrollableInner, #user-settings-block, #PersonaManagement, #rm_print_characters_block, #WorldInfo, #AdvancedFormatting, #Backgrounds, #floatingPrompt, #rm_extensions_block, #rm_api_block, .rm_tag_controls, #world_popup_entries_list):not(#salty-none) {
+    scrollbar-width: none !important;
+    scrollbar-gutter: auto !important;
+  }
+  body.salty :is(#left-nav-panel, #right-nav-panel, .scrollableInner, #user-settings-block, #PersonaManagement, #rm_print_characters_block, #WorldInfo, #AdvancedFormatting, #Backgrounds, #floatingPrompt, #rm_extensions_block, #rm_api_block, .rm_tag_controls, #world_popup_entries_list)::-webkit-scrollbar {
+    display: none !important;
+  }
+  /* 캐릭터 서랍(폰): 위 규칙들이 왼쪽 여백을 --bl-sbw 로 주고 오른쪽은 스크롤바 홈으로 맞추던 구조라, 홈이 0 이 되자 여백이 통째로 사라졌다
+     (좌우 여백이 사라지던 것) → 양쪽 6px 로 못 박음. 서랍 6 + 목록 6 = 카드 좌우 12px, 전과 같은 값 */
+  body.salty #right-nav-panel:not(#salty-none) .scrollableInner:where(:not(.scrollableInner .scrollableInner)) {   /* 1.0.2 목록을 다른 칸으로 옮겨도(09 참고) */
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+  body.salty #right-nav-panel:not(#salty-none) #form_create,
+  body.salty #right-nav-panel:not(#salty-none) #rm_print_characters_block {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+  body.salty #right-nav-panel:not(#salty-none) #charListFixedTop {
+    margin-inline: 6px;
+  }
+}
+/* ── 스크롤바: PC 는 실제로 스크롤하는 칸(gutter.js 가 .bl-scrolls)에만 양쪽 홈 → 실측(2026-09-14, 1.18 staging):
+   #left-nav-panel · #right-nav-panel 은 서랍 자신이 스크롤하고(안쪽 .scrollableInner 가 아님), #user-settings-block · #PersonaManagement ·
+   #rm_print_characters_block 도 자기가 스크롤해 오른쪽만 6px 넓었다. 자기 padding 이 있는 칸은 홈만큼 덜어 보이는 여백은 그대로 */
+@media not all and (max-width: 1000px) { /* 5.3.4: 1000.1px 도 0.1px 틈 — max-width: 1000px 의 정확한 반대 */
+  body.salty :is(#left-nav-panel, #right-nav-panel, #user-settings-block, #PersonaManagement, #rm_print_characters_block, #WorldInfo, #AdvancedFormatting, #Backgrounds, #floatingPrompt, #rm_extensions_block, #rm_api_block, .rm_tag_controls).bl-scrolls:not(#salty-none) {
+    scrollbar-gutter: stable both-edges !important;
+  }
+  body.salty :is(#user-settings-block, #PersonaManagement, #rm_print_characters_block).bl-scrolls:not(#salty-none) {
+    padding-left: max(0px, calc(var(--bl-gutter, 16px) - var(--bl-sbw))) !important;
+    padding-right: max(0px, calc(var(--bl-gutter, 16px) - var(--bl-sbw))) !important;
+  }
+}
+/* 프롬프트 목록의 양끝 닿기: .scrollableInner 여백이 (여백 − 홈) 이므로 그만큼만 내어 씀 — 전에는 여백 전부를 내어 써서 6px 이 칸 밖으로 나갔다 */
+body.salty #completion_prompt_manager #completion_prompt_manager_list {
+  width: calc(100% + (var(--bl-gutter) - var(--bl-sbw)) * 2) !important;
+  margin: 0 calc((var(--bl-gutter) - var(--bl-sbw)) * -1) !important;
+}
+
+/* ── 프롬프트 관리자: '이름 · 토큰' 머리줄 없앰 (뻔한 머리줄) */
+body.salty #completion_prompt_manager #completion_prompt_manager_list > li.completion_prompt_manager_list_head {
+  display: none !important;
+}
+/* 위쪽을 두 줄로: 1줄 '프롬프트 · 총 토큰', 2줄 '고르기 + 아이콘 여섯' (아이콘은 30px 로 줄여 390px 에서도 한 줄) */
+body.salty #completion_prompt_manager .completion_prompt_manager_footer {
+  flex-wrap: nowrap !important;
+  gap: 0 2px !important;
+  padding: var(--bl-s1) 0 var(--bl-s2) !important;
+}
+body.salty #completion_prompt_manager .completion_prompt_manager_footer > select {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  margin: 0 4px 0 0 !important;
+}
+/* 1.0.1: 도구줄 아이콘 = 공용 아이콘만 단추(88 토큰 34 · 잉크 15) — 프롬프트 폴더 단추와 같은 줄이라 한 꼴 */
+body.salty #completion_prompt_manager .completion_prompt_manager_footer > .menu_button {
+  width: var(--bl-ui-icon, 34px) !important;
+  height: var(--bl-ui-icon, 34px) !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  font-size: var(--bl-ui-ink-fa, 15px) !important;
+}
+body.salty #completion_prompt_manager .completion_prompt_manager_footer > .menu_button:last-child {
+  margin-right: -4px !important;
+}
+/* 켜기: 뚱뚱한 스위치 대신 22px 동그라미 — 꺼짐은 옅은 고리, 켜짐은 포인트색 꽉 찬 원 + 체크. 조작 칸 112 → 104 (켜기 38 → 30) */
+body.salty #left-nav-panel #openai_settings #completion_prompt_manager > .range-block {
+  --pm-ctl: 104px;
+}
+body.salty #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt_manager_prompt_controls {
+  grid-template-columns: 40px 34px 30px !important;
+}
+body.salty #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt_manager_prompt_controls > .prompt-manager-toggle-action {
+  width: 30px !important;
+}
+/* 1.0.1 프롬프트 폴더 머리 줄의 「폴더 모두 켜기」(.bl-pf-all, src/prompt-folders.js)도 같은 동그라미 — 모양은 이 규칙 하나, 켜짐은 .bl-pf-lit */
+body.salty #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action::before,
+body.salty #completion_prompt_manager #completion_prompt_manager_list li.bl-pf-head .bl-pf-all::before {
+  left: 4px;
+  width: var(--bl-deco-pm-toggle);
+  height: var(--bl-deco-pm-toggle);
+  margin-top: calc(var(--bl-deco-pm-toggle) / -2);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--salty-faint);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+body.salty:not(.salty-dark) #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action::before,
+body.salty:not(.salty-dark) #completion_prompt_manager #completion_prompt_manager_list li.bl-pf-head .bl-pf-all::before {
+  background: transparent;
+}
+/* 체크: 공용 꺾쇠(10-foundation --bl-check-mask, A3 모양)를 동그라미와 같은 상자에 — 면 크기(--bl-deco-pm-toggle)가 바뀌어도 가운데.
+   (10-31 사용자 제보) 옛 체크는 고정 px(5×9 · left 11 · margin-top −8 · 가상 요소라 content-box)라 무게 중심이 원 중심보다 왼쪽 0.5 · 위 0.5px 였어요 */
+body.salty #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action::after,
+body.salty #completion_prompt_manager #completion_prompt_manager_list li.bl-pf-head .bl-pf-all::after {
+  left: 4px;
+  box-sizing: border-box;
+  font-size: var(--bl-deco-pm-toggle);
+  width: 1em;
+  height: 1em;
+  margin-top: -0.5em;
+  border: 0;
+  border-radius: 0;
+  background: var(--salty-on-accent, var(--bl-fb-fff));
+  box-shadow: none;
+  -webkit-mask: var(--bl-check-mask);
+  mask: var(--bl-check-mask);
+  transform: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+body.salty #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action.fa-toggle-on::before,
+body.salty #completion_prompt_manager #completion_prompt_manager_list li.bl-pf-head .bl-pf-all.bl-pf-lit::before {
+  background: var(--salty-fill-accent, var(--salty-accent));
+  box-shadow: none;
+}
+body.salty #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action.fa-toggle-on::after,
+body.salty #completion_prompt_manager #completion_prompt_manager_list li.bl-pf-head .bl-pf-all.bl-pf-lit::after {
+  opacity: 1;
+}
+
+/* ── API 화면(폰): 이름 왼쪽 · 칸 오른쪽 한 줄씩 — 마크업이 h4 + 칸 나열이라 각 묶음을 두 열 표로.
+   URL · 키 · 모델 이름은 반으로 나누면 못 읽으니 두 칸씩 나란히가 아니라 이름을 옆으로 붙여 높이를 반으로. 안내 글(/v1 · 키 숨김)은 숨김 */
+/* (2.0.11) 폰 전용이던 것을 PC 에도 — 폰 · PC 같이 */
+/* 실리태번이 jQuery show() 로 인라인 display:block 을 박으므로 !important, 숨김(display:none)은 살림 — #range_block_openai 와 같은 함정 */
+body.salty #rm_api_block #openai_api:not([style*="display: none"]):not([style*="display:none"]),
+body.salty #rm_api_block #openai_api :is(form, div):where([data-bl-row~="h4"]):is(bl-s, *):not(.flex-container):not([style*="display: none"]):not([style*="display:none"]) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  gap: 10px 12px; /* 2.0.15: 줄 사이 10 (6 은 숨 막힘 — 사용자) */
+  align-items: center;
+}
+body.salty #rm_api_block #openai_api > h4 {
+  grid-column: 1;
+  padding: 0 !important;
+  font-size: var(--bl-fs-sub) !important;
+  line-height: 1.3;
+}
+body.salty #rm_api_block #openai_api > :is(select, input.text_pole, .flex-container:has(> .text_pole), .flex-container:where([data-bl-row~="sel"]):is(bl-s, *)) {
+  grid-column: 2;
+}
+body.salty #rm_api_block #openai_api > :is(.flex-container[data-bl-row~="api"], .online_status) {
+  grid-column: 1 / -1;
+}
+
+
+/* ── 빠른 답변 편집(칸 정렬 · 여백 · 가독성): 상자 속 상자를 걷어 내고 판판한 줄로.
+   구역 카드 · 옵션 카드는 없애고(제목 글자만), 항목은 옅은 톤 한 장 위에 이름 · 본문 · 도구가 같은 왼쪽 끝(☰ 칸 다음)에서 시작.
+   기존 규칙(13922~ · 14230~)보다 아이디 하나 더 얹어 이긴다 */
+body.salty #rm_extensions_block #qr--settings :is(#qr--global, #qr--chat, #qr--character, #qr--editor) {
+  margin: 12px 0 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.salty #rm_extensions_block #qr--settings .qr--head { margin-bottom: 4px; }
+body.salty #rm_extensions_block #qr--settings .qr--title {
+  font-size: var(--bl-fs-cap);
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--salty-muted);
+}
+/* 세트 줄: 고르기 + 아이콘 여섯을 한 줄에 */
+body.salty #rm_extensions_block #qr--editor > .qr--head > .qr--actions {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+}
+body.salty #rm_extensions_block #qr--editor > .qr--head #qr--set {
+  width: auto;
+  margin: 0 4px 0 0 !important;
+}
+/* 옵션: 상자 없이 스위치 줄처럼 — 이름 · 설명, 색은 '색상 [견본] [지우기]' 한 줄 */
+body.salty #rm_extensions_block #qr--settings #qr--set-settings {
+  margin: 4px 0 10px;
+  padding: 0 2px;
+  border-radius: 0;
+  background: transparent;
+}
+body.salty #rm_extensions_block #qr--settings #qr--set-settings > label.flex-container {
+  min-height: 36px;
+  padding: 4px 0;
+  gap: 10px !important;
+  font-size: var(--bl-fs-body);
+  line-height: 1.4;
+}
+body.salty #rm_extensions_block #qr--settings #qr--set-settings > label.flex-container small { font-size: var(--bl-fs-micro); }
+body.salty #rm_extensions_block #qr--settings #qr--set-settings > .flex-container.alignItemsCenter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 4px 0;
+}
+body.salty #rm_extensions_block #qr--settings #qr--set-settings > .flex-container.alignItemsCenter > span {
+  order: -1;
+  flex: 1;
+  font-size: var(--bl-fs-body);
+}
+body.salty #rm_extensions_block #qr--settings #qr--set-settings > .flex-container.alignItemsCenter > #qr--colorClear {
+  height: 34px;
+  min-height: 34px;
+  margin: 0;
+  padding: 0 12px;
+  font-size: var(--bl-fs-sub);
+}
+/* 항목: 톤 한 장 · 이름은 오목한 칸 · 본문은 그 아래 같은 왼쪽 끝 · 도구는 오른쪽 아래 */
+body.salty #rm_extensions_block #qr--settings .qr--set-item { margin: 0 0 6px; }
+body.salty #rm_extensions_block #qr--settings .qr--set-item > .qr--content {
+  padding: 6px 8px 4px;
+  border: 0;
+  border-radius: var(--bl-r-md);
+  background: var(--salty-fill-field, var(--salty-field));
+  box-shadow: none;
+}
+body.salty #rm_extensions_block #qr--settings .qr--content > .drag-handle { justify-self: start; font-size: 13px; }
+body.salty #rm_extensions_block #qr--settings .qr--set-itemLabel {
+  height: 32px;
+  padding: 0 8px !important;
+  border-radius: 8px !important;
+  background: var(--bl-fill-well, var(--bl-well)) !important;
+  box-shadow: var(--bl-well-in) !important;
+  font-size: var(--bl-fs-body);
+  font-weight: 650;
+}
+body.salty #rm_extensions_block #qr--settings .qr--set-itemMessage {
+  grid-area: 2 / 2 / 3 / -1;
+  height: auto;
+  min-height: 56px;
+  margin: 0;
+  padding: 6px 8px !important;
+  border-radius: 8px !important;
+  background: var(--bl-fill-well, var(--bl-well)) !important;
+  box-shadow: var(--bl-well-in) !important;
+  line-height: 1.45;
+}
+body.salty #rm_extensions_block #qr--settings .qr--content > .qr--actions {
+  grid-area: 3 / 2 / 4 / -1;
+  gap: 2px;
+  padding: 2px 0 0;
+}
+body.salty #rm_extensions_block #qr--settings .qr--set-qrListActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 2px 0 0;
+}
+
+
+/* ── 밝은 모드 면 구분 (밝은 모드에서 면 구분이 안 되던 것)
+   파스텔 흰 바탕(명도 98~99)에서 바탕 · 카드 · 버튼 · 떠 있는 입력칸이 전부 흰색이라 경계가 사라졌다.
+   팔레트(palettes.js · apply.js)는 다른 세션이 손보는 중이라 건드리지 않고 토큰만 덮는다:
+   버튼 · 떠 있는 입력칸 면 = 먹 6%(--salty-shade, 반투명이라 흰 카드 위에선 옅은 회색, 크림 바탕 위에선 크림 회색),
+   누름 = 먹 11%, 카드 그림자엔 먹 6% 고리 한 겹 — 색상 혼합(color-mix) 없이 기존 토큰만 씀 */
+body.salty.salty-light {
+  --bl-control: var(--salty-shade);
+  --bl-control-hover: var(--salty-shade-2);
+  --bl-e1: 0 0 0 1px var(--salty-shade), 0 2px 8px -2px var(--salty-shade-2);
+  --bl-e2: 0 0 0 1px var(--salty-shade-2), 0 3px 10px -2px var(--salty-shade-2); /* 떠 있는 버튼(e2)은 고리 11% — 카드(e1)보다 한 단 또렷하게 */
+}
+
+/* ── select2 목록(월드인포 활성 월드 고르기 등): 실리태번은 왼쪽 6px 에 체크 상자(::before)를 두고 padding-left 30 을 잡는데
+   테마가 padding 을 --bl-s3 로 덮어 체크가 첫 글자를 덮었다 (PC 월드인포 선택에서 글자와 겹치던 것). 다중 선택 목록만 자리를 되돌리고
+   상자를 테마 모양(고리 · 켜짐은 포인트색 + 체크)으로, 단일 선택 목록은 상자를 뺀다 */
+body.salty .select2-results__options[aria-multiselectable="true"] .select2-results__option {
+  position: relative;
+  padding-left: 32px !important;
+}
+body.salty .select2-results__options[aria-multiselectable="true"] .select2-results__option::before {
+  left: 10px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border: 0;
+  border-radius: 5px;
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--salty-shade-2);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
+body.salty .select2-results__options[aria-multiselectable="true"] .select2-results__option--selected::before {
+  content: '\2713';
+  color: var(--salty-on-accent, var(--bl-fb-fff));
+  background-color: var(--salty-accent);
+  box-shadow: none;
+}
+body.salty .select2-results__options:not([aria-multiselectable="true"]) .select2-results__option::before {
+  display: none;
+}
+
+/* ── 확장 서랍 두 칸(PC): 확장 순서(panel-order 1.1.0)가 넓은 화면에서 고정한 확장을 왼쪽 칸, 나머지를 오른쪽 칸에 두는데
+   테마가 두 칸에 flex-basis 300px 을 주어 서랍이 620px 보다 좁으면 위아래로 쌓였다 → 둘 다 보일 때는 반씩 나란히.
+   둘째 칸이 숨겨지면(인라인 display:none) 첫째 칸이 혼자 늘어나 전체 폭 */
+@media not all and (max-width: 1000px) { /* 5.3.4: 1001px 이면 1000~1001px(배율 · 소수 폭)에서 폰 · PC 규칙 둘 다 빠졌다 — max-width: 1000px 의 정확한 반대 */
+  body.salty #rm_extensions_block .extensions_block > :is(#extensions_settings, #extensions_settings2):not([style*="display: none"]):not(#salty-none) {
+    flex: 1 1 calc(50% - var(--bl-s4)) !important;
+    min-width: 0 !important;
+  }
+}
+
+/* ── 캐릭터 서랍 · 밝은 모드 (흰 즐겨찾기 카드가 안 보이고 · 아이콘 그림자가 아래에서 잘리던 것) */
+/* 즐겨찾기 타일: 흰 카드가 흰 바탕에 묻힘 → 떠 있는 버튼과 같은 고리(11%) + 그림자 */
+/* 거르기 동그라미 줄: 가로 스크롤 상자라 2.0.2 에서 커진 그림자(아래 3px + 번짐 10)가 잘림 → 아래 여백을 10 으로, 그만큼 바깥으로 되돌려 자리는 그대로 */
+body.salty #right-nav-panel .rm_tag_controls:not(#salty-none) {
+  margin: 0 -4px -8px !important;
+  padding: 4px 4px 10px !important;
+}
+/* 캐릭터 카드: 왼쪽이 투명해지는 그라데이션이 흰 바탕과 붙어 왼쪽 가장자리가 사라짐 → 밝은 모드는 판판한 카드 면 + 11% 고리 (지금 채팅 중 카드의 포인트 테두리는 그대로) */
+body.salty #right-nav-panel #rm_print_characters_block :is(.character_select, .group_select, .bogus_folder_select):not(.salty-current):not(#salty-none) { /* 2.0.11: 나이트에도 */
+  background: var(--bl-fill-card, var(--bl-card)) !important;
+  box-shadow: var(--bl-e2) !important;
+}
+
+/* ── 현재 페르소나 카드 둘째 줄 (아이콘 가운데 정렬이 어긋나던 것): 아이콘 여섯은 왼쪽에 모아 34px 칸 · 4px 틈,
+   '추가 설정들' 고르기는 남는 폭 전부(전에는 104px 고정에 아이콘은 열 폭에 흩어짐), 높이는 둘 다 34 로 가운데 맞춤 */
+body.salty #PersonaManagement #persona_controls:not(#salty-none) {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+body.salty #PersonaManagement #persona_controls:not(#salty-none) .persona_controls_buttons_block {
+  width: auto;
+  justify-content: flex-start !important;
+  align-items: center;
+}
+body.salty #PersonaManagement #persona_controls:not(#salty-none) .persona_controls_buttons_block .menu_button {
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+}
+body.salty #PersonaManagement #persona_controls:not(#salty-none) > label {
+  display: flex;
+  align-items: center;
+  justify-self: stretch;
+  max-width: none !important;
+}
+body.salty #PersonaManagement #persona_controls:not(#salty-none) #persona-management-dropdown {
+  flex: 1 1 auto;
+  width: 100% !important;
+  min-width: 0;
+  font-size: var(--bl-fs-sub) !important;
+}
+/* 사용자 설정 서랍(폰): 좌우 4px 은 너무 붙음 → 10px */
+@media (max-width: 1000px) {
+  body.salty #user-settings-block:not(#salty-none) {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+}
+
+/* ── API 서랍(폰) 제목 줄 (API 제목과 종류를 한 줄로): 제목 h3 와 API 종류 고르기는 형제가 아니라(고르기는 세로 flex 칸 안)
+   그 칸을 display:contents 로 풀어 서랍 그리드의 항목으로 올린다 → 1줄 = 'API' + 고르기, 아래 묶음들은 전체 폭 */
+/* (2.0.11) 폰 전용이던 것을 PC 에도 — 폰 · PC 같이 */
+/* 서랍이 열려 있을 때만 (닫힘은 .closedDrawer 의 display:none — !important 그리드가 그것까지 이겨 제목 줄이 채팅 위에 떠다녔다, 2.0.12) */
+body.salty #rm_api_block.openDrawer:not(.closedDrawer):not([style*="display: none"]):not(#salty-none) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  gap: 10px 12px;
+  padding: 12px var(--bl-gutter, 12px) 16px !important; /* 2.0.15: 그리드로 바꾸며 사라졌던 서랍 안쪽 여백 */
+  align-content: start;
+  align-items: center;
+}
+body.salty #rm_api_block:not(#salty-none) > * { grid-column: 1 / -1; min-width: 0; }
+body.salty #rm_api_block:not(#salty-none) > .flex-container.flexFlowColumn { display: contents; }
+body.salty #rm_api_block:not(#salty-none) > .flex-container.flexFlowColumn > * { grid-column: 1 / -1; min-width: 0; }
+body.salty #rm_api_block:not(#salty-none) > #title_api { grid-column: 1; grid-row: 1; margin: 0 !important; }
+body.salty #rm_api_block:not(#salty-none) > .flex-container.flexFlowColumn > #main-API-selector-block { grid-column: 2; grid-row: 1; margin: 0 !important; }
+body.salty #rm_api_block:not(#salty-none) > .flex-container.flexFlowColumn > #main-API-selector-block > select { width: 100%; margin: 0 !important; }
+body.salty #rm_api_block:not(#salty-none) > .flex-container.flexFlowColumn > #openai_api { margin-top: 8px; }
+body.salty #rm_api_block #openai_api > .flex-container[data-bl-row~="api"] { margin-top: 6px !important; }
+body.salty #rm_api_block #openai_api > .online_status { margin-top: 2px !important; }
+
+
+/* ── 확장 서랍 맨 아래 '(지원 중단) 외부 API' 묶음 숨김 (지원이 끝난 묶음) — 제목 줄 · 주소/키 입력 줄 · 그 위 가로줄 */
+/* 3.6.0: 가로줄 갈래가 :has( … :has( … )) 로 겹쳐 있어 브라우저가 그 갈래만 버리고 있었다(겹친 :has 는 무효) → 줄이 남아 있었음 */
+body.salty #rm_extensions_block .extensions_block > :is(
+  hr.wide100p:has(+ .flex-container #extensions_status),
+  .flex-container[data-bl-row~="h4dep"]:is(bl-s, *),
+  .flex-container:has(#extensions_status),
+  .flex-container:has(> #extensions_url)
+) {
+  display: none !important;
+}
+
+/* ── 캐릭터 서랍 (2차): 즐겨찾기 타일은 고리만으로는 약함 → 옅은 포인트색 면(--salty-tint-12) + 고리 (밝음 · 나이트 공통).
+   카드의 별 배지는 아바타 밖(-6px)으로 나가 카드 테두리를 뚫었음 → 아바타 안쪽 모서리로 */
+body.salty #right-nav-panel #HotSwapWrapper .hotswap > .avatar {
+  background: var(--salty-tint-12, var(--bl-card));
+  box-shadow: var(--bl-e2);
+}
+
+/* ── 챗 컴플리션 프리셋 카드 (연결 표시와 이름 칸 끝이 어긋나던 것): 제목 줄 아이콘 넷과 고르기 줄 아이콘 셋의 열을 맞춤.
+   3.5.3: 전에는 카드를 5열 표로 풀고(display:contents) 고르기는 "select 가 바로 그 자리"일 때만 1~2열에 놓았다. 다른 확장이 고르기를
+   감싸거나(div) select2 처럼 옆에 다른 칸을 붙이면 그 칸은 자리가 없어, 단추 셋이 앞 칸부터 차고 고르기가 맨 끝 34px 칸에 끼어 밖으로
+   튀어나갔다. → 두 줄을 각각 flex 줄로: 아이콘은 34px · 간격 2px 로
+   오른쪽에 붙고, 나머지(제목 · 고르기 · 무엇이 끼든)는 남은 폭. 두 줄 모두 오른쪽 끝이 같아 아이콘 열이 저절로 맞는다 */
+body.salty #left-nav-panel #openai_api-presets > div[data-bl-row~="soh"] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+body.salty #left-nav-panel #openai_api-presets > div[data-bl-row~="soh"] > :is(.standoutHeader, .standoutHeader + .flex-container) {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 2px !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+/* 4.1.2: 오른쪽 끝이 :not() (아무 요소)인데 왼쪽에 :has() 가 있으면 채팅 글자 한 조각마다 메시지 전체를 다시 계산한다 (lite.js 설명).
+   바로 다음 칸이 이미 .standoutHeader 를 요구하므로 :has() 는 뜻이 같은 :is(.bl-s, *) (무게 같음)로 바꾼다 */
+body.salty #left-nav-panel #openai_api-presets > div:is(.bl-s, *) > :is(.standoutHeader, .standoutHeader + .flex-container) > :not(.flex-container) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+body.salty #left-nav-panel #openai_api-presets > div:is(.bl-s, *) > .standoutHeader + .flex-container > :not(.flex-container) {
+  width: auto !important;
+  margin: 0 !important;
+}
+/* 확장이 감싼 고르기 · select2 칸도 칸 폭을 넘지 않게 */
+body.salty #left-nav-panel #openai_api-presets > div[data-bl-row~="soh"] > :is(.standoutHeader, .standoutHeader + .flex-container) > .flex-container {
+  display: flex !important;
+  flex: none;
+  flex-wrap: nowrap !important;
+  gap: 2px !important;
+  margin: 0 !important;
+}
+body.salty #left-nav-panel #openai_api-presets > div[data-bl-row~="soh"] > :is(.standoutHeader, .standoutHeader + .flex-container) > .flex-container > :is(.menu_button, label.menu_button) {
+  flex: none;
+  justify-content: center;
+  width: 34px;
+  min-width: 34px;
+  margin: 0 !important;
+}
+/* ===== /surfaces:compact ===== */

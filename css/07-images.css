@@ -1,0 +1,220 @@
+/* ===== css/07-images.css =====
+   에셋 이미지: 배치 · 크기 · 테두리(surfaces:imgedge) · 모양 · 흐림 · 투명 컷.
+   ===== */
+/* ---------- 에셋 이미지 ---------- */
+/* 5.6.6 메시지 아래 그림 칸 모드(.autopic-media-owner .mes_media_wrapper 안의 img.mes_img · 틀 .mes_img_container)도 같은 규칙 — 그림 생성 확장이 단 메시지만, 실리태번 기본 첨부 그림은 그대로.
+   그림 생성 확장은 그림 칸 바깥(.mes_media_wrapper)을 flex 가운데로 두어 틀이 그림 너비(304px)로 줄었다 → 블록으로 (본문 폭 · 가로 꽉이 에셋 그림과 같게, 작게는 margin auto 로 가운데) */
+body.salty #chat .mes.autopic-media-owner .mes_media_wrapper { display: block !important; }
+/* 5.6.5 그림 생성 확장(AutoPic 계열) 그림도 같은 규칙:
+   5.6.5 그림 생성 확장(AutoPic 계열) 그림도 같은 규칙: 그림 img[data-autopic-id] · 틀 .autopic-tag-img-wrapper (assets.js ASSET_IMG · HOST 와 같은 짝).
+   그림 생성 확장이 !important 로 박는 둥근 모서리 12px · 그림자 · 테두리 1px · 12px auto 여백 · 호버 확대는 여기(무게가 더 큼)가 이긴다 */
+body.salty #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.custom-cac-wrap, [class*="custom-imageWrapper"], .autopic-tag-img-wrapper, .autopic-media-owner .mes_img_container) {
+  display: block; /* !important 금지: 에셋 확장이 못 불러온 그림을 onerror 로 숨김(인라인 display:none) — 덮으면 깨진 아이콘이 남음 */
+  width: auto !important;
+  max-width: none !important; /* 5.6.5 그림 생성 확장 틀의 max-width: fit-content 가 그림을 원래 크기로 줄여 본문 폭 · 가로 꽉이 안 먹었다 */
+  padding: 0 !important;
+  margin: 1.4em 0 !important;
+  background: none !important;
+  border-radius: 0 !important;
+}
+body.salty #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.custom-cac-frame, .custom-cac-frame:hover, .custom-cac-inner, .custom-cac-img) {
+  display: block; /* 위와 같은 이유 — 인라인 숨김이 이겨야 함 */
+  position: static !important;
+  z-index: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+body.salty #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.custom-cac-frame, .custom-cac-frame:hover, .custom-cac-inner) {
+  overflow: visible !important;
+}
+body.salty #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.custom-cac-halo-img, .custom-cac-glow) {
+  display: none !important;
+}
+/* 크기(apply.js 가 svh 로 넣음 → 폰 주소창이 접혀도 안 흔들림): 비율 유지 = 높이 auto + 최대 높이 · 높이 맞춤 = 높이 고정.
+   틀을 넘치는 쪽은 잘라 채움 — 얼굴이 남게 가로 가운데, 세로는 그림 비율(--salty-ar)을 따라 세로 그림 위쪽 25% ~ 가로 그림 40%.
+   overflow: hidden 필수 — 크롬은 그림에 overflow: visible 이면 잘린 나머지까지 틀 밖(옆 여백 · 위아래 글 위)에 그리고 모서리도 안 둥글림 */
+body.salty #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.custom-cac-img, img.character-asset-rendered, img.eh-img, [class*="custom-imageWrapper"] img, img[data-autopic-id], .autopic-media-owner img.mes_img) {
+  display: block; /* 위와 같은 이유 — 못 불러온 그림은 숨은 채로 있어야 함 */
+  width: 100% !important;
+  max-width: none !important;
+  height: var(--salty-img-height, auto) !important;
+  max-height: var(--salty-img-maxh, none) !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  object-fit: cover !important;
+  object-position: center clamp(25%, calc(25% + (var(--salty-ar, 0.75) - 0.75) * 25%), 40%) !important;
+  border: 0 !important;
+  border-radius: var(--salty-img-radius) !important;
+  box-shadow: none !important;
+}
+/* 5.6.5 그림 생성 확장의 호버 확대(scale 1.01 !important) · 전환은 끔 — 가로 꽉에서 틀 밖으로 삐져나오고, 테마 모양(마스크 · 액자)과 어긋난다 */
+body.salty #chat :is(.mes_text img[data-autopic-id], .autopic-media-owner .mes_media_wrapper img.mes_img) {
+  transform: none !important;
+  transition: none !important;
+}
+body.salty #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(img.character-asset-rendered, img.eh-img) {
+  /* 5.2.7: 아래를 .35em 더 — 글줄은 글자 아래(디센더)가 위보다 비어 있어서 상자 간격이 같아도 눈에는 그림 위가 더 넓어 보인다
+     (격리 서버 잉크 측정: 위 33 / 아래 27px @16px → 같게). */
+  margin: 1.4em 0 1.75em !important;
+}
+/* 5.2.5: 문단으로 감싸인 그림(<p><img></p>)은 문단 간격(--salty-para)만 — 1.4em 에 문단 여백까지 더해져 그림 아래가 두 배로 벌어졌다 */
+body.salty #chat .mes_text p > :is(img.character-asset-rendered, img.eh-img):only-child {
+  margin-block: 0 .35em !important;
+}
+/* 5.2.6: 그림 태그 바로 다음 줄에 글이 이어지면(태그
+글) 마크다운이 <img><br>글 로 만든다 — 그림은 블록이라 <br> 이 빈 줄 하나를 더 만들어
+   그림 아래만 위보다 줄 높이만큼 더 벌어졌다(위아래 여백이 달랐음). 블록 그림 뒤의 <br> 은 필요 없으니 숨긴다 */
+body.salty #chat .mes_text br.bl-img-br {
+  /* 5.2.8: <prose>
+{{img}}
+글 처럼 태그 앞뒤에 줄바꿈이 둘 오면 <br><br> 가 되어 빈 줄이 남았다(사용자 스크린샷: 아래만 넓음) — 그림 앞뒤 줄바꿈은 셋까지 숨긴다.
+     5.3.4: 예전엔 img + br + br 선택자로 숨겼는데, 형제 선택자는 사이의 글자를 건너뛰어 그림 뒤 "줄A<br>줄B" 의 <br> 까지 숨겨
+     "줄A줄B" 로 붙었다 → typography.js 가 그림에 곧장 붙은(사이에 빈칸만 있는) <br> 에만 .bl-img-br 을 단다 (뒤 셋 · 앞 둘) */
+  display: none !important;
+}
+/* 6.7.5 줄 맨 앞 <style> 바로 뒤 <br> — 프리셋 정규식이 대사 앞에 끼운 「<style>…</style>⏎」 의 줄바꿈이 문단 맨 앞 빈 줄이 됐다(과일 「감정 표현 스타일」).
+   typography.js markStyleBreaks 가 줄 머리의 그 <br> 에만 단다 (줄 가운데 <style> 뒤 줄바꿈은 그대로) */
+body.salty .mes_text br.bl-style-br {
+  display: none !important;
+}
+/* 5.3.4: 첫 줄 들여쓰기는 문단 첫 줄에만 걸려 <p><img><br>글</p> 의 '글'(그림 뒤 새 줄)이 들여 써지지 않았다 (사용자 제보).
+   typography.js 가 그림 뒤 글 앞에 빈 칸 .bl-img-indent 를 끼운다 — 들여쓰기(p 의 text-indent: 1em)와 같은 폭, 켰을 때만 */
+body.salty #chat .mes_text .bl-img-indent { display: none; }
+body.salty.salty-indent #chat .mes_text p > .bl-img-indent { display: inline-block; width: 1em; height: 0; }
+
+/* 가로 꽉 */
+body.salty.salty-img-bleed #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.custom-cac-wrap, [class*="custom-imageWrapper"], .autopic-tag-img-wrapper, .autopic-media-owner .mes_img_container) {
+  margin-inline: calc(var(--salty-gutter) * -1) !important;
+}
+body.salty.salty-img-bleed #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(img.character-asset-rendered, img.eh-img) {
+  width: calc(100% + var(--salty-gutter) * 2) !important;
+  margin-inline: calc(var(--salty-gutter) * -1) !important;
+}
+/* 전체폭 에셋이 오른쪽에서 6px 모자라 보였음: #chat 이 스크롤바 자리를 잡아 보이는 폭이 390 → 384 였음
+   (측정: 그림은 -20~404 까지 뻗지만 스크롤 칸이 384 에서 잘라 384~390 이 바탕으로 남음).
+   폰에서는 채팅 스크롤바를 없애 화면 끝까지 쓰고, 그림 위에서 밀어도 그대로 스크롤됨 (스크롤 칸은 #chat 그대로).
+   PC 는 스크롤바를 그대로 둠 — 마우스로 끌 자리가 필요함 */
+@media (max-width: 1000px) {
+  body.salty #chat {
+    scrollbar-width: none;
+  }
+  body.salty #chat::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+body.salty.salty-img-bleed #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.custom-cac-img, img.character-asset-rendered, img.eh-img, [class*="custom-imageWrapper"] img, img[data-autopic-id], .autopic-media-owner img.mes_img) {
+  border-radius: 0 !important;
+}
+/* 작게 가운데 */
+body.salty.salty-img-inset #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.custom-cac-wrap, [class*="custom-imageWrapper"], img.character-asset-rendered, img.eh-img, .autopic-tag-img-wrapper, .autopic-media-owner .mes_img_container) {
+  width: min(72%, 420px) !important;
+  margin-inline: auto !important;
+}
+/* 본문 폭 · 작게의 네모: 종이 위에 놓인 사진처럼 옅은 그림자(e2). 흰 배경 지우기 중엔 틀이 드러나서, 흐림을 켜면 가장자리가 녹아야 해서 뺌 */
+body.salty.salty-shape-rect.salty-fade-off.salty-edge-none:not(.salty-img-bleed):not(.salty-blend) #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.salty-asset:not(.salty-cutout) .custom-cac-img, img.character-asset-rendered.salty-asset:not(.salty-cutout), img.eh-img.salty-asset:not(.salty-cutout), .salty-asset:not(.salty-cutout) img, img[data-autopic-id].salty-asset:not(.salty-cutout), .autopic-media-owner img.mes_img.salty-asset:not(.salty-cutout)) {
+  box-shadow: var(--bl-e2) !important;
+}
+
+/* 밝은 테마: 흰 배경을 종이색에 녹임.
+   섞일 바탕이 메시지 안에 있어야 됨 — 다른 확장이 .mes 에 contain(격리)을 걸면 투명한 판과 섞여 효과가 사라지므로 메시지에 종이색을 깔아 둠 */
+body.salty.salty-blend #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.custom-cac-img, img.character-asset-rendered, img.eh-img, [class*="custom-imageWrapper"] img, img[data-autopic-id], .autopic-media-owner img.mes_img) {
+  mix-blend-mode: multiply;
+}
+body.salty.salty-blend #chat .mes {
+  background: var(--salty-fill-bg, var(--salty-bg)) !important;
+}
+body.salty.salty-blend #chat .mes.selected {
+  background: linear-gradient(var(--salty-accent-10), var(--salty-accent-10)) var(--salty-bg) !important;
+}
+/* ===== 에셋 이미지 테두리 (surfaces:imgedge) ===== */
+body.salty.salty-shape-rect:is(.salty-edge-none, .salty-edge-line, .salty-edge-inset, .salty-edge-glow, .salty-edge-prism) #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.custom-cac-img, img.character-asset-rendered, img.eh-img, [class*="custom-imageWrapper"] img, img[data-autopic-id], .autopic-media-owner img.mes_img) {
+  border-style: var(--bl-img-frame-style) !important;
+  border-color: var(--bl-img-frame-color) !important;
+  border-width: var(--bl-img-frame-top) var(--bl-img-frame-right) var(--bl-img-frame-bottom) var(--bl-img-frame-left) !important;
+  padding: var(--bl-img-frame-gap) !important;
+  box-sizing: border-box;
+  outline: var(--bl-img-frame-outline) !important;
+  outline-offset: var(--bl-img-frame-offset) !important;
+  box-shadow: var(--bl-img-frame-shadow) !important;
+}
+body.salty.salty-edge-auto.salty-shape-rect #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.custom-cac-img, img.character-asset-rendered, img.eh-img, [class*="custom-imageWrapper"] img, img[data-autopic-id], .autopic-media-owner img.mes_img) {
+  border-color: rgb(var(--salty-pick-key, 145 165 186) / var(--salty-edge-alpha)) !important;
+}
+/* ===== /surfaces:imgedge ===== */
+
+/* ---------- 에셋 이미지 모양 (salty-shape-*) · 흐림 (salty-fade-*) ---------- */
+/* 흐림 단계(apply.js): --salty-feather-y 위아래 · --salty-feather-x 옆 = 그림 짧은 변에 곱하는 비율.
+   끔 · 약함(위아래) · 중간(옆도 조금) · 강함(네 가장자리가 바탕에 녹아듦) — 모든 모양에 먹음.
+   흐림 띠 알파 5단(0 · a1 · a2 · a3 · 1): 밝은 테마는 사인 곡선이라 시작 · 끝에 띠 자국이 안 남음.
+   어두운 테마는 바깥쪽이 더 빨리 투명해지는 곡선 → 밝은 그림 바탕이 남색 위에서 뿌연 회색 띠로 길게 남지 않음.
+   --salty-iw · --salty-ih · --salty-imin(짧은 변) px 과 --salty-rar(가로/세로)는 assets.js 가 그림마다 넣는 실제 그려진 크기 → 배치 · 아바타 · PC 폭과 상관없이 맞음.
+   전부 그라데이션 마스크(스크래치만 작은 정적 타일)이고 SVG 필터가 없어 폰에서도 가벼움. 투명 캐릭터 컷(.salty-cutout)은 빼고 아래 규칙대로 */
+body.salty {
+  --salty-fade-a1: .15;
+  --salty-fade-a2: .5;
+  --salty-fade-a3: .85;
+}
+body.salty.salty-dark {
+  --salty-fade-a1: .05;
+  --salty-fade-a2: .26;
+  --salty-fade-a3: .66;
+}
+body.salty #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.salty-asset:not(.salty-cutout) .custom-cac-img, img.character-asset-rendered.salty-asset:not(.salty-cutout), img.eh-img.salty-asset:not(.salty-cutout), .salty-asset:not(.salty-cutout) img) {
+  --salty-cut: 0px; /* 대각선: 자른 선까지 거리 */
+  --salty-mask-angle: 180deg;
+  --salty-fy: max(1px, calc(var(--salty-imin, 240px) * var(--salty-feather-y, 0)));
+  --salty-fx: max(1px, calc(var(--salty-imin, 240px) * var(--salty-feather-x, 0)));
+  --salty-mask-y: linear-gradient(var(--salty-mask-angle), rgb(0 0 0 / 0) var(--salty-cut), rgb(0 0 0 / var(--salty-fade-a1)) calc(var(--salty-cut) + var(--salty-fy) * .25), rgb(0 0 0 / var(--salty-fade-a2)) calc(var(--salty-cut) + var(--salty-fy) * .5), rgb(0 0 0 / var(--salty-fade-a3)) calc(var(--salty-cut) + var(--salty-fy) * .75), #000 calc(var(--salty-cut) + var(--salty-fy)), #000 calc(calc(100% - var(--salty-cut)) - var(--salty-fy)), rgb(0 0 0 / var(--salty-fade-a3)) calc(calc(100% - var(--salty-cut)) - var(--salty-fy) * .75), rgb(0 0 0 / var(--salty-fade-a2)) calc(calc(100% - var(--salty-cut)) - var(--salty-fy) * .5), rgb(0 0 0 / var(--salty-fade-a1)) calc(calc(100% - var(--salty-cut)) - var(--salty-fy) * .25), rgb(0 0 0 / 0) calc(100% - var(--salty-cut)));
+  --salty-mask-x: linear-gradient(to right, rgb(0 0 0 / 0) 0px, rgb(0 0 0 / var(--salty-fade-a1)) calc(0px + var(--salty-fx) * .25), rgb(0 0 0 / var(--salty-fade-a2)) calc(0px + var(--salty-fx) * .5), rgb(0 0 0 / var(--salty-fade-a3)) calc(0px + var(--salty-fx) * .75), #000 calc(0px + var(--salty-fx)), #000 calc(100% - var(--salty-fx)), rgb(0 0 0 / var(--salty-fade-a3)) calc(100% - var(--salty-fx) * .75), rgb(0 0 0 / var(--salty-fade-a2)) calc(100% - var(--salty-fx) * .5), rgb(0 0 0 / var(--salty-fade-a1)) calc(100% - var(--salty-fx) * .25), rgb(0 0 0 / 0) 100%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* 네모: 끔 = 마스크 없음 · 약함 = 위아래 · 중간 · 강함 = 옆까지 (아래 규칙) */
+body.salty.salty-shape-rect:not(.salty-fade-off) #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.salty-asset:not(.salty-cutout) .custom-cac-img, img.character-asset-rendered.salty-asset:not(.salty-cutout), img.eh-img.salty-asset:not(.salty-cutout), .salty-asset:not(.salty-cutout) img) {
+  -webkit-mask-image: var(--salty-mask-y);
+  mask-image: var(--salty-mask-y);
+}
+
+/* 2.2.1 에 고르기에서 뺀 모양(대각선 · 코너 컷 · 스크래치)의 규칙은 3.0.0 에서 지움 — 설정 정리(settings.js)가 옛 값을 네모로 바꿔 그 body 클래스가 붙을 일이 없다 */
+
+/* 투명 캐릭터 컷: 자르지 않고, 아래만 살짝 흐리게 (drop-shadow 필터는 폰에서 번져 보여서 안 씀).
+   높이 맞춤이어도 틀을 키우지 않음 (키우면 투명한 빈 칸이 그림 위에 생김) → 고른 높이를 최대 높이로만 씀 */
+body.salty #chat :is(.mes_text, .autopic-media-owner .mes_media_wrapper) :is(.salty-cutout .custom-cac-img, .salty-cutout img, img.salty-cutout) {
+  height: auto !important;
+  max-height: var(--salty-img-cap, none) !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  border-radius: 0 !important;
+  mix-blend-mode: normal !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent);
+}
+
+/* ---------- 리뷰 반영: 상태 표시가 지워지지 않게 ---------- */
+/* 태그 거르기 상태(안 고름 · 고름 · 뺌)는 surfaces:foundation 태그 규칙 + surfaces:characters 에 */
+/* 오른쪽 서랍 탭 버튼의 켜짐 표시 */
+body.salty .right_menu_button.active {
+  color: var(--salty-accent) !important;
+}
+@media (hover: hover) {
+  body.salty .right_menu_button:hover {
+    color: var(--salty-text) !important;
+  }
+}
+/* 생각 칸 요약줄이 카드 밖으로 삐져나오지 않게 (실리태번의 -30px 보정 되돌림) */
+body.salty #chat .mes_reasoning_details .mes_reasoning_summary {
+  margin-right: 0 !important;
+}
+/* 대사 안의 기울임·<font color> 안의 글자는 바깥 색을 따름 (실리태번 기본 동작 유지) */
+:is(body.salty #chat .mes .mes_text, .salty-sample) q :is(em, i) {
+  color: inherit;
+}
+body.salty:not(.salty-unify-inline) #chat .mes .mes_text font[color] :is(em, i, u, q, strong) {
+  color: inherit;
+}

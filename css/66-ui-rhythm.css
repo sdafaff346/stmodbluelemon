@@ -1,0 +1,62 @@
+/* ===== css/66-ui-rhythm.css =====
+   설정 창의 공통 리듬: 아이콘 축, 줄바꿈, 좁은 화면의 바깥 여백.
+   ===== */
+/* 이름과 버전은 한 기준선, 아이콘은 글꼴의 기준선 대신 제 칸 중앙. */
+body.salty #rm_extensions_block .inline-drawer-header > :is(b,strong) {
+  display:flex; align-items:center; flex-wrap:wrap; column-gap:8px; row-gap:4px; min-width:0;
+}
+/* 1.5.2 일렬(사용자 「번역이랑 아이콘 간격만 좀 좁은 거 같다 · 다 일렬로 보이게」): 아이콘 칸이 1.2em(18.6px)이라 가로로 넓은 그림(번역 · 한글화의 「A文」 19.4px)이
+   칸을 넘쳐 이름과의 사이가 좁고, 그림마다 왼쪽 끝이 달랐어요. 칸을 24px 고정으로(기준.md 「줄 안 아이콘 칸」) — 그림은 칸 한가운데 · 이름은 모든 줄에서 같은 자리(칸 24 + 사이 8).
+   가로로 넓은 글리프(폭 1.25em)는 0.88배로 줄여 다른 그림과 눈 크기를 맞춰요. 줄 머리 구조로 잡아 남의 확장 아이콘에도 걸려요. */
+body.salty #rm_extensions_block .inline-drawer-header > :is(b,strong) > i {
+  display:inline-flex; align-items:center; justify-content:center; flex:0 0 24px;
+  width:24px; height:24px; line-height:1; margin:0;
+}
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer-header > :is(b,strong) > i:is(.fa-language, .fa-users, .fa-comments, .fa-gamepad, .fa-people-group, .fa-user-group, .fa-photo-film) { font-size:.88em; }
+/* 관문 빚 갚기(11-17 · 1.6.6 위): 칸 가운데에 놓인 그림의 잉크가 이름 글자 잉크보다 0.81px 위였어요(폰 384 밤 · 낮 · 전개 지시 · 캐릭터 에셋 · TTS · 번역 줄 같은 값 — 한글 글자 잉크는 줄 상자 가운데보다 아래에 앉아요).
+   상자(24px 칸) · 간격 · 누를 자리는 그대로 두고 그림(::before)만 0.026em(15.5px 글자에서 0.4px) 내려 둘 사이를 반으로 모아요. 레몬은 제 밀기(09 --bl-glyph-y)가 따로 있어 빼요 */
+body.salty #rm_extensions_block .inline-drawer-header > :is(b,strong) > i:not(.fa-lemon)::before { display:inline-block; translate:0 .026em; }
+body.salty #rm_extensions_block .inline-drawer-header > :is(b,strong) > .ext-version { margin-inline:0; }
+body.salty :is(#rm_extensions_block, .bl-assets-dialog, dialog) .bl-hs-row { padding:4px 0 8px; gap:8px; line-height:1.45; }
+body.salty :is(#rm_extensions_block, .bl-assets-dialog, dialog) .bl-hs-row > span { min-width:0; overflow-wrap:anywhere; }
+/* 스위치 모양은 유지하며 실제 누르는 범위만 늘린다. */
+body.salty :is(#rm_extensions_block, .bl-assets-dialog, dialog) .bl-hs-switch::before { content:''; position:absolute; inset:-7px 0; }
+body.salty :is(#rm_extensions_block, .bl-assets-dialog, dialog) .bl-hs-switch:focus-visible { outline:2px solid var(--salty-accent); outline-offset:3px; }
+body.salty .bl-pbind .menu_button { display:inline-flex; align-items:center; justify-content:center; min-height:var(--bl-h-btn, 36px); line-height:1.4; }
+body.salty .bl-pbind-x { position:relative; flex:none; }
+body.salty .bl-pbind-x::before { content:''; position:absolute; inset:-6px; }
+body.salty .bl-pbind-chip { min-width:0; overflow-wrap:anywhere; }
+body.salty .bl-pbind-hint { color:var(--salty-muted); opacity:1; font-size:.9em; }
+body.salty .bl-pbind-dialog { max-height:calc(100dvh - 24px); }
+body.salty .bl-pbind-list { min-height:0; }
+.salty-panel .bl-mix .bl-mix-heading {
+  display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:8px;
+}
+.salty-panel .bl-mix .bl-mix-heading > span { flex:0 1 auto; width:auto; }
+.salty-panel .bl-mix .bl-mix-heading > .salty-btn {
+  flex:none; width:auto; margin:0; align-self:center; min-height:var(--bl-settings-control, 34px); padding:8px 10px 4px; font-size:inherit; line-height:1.4; /* 7.8.1: .85em 이라 다른 글자 단추(13)보다 작던 것 — 단추 글자 한 크기. 7.9.7 --bl-fs-ctl(13.95)은 옆 단추(칸 글자 13.2 물려받음)보다 커서 물려받기로 */
+}
+.salty-panel .bl-mix .bl-mix-description { margin:4px 0 0; font-size:.85em; line-height:1.5; }
+/* PC의 읽는 폭과 간격을 유지하고, 폰은 창 밖 빈 공간을 작업 영역으로 돌린다. */
+@media(max-width:760px) {
+ html body dialog.popup.bl-settings-dialog:not(.bl-settings-fullscreen)[data-bl-popup~="settings"]:is(.bl-s, *) {
+  width:calc(100vw - 12px)!important; max-width:calc(100vw - 12px)!important;
+  height:calc(100dvh - 12px)!important; max-height:calc(100dvh - 12px)!important;
+  margin:auto!important;
+ }
+ html body .salty-panel.bl-editor .salty-sec { padding-inline:var(--bl-editor-gutter,10px); }
+ .salty-panel.bl-editor .salty-group { margin-block:10px; }
+ .salty-panel.bl-editor .bl-editor-group-head { gap:6px; }
+ body.salty .bl-pbind-dialog { width:calc(100vw - 20px); padding:10px; gap:8px; }
+}
+/* 디자인 전수 179(11-18 · 사용자 「한 줄 아래만 빈 줄만큼 여백이 생겨 단추가 홀로 떠요」): 비어 있는 안내 · 상태 줄(p · small)이 바깥 여백이나 묶음 틈만 남겨
+   그 자리만 틈이 커지던 것(설정 › 업데이트 · 데우스 · 과일 계열 「도구」 아래 빈 상태 줄 10px · 애드온 창 빈 안내 줄 등). 비어 있는 동안만 자리를 걷고, 글이 들어오면 그대로예요.
+   읽어 주는 줄(role=status · aria-live)은 display 를 끄면 알림이 끊길 수 있어 높이 · 여백만 0 으로 둬요. 재는 법: 자동화 census 규칙 rhythm 의 phantom · gap-odd */
+body.salty :is(p, small, div:where([class*="result"], [class*="hint"], [class*="note"])):where([class*="note"], [class*="hint"], [class*="help"], [class*="desc"], [class*="meta"], [class*="error"], [class*="warn"], [class*="count"], [class*="result"], [class*="status"], [class*="state"], [class*="problem"], [class*="summary"]):empty:not([role="status"], [aria-live]):where(:not(.mes_text *, .mes_reasoning *)) { display: none !important; }
+body.salty :is(p, small, div):is([role="status"], [aria-live]):empty:where(:not(.mes_text *, .mes_reasoning *)) { margin-block: 0 !important; padding-block: 0 !important; min-height: 0 !important; border-block-width: 0 !important; }
+body.salty :is(p, small):is([data-unavailable], [data-hint], [data-note], [data-error], [data-warn]):empty:not([role="status"], [aria-live]):where(:not(.mes_text *, .mes_reasoning *)) { display: none !important; }   /* 클래스 없이 data 표시로 찾는 빈 안내 줄(번역 「의심 번역 모아보기」 등) */
+/* 디자인 전수 179: 번역 창 카드 안 체크 줄 — 공용 체크 줄 최소 높이 36(21-witidy)이 설명 없는 한 줄 체크 줄에만 위아래 8px 빈 자리를 남겨, 체크 줄끼리 틈(22)이 설명 → 체크 줄 틈(16)보다 커 들쭉날쭉했어요.
+   카드 묶음 틈(10)으로 모두 같게 — 누를 자리 44 는 줄의 투명 상자(86-touch-targets · dialog 안 체크 줄)가 그대로 맡아요. 미트볼 설정 칸의 같은 고침(1.7.8)과 같은 꼴 */
+body.salty .llmt-card-body > label.checkbox_label.llmt-check { min-height: 0; }
+/* 디자인 전수 179: 프롬프트 템플릿 카드 — 「카드의 <% %> 코드가 …」 안내 줄 바로 아래 「ZIP 설치 도우미 준비」 단추가 2.5px 로 붙던 것 → 설명 → 단추 틈 8(간격 눈금 s2) */
+body.salty .blpt-card-hint + .bl-addon-actions { margin-top: var(--bl-s2, 8px); }

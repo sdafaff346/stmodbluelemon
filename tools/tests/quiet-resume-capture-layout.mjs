@@ -1,0 +1,6 @@
+// 7.2.1 읽던 위치 알림 없음 · 요술봉 화면 모드 없음 · 채팅 캡처 구간/쪽 넘기기 간격 규칙
+import assert from 'node:assert/strict';import fs from 'node:fs';
+const read=n=>fs.readFileSync(new URL('../../'+n,import.meta.url),'utf8')+(n==='style.css'&&fs.existsSync(new URL('../../src/style-lazy.gen.css',import.meta.url))?fs.readFileSync(new URL('../../src/style-lazy.gen.css',import.meta.url),'utf8'):'');let passed=0;const test=(n,f)=>{f();passed++;console.log('PASS '+n)};
+test('reading resume never raises a toast or user notice',()=>{const s=read('src/reading-resume.js');assert.doesNotMatch(s,/toastr|notify\(/);assert.match(s,/console\.debug/)});
+test('capture range block and pager keep the tool gap',()=>{const c=read('css/52-tool-editor.css');assert.match(c,/\.bl-tool-body \[data-capture-range\] \{ display:grid;[^}]*gap:8px/);assert.match(c,/\[data-capture-range\] > details\[open\] > summary \{ margin-bottom:8px; \}/);assert.match(c,/\.bl-capture-pager > span \{ grid-column:1 \/ -1; grid-row:1;/);assert.match(read('src/word-tools.js'),/class="bl-message-actions bl-capture-pager"/);const st=read('style.css');assert.ok(st.includes('[data-capture-range] > details > summary'),'style.css rebuilt')});
+console.log(`${passed} checks passed`);

@@ -1,0 +1,25 @@
+/* ===== css/82-prompt-template.css =====
+   6.9.9 프롬프트 템플릿(ST-Prompt-Template) 확장 블록 머리글 — 원본 마크업(#prompt_template_settings) · JS 는 그대로 두고 모양만.
+   다른 확장처럼 「아이콘 · 이름」: 아이콘은 ::before(폰트어썸 fa-code). 원본의 되돌리기 아이콘(#pt_reset)은 이름 뒤로.
+   (8.2.5 판 알약(data-bl-version ::after)은 뺐다 — 혼자 쓰는 테마라 판을 화면에 보이지 않는다.)
+   ===== */
+body.salty #rm_extensions_block #prompt_template_settings > .inline-drawer > .inline-drawer-header > b::before {
+  content: "\f121";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 1.2em;
+  width: 1.2em;
+  height: 1.2em;
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 1em;
+  line-height: 1;
+  order: 0;
+}
+body.salty #rm_extensions_block #prompt_template_settings > .inline-drawer > .inline-drawer-header > b > span {
+  order: 1;
+}
+body.salty #rm_extensions_block #prompt_template_settings > .inline-drawer > .inline-drawer-header > b > #pt_reset {
+  order: 3;
+}

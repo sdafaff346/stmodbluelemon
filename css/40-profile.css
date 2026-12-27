@@ -1,0 +1,10 @@
+/* ===== css/40-profile.css =====
+   프로필 「없음」 — 캐릭터 · 내 메시지의 작은 아바타를 숨기고 글을 왼쪽 끝부터. (9.0.1 작은 · 상단 큰 프로필 · 장식 액자는 걷었다)
+   ===== */
+body.salty.salty-profile-mode-none #chat .mes:not([is_user="true"]):not([is_system="true"]) > .mesAvatarWrapper > .avatar { display: none !important; }
+body.salty.salty-profile-mode-none #chat .mes:not([is_user="true"]):not([is_system="true"]) > .mes_block { padding-left: 0 !important; }
+
+/* 9.0.1 내 메시지 쪽 같은 두 규칙 — 예전엔 tools/gen-user-profile.cjs 가 이 파일 · 42-profile-name · 41-decor 를 바꿔 적어
+   css/43-user-profile.gen.css 로 만들었다. 작은 · 상단 큰 프로필과 장식 액자를 걷어 남는 것이 이 둘뿐이라 손으로 둔다(같은 자리 · 같은 뜻). */
+body.salty.salty-user-profile-mode-none #chat .mes[is_user="true"]:not([is_system="true"]) > .mesAvatarWrapper > .avatar { display: none !important; }
+body.salty.salty-user-profile-mode-none #chat .mes[is_user="true"]:not([is_system="true"]) > .mes_block { padding-left: 0 !important; }

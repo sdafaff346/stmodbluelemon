@@ -1,0 +1,581 @@
+/* ===== css/10-foundation.css =====
+   디자인 기반 토큰(--bl-*) · 공용 부품. 새 화면 규칙은 이 토큰으로 짓는다.
+   ===== */
+/* ===== 실리태번 화면: 디자인 기반 토큰 (surfaces:foundation) ===== */
+/* 블루 레몬에이드 디자인 기반 — 토큰(--bl-*) + 공용 부품 몇 가지. 부품 대부분은 위 상단 바 · 서랍 · 버튼 · 메뉴 칸에 있음
+   · 면 3단: page(bg) < card(surface) < overlay(메뉴 · 알림, 어두운 테마는 tint-12)
+   · 그림자 5단: e1 쉬는 카드 · 시트 위 입력칸 / e2 버튼 · 칩 / e3 떠 있는 바 · 펼친 줄 / e4 메뉴 · 드롭다운 · 알림 / e5 팝업 · 서랍
+     눌림 · 오목함은 안쪽 그림자(--bl-press · --bl-well-in · --bl-track), 포커스는 포인트 색 1px 선(7.9.1: 번진 고리 --bl-ring 은 안 씀 — 철칙 「누르면 포인트색 1px」)
+   · 특이도: 공용 규칙은 body.salty + 클래스(제외 조건은 :where 로 0점), 화면별 규칙(surfaces:*)은 서랍 id 를 붙여 항상 이김
+   · 실리태번이 숨기는 것(메뉴 항목 · 체크박스 · 팝업 닫기 · 슬라이더 칸)에는 display !important 금지
+   · 마우스 올림 효과는 (hover: hover) 안에서만 — 폰에서 눌린 색이 남지 않게 */
+
+/* ---------- 토큰 ---------- */
+body.salty {
+  /* 글자: 실리태번 글자 배율을 따라감 (--mainFontSize = 배율 × 15px) */
+  --bl-fs-micro: max(12px, calc(var(--mainFontSize, 15px) * 0.8)); /* B8: 배지 · 날짜 · 버전은 최소 12px예요. */
+  --bl-fs-cap: calc(var(--mainFontSize, 15px) * 0.833);   /* 12.5 묶음 이름 · 태그 */
+  --bl-fs-sub: calc(var(--mainFontSize, 15px) * 0.867);   /* 13 설명 · 안내 */
+  --bl-fs-ctl: calc(var(--mainFontSize, 15px) * 0.933);   /* 14 버튼 · 숫자칸 · 알림 */
+  --bl-fs-body: var(--mainFontSize, 15px);                /* 15 줄 이름 · 입력 · 메뉴 */
+  --bl-fs-head: calc(var(--mainFontSize, 15px) * 1.2);    /* 18 팝업 제목 */
+  --bl-fs-title: calc(var(--mainFontSize, 15px) * 1.467); /* 22 서랍 제목 */
+  /* 여백 (4 단위) */
+  --bl-s1: 4px;
+  --bl-s2: 8px;
+  --bl-s3: 12px;
+  --bl-s4: 16px;
+  --bl-s5: 20px;
+  --bl-s6: 24px;
+  --bl-s8: 32px;
+  --bl-gutter: 16px;  /* 서랍 좌우 */
+  --bl-inset: 14px;   /* 카드 안 좌우 */
+  /* 둥글기: 안쪽 = 바깥 - 여백 */
+  /* 1.6.13: 기존 카드 구성을 유지하고 둥글기·하이라이트만 한 단계 덜어낸다. */
+
+  --bl-r-xs: 6px;     /* 체크박스 */
+  --bl-r-sm: 8px;    /* 버튼 · 입력칸 · 줄 · 메뉴 항목 */
+  --bl-r-md: 12px;   /* 카드 · 알림 · 드롭다운 */
+  --bl-r-menu: var(--bl-r-md);
+  --bl-r-lg: 16px;   /* 팝업 · 시트 아래 모서리 · 시작 화면 */
+  --bl-r-pill: 999px;
+  /* 높이 */
+  --bl-h-num: 32px;   /* 숫자칸 */
+  --bl-h-icon: 34px;  /* 아이콘 버튼 · 거르기 칩 */
+  --bl-h-ctl: 36px;   /* 입력칸 (입력칸 바로 옆 단추도 이 높이 — 같은 줄에서 높이가 맞게). B7: PC 38 → 크기표 36(애드온 · 설정 창 입력칸 --bl-form-height 36 과 같게, 폰 36 그대로) */
+  --bl-h-btn: 34px;   /* 7.7.6 글자 버튼 (PC 34 · 폰 36, 설정 창 단추와 같은 값 — 확장 공용 단추 크기 표) */
+  --bl-h-lg: 44px;    /* 팝업 버튼 · 팝업 입력칸 */
+  --bl-h-menu: 44px;  /* 메뉴 항목 (폰은 한 단 낮게) */
+  --bl-h-row: 46px;   /* 설정 줄 · 여닫는 줄 (설정 창 .salty-row 와 같음) */
+  /* 파라미터 칸 (6.9.8 치수 맞추기): 2열 격자의 칸 하나 = 윗줄 이름 | 숫자칸 · 아랫줄 슬라이더.
+     실리태번 생성 설정 · 사용자 설정 · 월드 인포 · 서식 서랍 · 캡처 필터가 같은 치수를 쓴다 — 화면별 모듈은 이 토큰만 부른다.
+     숫자칸 높이는 --bl-h-ctl(입력칸) · 글자는 --bl-fs-ctl, 이름은 --bl-fs-body 500 */
+  --bl-num-w: calc(5.5ch + 18px + 6 * max(0px, var(--bl-settings-tracking, 0px))); /* 숫자칸 폭: 65536 · 1.00 · 자간 포함 */
+  --bl-param-gap: var(--bl-s2) var(--bl-s3);  /* 칸 사이: 줄 8 · 열 12 */
+  --bl-param-pad: 6px 0 4px;                  /* 칸 안 위아래 */
+  --bl-param-row-gap: 4px;                    /* 칸 안: 이름 줄 ↔ 슬라이더 줄 */
+  --bl-param-col-gap: var(--bl-s2);           /* 칸 안: 이름 ↔ 숫자칸 */
+  --bl-knob-size: 22px;                       /* 슬라이더 손잡이 지름 */
+  --bl-track-h: 5px;                          /* 슬라이더 막대 두께 */
+  /* 아이콘 */
+  --bl-ic: 16px;
+  --bl-ic-box: 20px;
+  /* 면 */
+  --bl-page: var(--salty-bg);
+  --bl-card: var(--salty-card, var(--salty-surface)); /* 어두운 테마는 apply.js 가 바탕보다 한 톤 밝게 */
+  --bl-control: var(--salty-control, var(--salty-surface));
+  --bl-control-hover: var(--salty-control-hover, var(--salty-surface-shade));
+  --bl-well: var(--salty-field);
+  --bl-field: var(--bl-control);    /* 시트 위 입력칸 면 — 밝은 테마는 떠 있는 흰 칸 */
+  --bl-field-sh: var(--bl-e1);      /* 시트 위 입력칸 그림자 */
+  --bl-overlay: var(--salty-surface);
+  --bl-hover: var(--salty-shade);
+  --bl-press-bg: var(--salty-shade-2);
+  --bl-selected: var(--salty-tint-18);
+  --bl-check-off: var(--salty-shade-2); /* 꺼진 체크박스 · 스위치 칸 */
+  /* 상태색 — 팔레트 밖이라 여기서만: 파랑 · 무채색 · 레몬 · 흐린 호박 (분홍 · 빨강 · 초록 없음) */
+  --bl-warn: var(--bl-pop); /* 주의는 팔레트의 기존 포인트 — 면 · 테두리 · 점용. 글자 · 아이콘은 --bl-pop-ink (밝은 테마 파스텔 pop 은 흰 면에서 안 보임) */
+  --bl-warn-bg: var(--salty-toast-warning);
+  --bl-warn-halo: var(--salty-shade-2);
+  --bl-lemon: var(--bl-pop); /* 4.1.2: 즐겨찾기 별 · 고정 표시도 팔레트의 포인트색 (예전엔 밝은 테마에서 늘 레몬색) */
+  /* 두 번째 포인트: 블루 아워는 레몬, 레몬에이드는 포인트 파랑 (apply.js --salty-pop)
+     쓰는 곳은 보내기 버튼 · 지금 있는 곳(열린 서랍 · 고른 탭 · 고르기 칸) · 즐겨찾기만 — 켜짐(스위치)과 고른 항목(카드 · 줄)엔 안 씀 (아래 "두 번째 포인트" 규칙) */
+  --bl-pop: var(--salty-pop, var(--salty-accent));
+  --bl-pop-ink: var(--salty-pop-ink, var(--bl-pop)); /* 글자 · 아이콘으로 쓰는 두 번째 포인트 — 밝은 테마는 흰 면 · 고른 칸에서 4.5 : 1 (apply.js), 나이트는 --bl-pop 과 같음 */
+  --bl-on-pop: var(--salty-on-pop, var(--salty-on-accent));
+  /* 그림자 — apply.js 가 --salty-e* 를 팔레트 그림자색으로 계산, 없으면 아래 값 (기본 팔레트 계산값과 같음) */
+  --bl-e1: var(--salty-e1, 0 1px 2px rgba(15, 34, 56, 0.05), 0 2px 10px -2px rgba(15, 34, 56, 0.07));
+  --bl-e2: var(--salty-e2, 0 1px 2px rgba(15, 34, 56, 0.09), 0 3px 8px -2px rgba(15, 34, 56, 0.1));
+  --bl-e3: var(--salty-e3, 0 1px 3px rgba(15, 34, 56, 0.06), 0 10px 28px -10px rgba(15, 34, 56, 0.2));
+  --bl-e4: var(--salty-e4, 0 2px 6px rgba(15, 34, 56, 0.07), 0 18px 44px -12px rgba(15, 34, 56, 0.26));
+  --bl-e5: var(--salty-e5, 0 4px 14px rgba(15, 34, 56, 0.08), 0 34px 80px -20px rgba(15, 34, 56, 0.34));
+  --bl-sheet: var(--salty-sheet, inset 0 12px 12px -12px rgba(15, 34, 56, 0.12), 0 24px 48px -16px rgba(15, 34, 56, 0.26)); /* 폰 시트: 바 그림자 + 아래로 뜸 */
+  --bl-press: var(--salty-press, inset 0 1px 3px rgba(15, 34, 56, 0.14));      /* 눌림 */
+  --bl-well-in: var(--salty-well-in, inset 0 1px 2px rgba(15, 34, 56, 0.07));  /* 오목한 칸 · 켜진 버튼 */
+  --bl-knob: var(--salty-knob, 0 1px 2px rgba(15, 34, 56, 0.2), 0 3px 8px -1px rgba(15, 34, 56, 0.2));
+  --bl-track: var(--salty-track, inset 0 1px 2px rgba(15, 34, 56, 0.1));
+  --bl-accent-lift: 0 1px 2px var(--salty-accent-28), 0 6px 14px -6px var(--salty-accent-70);
+  --bl-ring: var(--salty-ring);
+  /* 8.0.0 B5: 고른 타일 · 색 견본의 겹 고리(바탕 색 틈 + 포인트)와 후광 — 2px 고리 대신 한 이름으로 (--bl-danger-ring 과 같은 모양) */
+  --bl-pick-ring: 0 0 0 2px var(--bl-page), 0 0 0 4px var(--salty-accent);         /* 배경 타일 고름 */
+  --bl-lock-ring: 0 0 0 2px var(--bl-page), 0 0 0 4px var(--bl-lemon);             /* 잠근 배경 */
+  --bl-pick-ring-card: 0 0 0 2px var(--bl-card), 0 0 0 4px var(--salty-accent);    /* 카드 위 색 견본 · 마스크 고름 */
+  --bl-open-halo: 0 0 0 5px var(--salty-accent-10);                                 /* 열린 서랍 아이콘 */
+  --bl-status-halo: 0 0 0 4px var(--bl-warn-halo);                                  /* 연결 상태 점 */
+  --bl-danger-halo: 0 0 0 4px var(--bl-danger-soft);                                /* 오류 알림 아이콘 */
+  --bl-gap-halo: 0 0 0 4px var(--salty-surface);                                    /* 빠른 답장 줄 찾기 단추의 틈 */
+  --bl-scrim: var(--salty-scrim, rgba(7, 20, 34, 0.34));
+}
+/* 어두운 테마: 층은 밝기로 나누고(카드 · 메뉴가 한 톤 밝게) 그림자는 짧고 부드럽게 + 윗면 옅은 빛 */
+body.salty.salty-dark {
+  --bl-control: var(--salty-control, var(--salty-raised));
+  --bl-control-hover: var(--salty-control-hover, var(--salty-tint-14));
+  --bl-well: var(--salty-surface); /* 카드가 한 톤 밝아서 오목한 칸은 바탕 쪽으로 */
+  /* 시트 위 입력칸은 시트보다 한 톤 아래 — 층을 밝기로 나누니 오목한 칸은 늘 제 바탕보다 어두워야 함
+     (버튼은 반대로 한 톤 위 --bl-control, 그래서 칸과 버튼이 같은 톤으로 겹치지 않음) */
+  --bl-field: var(--salty-sunk, #051420);
+  --bl-field-sh: var(--bl-well-in);
+  --bl-overlay: var(--salty-overlay, var(--salty-tint-12)); /* 메뉴 · 알림은 카드보다 한 톤 더 밝게 */
+  --bl-warn: var(--bl-pop); /* 주의는 팔레트의 기존 포인트 */
+  --bl-warn-halo: var(--salty-shade-2);
+  --bl-pop: var(--salty-pop, #FFE973);
+  --bl-on-pop: var(--salty-on-pop, #071C2E);
+  --bl-lemon: var(--bl-pop); /* 즐겨찾기 별도 같은 레몬 */
+  --bl-check-off: var(--bl-control-hover); /* 남색 위에서도 꺼진 칸이 보이게 */
+  /* 다크에서는 단추 · 칩의 드롭 그림자가 무거워 보였다.
+     어두운 화면에서 물체가 떠 보이게 하는 건 그림자가 아니라 위쪽 1px 하이라이트와 면 색 차이다.
+     그래서 여기서는 --salty-e1/e2 (apply.js 가 만드는 드롭 그림자) 를 일부러 쓰지 않는다.
+     밝은 테마(위 3168~3169)는 종이 위 물체라 그림자가 맞으므로 그대로 둔다.
+     떠 있는 판(입력 바 · 팝업)이 쓰는 e3~e5 는 그림자가 제 몫을 하므로 건드리지 않는다 */
+  --bl-e1: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  --bl-e2: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --bl-e3: var(--salty-e3, inset 0 2px 3px -2px rgba(255, 255, 255, 0.16), 0 1px 3px rgba(0, 6, 16, 0.24), 0 8px 18px -8px rgba(0, 6, 16, 0.45));
+  --bl-e4: var(--salty-e4, inset 0 2px 3px -2px rgba(255, 255, 255, 0.2), 0 2px 6px rgba(0, 6, 16, 0.28), 0 14px 30px -12px rgba(0, 6, 16, 0.55));
+  --bl-e5: var(--salty-e5, inset 0 2px 3px -2px rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 6, 16, 0.32), 0 22px 48px -18px rgba(0, 6, 16, 0.6));
+  --bl-sheet: var(--salty-sheet, inset 0 10px 10px -10px rgba(0, 6, 16, 0.4), 0 16px 34px -14px rgba(0, 6, 16, 0.5));
+  --bl-press: var(--salty-press, inset 0 1px 3px rgba(0, 6, 16, 0.45));
+  --bl-well-in: var(--salty-well-in, inset 0 1px 2px rgba(0, 6, 16, 0.3));
+  --bl-knob: var(--salty-knob, 0 1px 2px rgba(0, 6, 16, 0.4), 0 2px 6px -1px rgba(0, 6, 16, 0.35));
+  --bl-track: var(--salty-track, inset 0 1px 2px rgba(0, 6, 16, 0.3));
+  --bl-scrim: var(--salty-scrim, rgba(0, 6, 14, 0.6));
+}
+
+/* ---------- 세그먼트 탭 (jQuery UI 탭) — 설정 창 .salty-tabs 와 같은 모양 ---------- */
+body.salty .ui-tabs .ui-tabs-nav {
+  display: flex;
+  gap: 2px;
+  padding: 4px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--bl-fill-hover, var(--bl-hover)) !important;
+}
+body.salty .ui-tabs .ui-tabs-nav li {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: var(--bl-r-sm) !important;
+  background: transparent !important;
+}
+body.salty .ui-tabs .ui-tabs-nav .ui-tabs-anchor {
+  padding: 8px 12px !important;
+  color: var(--salty-muted) !important;
+  font-size: var(--bl-fs-sub);
+  font-weight: 650;
+}
+body.salty .ui-tabs .ui-tabs-nav li.ui-tabs-active {
+  background: var(--salty-fill-surface, var(--salty-surface)) !important;
+  box-shadow: var(--bl-e2) !important;
+}
+body.salty.salty-dark .ui-tabs .ui-tabs-nav li.ui-tabs-active {
+  background: color-mix(in srgb, var(--salty-text) 18%, var(--salty-surface)) !important;
+}
+body.salty .ui-tabs .ui-tabs-nav li.ui-tabs-active .ui-tabs-anchor {
+  color: var(--salty-text) !important;
+}
+
+/* ---------- 태그 · 거르기 칩 (리뷰 반영의 예전 태그 규칙보다 뒤라서 이김) ---------- */
+body.salty .tag {
+  min-height: 24px;
+  padding: 1px 8px !important;
+  border: 0 !important;
+  border-radius: var(--bl-r-pill) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  font-size: var(--bl-fs-cap) !important;
+  font-weight: 650;
+}
+body.salty .tag:not([style*="background"]) {
+  background: var(--bl-fill-hover, var(--bl-hover)) !important;
+  color: var(--salty-text) !important;
+}
+/* 캐릭터 목록 거르기 동그라미(★ · 묶음 · 폴더 · ⚙ · 태그): 분홍 · 노랑 칠 대신 떠 있는 칩 */
+body.salty .rm_tag_filter .tag.actionable {
+  justify-content: center;
+  width: var(--bl-h-icon);
+  min-width: var(--bl-h-icon);
+  height: var(--bl-h-icon);
+  min-height: var(--bl-h-icon);
+  padding: 0 !important;
+  background-color: var(--bl-control) !important;
+  box-shadow: var(--bl-e2) !important;
+  color: var(--salty-muted) !important;
+  filter: none !important;
+  font-size: 14px !important;
+}
+body.salty .rm_tag_filter .tag.actionable:not(.selected):not(.excluded) {
+  opacity: 1 !important;
+}
+body.salty .rm_tag_filter .tag.actionable .tag_name {
+  color: inherit !important;
+}
+body.salty .rm_tag_filter .tag.actionable.clearAllFilters {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--salty-faint) !important;
+}
+/* 선택 전에도 읽을 수 있어야 한다. 고름/뺌은 위아래의 면·안쪽 선으로 구분한다. */
+body.salty .rm_tag_filter .tag:not(.actionable):not(.selected):not(.excluded) {
+  opacity: 1 !important;
+}
+/* 고른 것: 옅은 포인트 면 + 포인트 테두리 */
+body.salty .rm_tag_filter .tag.selected {
+  background-color: var(--bl-selected) !important;
+  box-shadow: inset 0 0 0 1px var(--salty-accent), var(--bl-e1) !important;
+  font-weight: 650 !important;
+  color: var(--salty-accent-ink, var(--salty-accent)) !important;
+  opacity: 1 !important;
+}
+body.salty .rm_tag_filter .tag.filterByFavorites.selected {
+  color: var(--bl-pop-ink) !important;
+}
+/* 뺀 것: 흐린 호박 면 + 호박 테두리 + × */
+body.salty .tag.excluded,
+body.salty .rm_tag_filter .tag.excluded {
+  background-color: var(--bl-warn-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--bl-warn) !important;
+  color: var(--bl-pop-ink) !important;
+  opacity: 1 !important;
+}
+body.salty .tag.excluded::after {
+  color: var(--bl-pop-ink) !important;
+  text-shadow: none !important;
+}
+body.salty .rm_tag_filter .tag.actionable.excluded::after {
+  top: 0 !important;
+  height: 100% !important;
+  font-size: 22px !important;
+  line-height: var(--bl-h-icon) !important;
+}
+
+/* ---------- 폰: 서랍은 바 밑에 붙은 시트 (바 그림자는 시트 안쪽 윗면에) ---------- */
+@media screen and (max-width: 1000px) {
+  html body.salty #top-bar {
+    box-shadow: var(--bl-e3) !important;
+  }
+  html body.salty .drawer-content {
+    border-radius: 0 0 var(--bl-r-lg) var(--bl-r-lg) !important;
+    box-shadow: var(--bl-sheet) !important;
+  }
+}
+/* ---------- 폰: 한 단 좁은 밀도 (토큰 한 곳에서 — 모든 화면이 따라감) ---------- */
+/* 줄 · 버튼은 36~40 (누를 자리는 36 이상), 글자 · 카드 안 여백은 한 단 작게.
+   묶음 사이(카드 12px · 묶음 이름 16/8)는 그대로 — 묶음 안보다 묶음 사이가 넓어야 안 답답함 */
+@media screen and (max-width: 1000px) {
+  body.salty {
+    --bl-fs-micro: calc(var(--mainFontSize, 15px) * 0.733); /* 11 */
+    --bl-fs-cap: calc(var(--mainFontSize, 15px) * 0.8);     /* 12 */
+    --bl-fs-sub: calc(var(--mainFontSize, 15px) * 0.833);   /* 12.5 */
+    --bl-fs-ctl: calc(var(--mainFontSize, 15px) * 0.9);     /* 13.5 */
+    --bl-fs-body: var(--mainFontSize, 15px);                /* 7.9.1: 폰에서도 본문 = 사용자 글꼴 크기(기본 15.5) 그대로 — ×0.933(14.46)이라 실리태번 기본 줄(체크 줄 · 메뉴)만 테마 창 · 애드온(15.5)보다 작았다 */
+    --bl-fs-head: calc(var(--mainFontSize, 15px) * 1.133);  /* 17 */
+    --bl-fs-title: calc(var(--mainFontSize, 15px) * 1.333); /* 20 */
+    --bl-h-num: 30px;
+    --bl-h-ctl: 36px;
+    --bl-h-btn: 36px;
+    --bl-h-lg: 40px;
+    --bl-h-row: 40px;
+    --bl-h-menu: 36px;
+    --bl-ic: 15px;
+  }
+  /* 시트 위아래 여백 */
+  html body.salty .drawer-content:not(.fillLeft):not(.fillRight) {
+    padding: 6px var(--bl-gutter) 28px !important;
+  }
+  /* ≡ · ✦ 메뉴: 낮은 줄 · 좁은 여백 · 얇은 칸 나눔 띠 */
+  html body.salty :is(#options, #extensionsMenu, .list-group) {
+    padding: 4px !important;
+    border-radius: var(--bl-r-md) !important;
+  }
+  html body.salty #options {
+    padding: 0 !important;
+  }
+  html body.salty #options .options-content {
+    padding: 4px !important;
+  }
+  html body.salty :is(#options .options-content a, #extensionsMenu .list-group-item, #extensionsMenu > .extension_container > div, #extensionsMenu > div:not(.extension_container), .list-group > .list-group-item) {
+    gap: 10px !important;
+    padding: 0 10px !important;
+  }
+  html body.salty #options .options-content hr {
+    height: 3px !important;
+    margin: 4px -4px !important;
+  }
+  /* 팝업: 여백 한 단 좁게 */
+  html body.salty .popup:not(:has(.salty-panel)) {
+    padding: var(--bl-s4) var(--bl-s3) var(--bl-s3) !important;
+  }
+  html body.salty .popup .popup-controls {
+    margin-top: var(--bl-s4) !important;
+  }
+  /* 확장 프로그램 관리 팝업: 다른 폰 목록과 같은 40px 줄 · 본문 글자 (카드 속 카드 없이 판판한 목록) */
+  html body.salty .extensions_info .extension_block {
+    align-items: center !important;
+    min-height: var(--bl-h-row);
+    gap: var(--bl-s2) !important;
+    margin: 0 !important;
+    padding: var(--bl-s1) 0 !important;
+    border: 0 !important;
+    border-radius: var(--bl-r-sm) !important;
+    background: transparent !important;
+    font-size: var(--bl-fs-body);
+  }
+  /* 모듈 줄(선택 모듈: silero-tts …)은 팝업 끝에서 잘리지 말고 다음 줄로 — 실리태번은 한 줄로 자름 */
+  html body.salty .extensions_info .extension_text_block {
+    min-width: 0;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+  html body.salty .extensions_info .extension_name {
+    font-size: var(--bl-fs-body) !important;
+  }
+  html body.salty .extensions_info :is(.extension_version, .extension_author) {
+    font-size: var(--bl-fs-micro) !important;
+  }
+  html body.salty .extensions_info .extension_modules {
+    display: block;
+    color: var(--salty-muted);
+    font-size: var(--bl-fs-sub) !important;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  /* 선택 모듈 이름: 실리태번이 lightgray 로 박아 흰 카드에서 안 읽힘 (없는 모듈 .failure 빨강은 그대로) */
+  html body.salty .extensions_info .extension_modules .optional {
+    color: var(--salty-faint) !important;
+  }
+  /* 상단 바: 아이콘 한 칸도 다른 줄과 같은 손가락 자리 — 바를 40px 로 (설정 줄 · 팝업 버튼과 같은 눈금).
+     실리태번은 :root 에서 --topBarBlockSize 를 계산해 두므로, 계산에 쓰는 여백 변수가 아니라 결과 변수를 덮어야 함.
+     서랍 시트 위치 · 높이도 이 변수를 쓰니 같이 따라감 */
+  html body.salty {
+    --topBarBlockSize: 40px;
+  }
+  /* 바 면(그림자 있는 띠)은 실리태번이 입력창 높이 변수로 재서 따로 맞춤 */
+  html body.salty #top-bar {
+    height: var(--topBarBlockSize) !important;
+  }
+  html body.salty #top-settings-holder .drawer-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    min-height: 36px;
+  }
+}
+/* ---------- 확장 관리 팝업(실리태번 기본 #extensions_details → .extensions_info) 머리 단추 줄 ----------
+   실리태번은 .extensions_toolbar(모두 업데이트 · 켜진 것만 업데이트 · 정렬)를 sticky 띠로 두고 --SmartThemeBlurTintColor 를 칠한다
+   (실리태번 css/extensions-panel.css). 테마는 그 변수에 팔레트 surface 를, 팝업 바탕에는 한 톤 밝은 --bl-fill-card 를 쓰므로
+   단추 뒤에 창보다 어두운 띠가 깔렸다(7.9.9 폰 제보 「첫 줄 버튼 뒤 검은 바탕」). 팝업과 같은 색으로 — 목록이 밑으로 지나가는
+   sticky 띠라 투명이 아니라 창 바탕과 같은 색이어야 한다. 단추 모양 · 간격 · 터치는 그대로 */
+html body.salty .popup .extensions_info > .extensions_toolbar {
+  background: var(--bl-fill-card, var(--bl-card)) !important;
+}
+/* ---------- 두 번째 포인트 --bl-pop (블루 아워 레몬) — 모든 화면이 이 규칙대로만 ----------
+   · 레몬 = 채팅 보내기 · 멈춤 버튼(채팅 화면의 단 하나 주 동작) · 지금 있는 곳(열린 서랍 아이콘 · 고른 탭 · 고르기 칸)
+           · 즐겨찾기 · 고정 표시(--bl-lemon: 별 · 잠근 배경)
+   · 파랑 = 그 밖 전부: 버튼 · 링크 · 포커스 · 형광펜 · 켜짐(스위치 · 체크박스)
+           · 고른 항목(카드 · 줄 · 배경 · 태그 · 메시지 · 일괄 선택 — 옅은 포인트 면 + 포인트 테)
+   · 레몬은 불투명 면 + 남색 글자(--bl-on-pop), 또는 남색 위 레몬 글자로만 (비치는 노랑은 올리브색)
+   레몬에이드는 --bl-pop 이 포인트 파랑이라 아래 규칙은 어두운 테마만 */
+/* 열린 서랍 아이콘: 파란 알약 위 레몬 */
+body.salty.salty-dark #top-settings-holder .drawer-icon.openIcon:not(.redOverlayGlow) {
+  color: var(--bl-pop) !important;
+}
+/* 고른 탭 · 고르기 칸: 한 톤 밝은 칸 위 레몬 글자 */
+body.salty.salty-dark .ui-tabs .ui-tabs-nav li.ui-tabs-active .ui-tabs-anchor,
+body.salty.salty-dark #Backgrounds #bg_tabs .bg_tabs_list .bg_tab_button.ui-tabs-active a {
+  color: var(--bl-pop) !important;
+}
+body.salty.salty-dark :is(.salty-seg, .salty-shapes) button.on {
+  color: var(--bl-pop); /* 모양 고르기는 이름 · 그림 둘 다 */
+}
+/* 생성 멈춤은 레몬 동그라미와 기존 그림자를 유지해요. */
+body.salty.salty-dark #rightSendForm > #mes_stop {
+  background: var(--bl-fill-pop, var(--bl-pop)) !important;
+  color: var(--bl-on-pop) !important;
+}
+
+body.salty.salty-dark #send_but { color: var(--bl-pop) !important; }
+
+/* ---------- --SmartThemeQuoteColor = 포인트색 (apply.js) ----------
+   실리태번 · 확장은 이 변수를 포인트로 씀 (링크 · 자동완성 · 잠금 표시 · 타번 헬퍼 스위치 · 전개지시 등).
+   채팅 대사는 q 에 대사 색을 따로 칠하고, 실리태번이 이 변수로 칠하는 생각 칸 속 대사만 대사 색으로 되돌림 */
+body.salty #chat .mes_reasoning q,
+body.salty #chat .mes_reasoning q :is(i, em) {
+  color: var(--salty-dialogue);
+}
+/* 문맥 끝(이 위 메시지는 AI 에게 안 보냄): 실리태번 점선이 채팅 .mes 의 테두리 0 에 가려져서 되살림 */
+body.salty #chat .mes.lastInContext {
+  border-top: 3px dotted var(--salty-accent-70) !important;
+}
+/* 매크로 도움말(/? macros): 고른 줄을 포인트색으로 꽉 칠해 글자가 안 보임 → 다른 고른 줄처럼 옅은 포인트 면 + 포인트 테 */
+body.salty .macroBrowser .macro-item {
+  border-radius: var(--bl-r-sm);
+}
+body.salty .macroBrowser .macro-item.selected {
+  background: var(--bl-fill-selected, var(--bl-selected));
+  box-shadow: inset 0 0 0 1px var(--salty-accent);
+  font-weight: 650;
+}
+body.salty .macroBrowser .macro-item.selected .macro-desc-preview {
+  opacity: 1; /* 옅은 포인트 면 위에서 0.7 투명도면 설명이 흐려짐 */
+}
+/* 출처 별표: 초록 대신 파랑 · 무채색 · 호박 */
+body.salty .macroBrowser .macro-source.isCore:not(.isExtension) {
+  color: var(--salty-muted);
+}
+body.salty .macroBrowser .macro-source.isExtension.isCore {
+  color: var(--salty-accent);
+}
+body.salty .macroBrowser .macro-source.isExtension.isThirdParty {
+  color: var(--bl-pop-ink);
+}
+/* 자동완성 창: 테두리 대신 떠 있는 메뉴 그림자 (글자색은 apply.js 가 --ac-style-color-* 로) */
+body.salty :is(.autoComplete, .autoComplete-details) {
+  border-radius: var(--bl-r-md);
+  box-shadow: var(--bl-e4);
+}
+/* 자동완성 출처 표시: 초록(확장 기본) · 주황(외부 확장) 대신 파랑 · 호박 */
+body.salty .autoComplete-details > .specs > .head > .source.isCore.isExtension {
+  color: var(--salty-accent);
+}
+body.salty .autoComplete-details > .specs > .head > .source.isThirdParty.isExtension,
+body.salty .autoComplete > .item.macro-ac-item > .macro-source.isThirdParty {
+  color: var(--bl-pop-ink);
+}
+/* ===== /surfaces:foundation ===== */
+
+/* 대체값 색(var(--x, 색) 의 뒤쪽)을 한 곳에 — 팔레트 변수가 아직 없을 때(첫 그림 · 확장만 모드)만 쓰인다 */
+:root {
+  --bl-fb-0009: #0009;
+  --bl-fb-071c2e: #071c2e;
+  --bl-fb-202936: #202936;
+  --bl-fb-222: #222;
+  --bl-fb-24354c: #24354c;
+  --bl-fb-2477d3: #2477d3;
+  --bl-fb-2c2e32: #2c2e32;
+  --bl-fb-3975b8: #3975b8;
+  --bl-fb-4a90d9: #4a90d9;
+  --bl-fb-64748b: #64748b;
+  --bl-fb-6ab3ff: #6ab3ff;
+  --bl-fb-777: #777;
+  --bl-fb-888: #888;
+  --bl-fb-8882: #8882;
+  --bl-fb-8884: #8884;
+  --bl-fb-8885: #8885;
+  --bl-fb-b8c3cc: #b8c3cc;
+  --bl-fb-cdd9e8: #cdd9e8;
+  --bl-fb-ddd: #ddd;
+  --bl-fb-e0665f: #e0665f;
+  --bl-fb-e3e9f0: #e3e9f0;
+  --bl-fb-e5484d: #e5484d;
+  --bl-fb-e9be00: #e9be00;
+  --bl-fb-eee: #eee;
+  --bl-fb-f1f8fd: #f1f8fd;
+  --bl-fb-f4f6fa: #f4f6fa;
+  --bl-fb-ffd84a: #ffd84a;
+  --bl-fb-fff: #fff;
+  --bl-fb-rgb-0-0-0-0p08: rgba(0, 0, 0, 0.08);
+  --bl-fb-rgb-0-0-0-ap45: rgb(0 0 0 / .45);
+  --bl-fb-rgb-1-8-16-0p72: rgba(1, 8, 16, 0.72);
+  --bl-fb-rgb-127-127-127-0p1: rgba(127, 127, 127, 0.1);
+  --bl-fb-rgb-127-127-127-0p12: rgba(127, 127, 127, 0.12);
+  --bl-fb-rgb-127-127-127-0p2: rgba(127, 127, 127, 0.2);
+  --bl-fb-rgb-128-128-128-p35: rgba(128,128,128,.35);
+  --bl-fb-rgb-15-34-56-0p14: rgba(15, 34, 56, 0.14);
+  --bl-fb-rgb-20-24-32-p92: rgba(20, 24, 32, .92);
+  --bl-fb-rgb-255-255-255-p08: rgba(255, 255, 255, .08);
+  --bl-fb-rgb-255-255-255-p14: rgba(255, 255, 255, .14);
+  --bl-fb-rgb-96-156-206-p28: rgba(96, 156, 206, .28);
+}
+
+/* 역할 색 토큰(8.0.0 B5) — 손잡이 면 · 사진 위 글자 · 덮개 · 도구 고유색 · 데우스 피부색. 값은 바꾸기 전 리터럴과 같다(가림막만 --bl-scrim 로 모음) */
+:root {
+  --bl-knob-face: #fff;                 /* §2 스위치 · 슬라이더 손잡이 면은 늘 흰색 */
+  --bl-on-media: #fff;                  /* 사진 · 배경 타일 위 글자 · 아이콘 */
+  --bl-media-scrim-45: rgba(4, 14, 26, 0.45); /* 배경 타일 위 덮개(제목 띠 · 메뉴) */
+  --bl-media-scrim-50: rgba(4, 14, 26, 0.5);
+  --bl-media-scrim-55: rgba(4, 14, 26, 0.55);
+  --bl-media-scrim-72: rgba(4, 14, 26, 0.72);
+  --bl-dim-12: rgba(0, 0, 0, .12);      /* 날씨 자리 어둡게 */
+  --bl-grey-15: rgba(128, 128, 128, .15); /* 프롬프트 묶기 창 덧칠 */
+  --bl-grey-20: rgba(128, 128, 128, .2);
+  --bl-grey-25: rgba(128, 128, 128, .25);
+  --bl-checker-a: #d2d6db;              /* 액자 편집 캔버스 체크무늬 */
+  --bl-checker-b: #eef0f3;
+  --bl-cp-white: #fff;                  /* 색 고르기 도구 고유색(팔레트와 무관) */
+  --bl-cp-white-0: #fff0;
+  --bl-cp-black: #000;
+  --bl-cp-black-35: rgb(0 0 0 / 0.35);
+  --bl-cp-black-40: rgb(0 0 0 / 0.4);
+  --bl-cp-black-50: rgb(0 0 0 / 0.5);
+  --bl-dem-red: #f38ba8;                /* 데우스 엑스 마키나 피부색(프리셋 고정 팔레트) */
+  --bl-dem-yellow: #f9e2af;
+  --bl-dem-green: #a6e3a1;
+  --bl-dem-blue: #89b4fa;
+  --bl-dem-peach: #fab387;
+  --bl-dem-teal: #94e2d5;
+  --bl-dem-sky: #89dceb;
+  --bl-dem-mauve: #cba6f7;
+  --bl-demfx-flow: linear-gradient(90deg, #ff6b6b, #ffd166, #7ee787, #70d6ff, #c77dff, #ff8acb); /* 데우스 표현 흐름 띠 */
+}
+
+/* 장식 그림 크기(로고 · 견본 · 그림 · 의사 요소 표시) — 조작부 크기표(§1) 밖이라 검사에서 빼요(철칙 크기표 밖). 조작부에는 쓰지 않아요 */
+:root {
+  --bl-deco-cp-compare: 38px;
+  --bl-deco-create-icon: 38px;
+  --bl-deco-dem-card-icon: 26px;
+  --bl-deco-draft-dot: 23px;
+  --bl-deco-mark: 30px;
+  --bl-deco-mark-sm: 26px;
+  --bl-deco-md-choice: 30px;
+  --bl-deco-mes-extra-pad: 26px;
+  --bl-deco-pbind-mark: 22px;
+  --bl-deco-pick-badge: 22px;
+  --bl-deco-pm-toggle: 22px;
+  --bl-deco-swatch: 22px;
+  --bl-deco-toast-icon: 22px;
+  --bl-deco-welcome-logo: 30px;
+}
+
+/* 체크 꺾쇠 공용(10-31 동그란 체크 전수) — 동그란 · 둥근 상자 체크는 모두 이 정의 하나로 그려요
+   (체크박스 A3 · 프롬프트 관리자 켜기 · 캐릭터 일괄 선택 배지 · 데우스 빠른 설정 · 과일 창).
+   모양 = A3 그대로: 면 20 에서 9×5 상자의 왼쪽 · 아래 2px 선을 −45° 돌린 ㄴ자. 면 크기의 비율(45% · 25% · 10%)로 정의해서 면이 22 · 24 로 바뀌면 같이 커져요.
+   가운데 = 눈으로 보는 무게 중심: 잉크(두 막대) 무게 중심이 면 한가운데(10, 10)에 오게 좌표를 미리 계산했어요(옛 border + rotate 는 무게 중심이 1.24px 아래라 translateY(−1px) 로 어림).
+   transform 을 쓰지 않아요: 크롬은 transform 이 걸린 상자의 위치를 CSS 1px 단위로 반올림해서 면(기기 픽셀 단위)과 최대 0.5px 어긋났어요(리그 실측).
+   쓰는 법 ① 면 위에 빈 가상 요소가 있을 때(대부분) — 꺾쇠 요소를 면과 같은 상자(font-size: 면 크기 · 1em × 1em)로 두고
+            background: currentColor + mask: var(--bl-check-mask) — 색은 그 요소의 color(A3 은 --salty-on-accent).
+          ② 면과 꺾쇠를 한 가상 요소에 그려야 할 때(일괄 선택 배지 — ::after 는 즐겨찾기 별) — 면을 −45° 돌리고(원은 돌려도 원)
+            background: var(--bl-check-bars), 면 색. 면과 꺾쇠가 같이 움직여 반올림이 생겨도 둘 사이는 그대로예요.
+   검사: automation checks/rig/center-marks.mjs(꺾쇠 무게 중심 − 면 중심 ≤ 0.5px · 폰 384 밤/낮 · PC 1280) */
+:root {
+  --bl-check-face: 20px;
+  --bl-check-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.0503 10.1768 6.4645 8.7626 8.5858 10.8839 13.5355 5.9341 14.9497 7.3483 8.5858 13.7123Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  --bl-check-bars: linear-gradient(currentColor, currentColor) .31875em .33125em / .1em .25em no-repeat, linear-gradient(currentColor, currentColor) .31875em .48125em / .45em .1em no-repeat;
+}
+
+/* 가운데 줄 공용(10-31 가운데 맞춤 전수) — 가운데 정렬 제목 · 라벨 옆에 한쪽 장식(점 · 아이콘 · 숫자 알약 · 화살표 · ✕)이 있는 줄은
+   flex 로 나란히 두지 않고 이 세 칸 격자로: 장식은 1열(justify-self: start) · 제목은 2열 · 반대쪽 장식 · 꼬리표는 3열(justify-self: end).
+   양옆 칸이 같은 1fr 이라 장식 폭과 상관없이 제목 중심 = 줄 중심(데우스 「장면 계획」 머리가 점 폭의 절반 7.5px 오른쪽으로 밀렸던 것).
+   세로: 줄은 align-items: center, 가운데 제목은 position: relative; top: var(--bl-ink-dy, 0px) · 제목 안 장식(줄표 ::before/::after)은
+   translate: 0 calc(-1 * var(--bl-ink-dy, 0px)). --bl-ink-dy 는 src/center-ink.js 가 그 글꼴 · 글자의 잉크를 재서 「상자 가운데 − 잉크 가운데」로 적어요
+   (줄 상자 가운데는 글꼴 ascent · descent 에 따라 잉크보다 위 · 아래 — 10-31 사용자 사진: 제목이 줄표 · 점보다 위). 새 가운데 줄은 center-ink.js CENTER_INK 에 한 줄.
+   검사: automation checks/rig/center-marks.mjs(가로: 글자 덩어리 중심 − 줄 중심 ≤ 1px · 세로: 글자 잉크 중심 − 같은 줄 장식 중심 ≤ 1px) */
+:root {
+  --bl-center-row: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+/* B8: 장식 글리프는 기존 잉크 크기를 보존해요. 일반 글자의 단계와 구분해요. */
+:root {
+  --bl-deco-glyph-15: 15px;
+  --bl-deco-glyph-19: 19px;
+  --bl-deco-glyph-17: 17px;
+  --bl-deco-glyph-28: 28px;
+  --bl-deco-glyph-22: 22px;
+  --bl-deco-glyph-26: 26px;
+  --bl-deco-glyph-21: 21px;
+  --bl-deco-glyph-18: 18px;
+  --bl-deco-glyph-24: 24px;
+  --bl-deco-glyph-30: 30px;
+  --bl-deco-glyph-10: 10px;
+  --bl-deco-glyph-11: 11px;
+  --bl-deco-glyph-12p5: 12.5px;
+}
