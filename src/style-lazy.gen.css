@@ -1,4 +1,4 @@
-/* src/style-lazy.gen.css — 원래 모듈 순서 전체예요. 처음 사용하면 첫 시트를 끄고 이 시트를 켜요. 99꼬리는 원문 그대로 별도 제어해요 (build c85ca553efbb) */
+/* src/style-lazy.gen.css — 원래 모듈 순서 전체예요. 처음 사용하면 첫 시트를 끄고 이 시트를 켜요. 99꼬리는 원문 그대로 별도 제어해요 (build 393269cd292b) */
 :root{--bl-css-split:1;--bl-compat-supports:"not ((anchor-name: --bl-drawer) and (width: anchor-size(--bl-drawer width, 0px)))|not ((scrollbar-width: none) and (not (font: -apple-system-body)))|not (-webkit-mask-clip: text)|not (container-type: inline-size)|not (font-synthesis: style)|not (grid-template-rows: subgrid)|not (scrollbar-gutter: stable)|not selector(:has(a))";--bl-compat-media:"(max-width:360px)|screen and (max-width: 1000px) and (hover: hover)|screen and (max-width: 380px)";--bl-dem-style-key:"9649ddc0c88522ab"}
 /* css/00-base.css */
 :root{--bl-release:"2.0.4";}
@@ -162,26 +162,26 @@ body.salty .drawer-content:not(.fillLeft):not(.fillRight) {
   padding: var(--bl-s2) var(--bl-gutter) var(--bl-s8) !important;
   border-radius: 0 0 var(--bl-r-lg) var(--bl-r-lg) !important;
 }
-body.salty .drawer-content h3:not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
-body.salty .popup h3:not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
-body.salty :where(#character_popup) h3:not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *),
-body.salty .drawer-content h4:not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
-body.salty .popup h4:not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
-body.salty :where(#character_popup) h4:not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *),
-body.salty .drawer-content h5:not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
-body.salty .popup h5:not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
-body.salty :where(#character_popup) h5:not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *) {
+body.salty .drawer-content h3:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty .popup h3:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty :where(#character_popup) h3:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *),
+body.salty .drawer-content h4:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty .popup h4:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty :where(#character_popup) h4:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *),
+body.salty .drawer-content h5:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty .popup h5:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty :where(#character_popup) h5:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *) {
 color:var(--salty-text);
 }
-body.salty .drawer-content h3:not(.salty-panel:not(*)),
-body.salty .popup h3:not(.salty-panel:not(*)),
-body.salty :where(#character_popup) h3:not(.salty-panel:not(*)):is(.bl-s, *),
-body.salty .drawer-content h4:not(.salty-panel:not(*)),
-body.salty .popup h4:not(.salty-panel:not(*)),
-body.salty :where(#character_popup) h4:not(.salty-panel:not(*)):is(.bl-s, *),
-body.salty .drawer-content h5:not(.salty-panel:not(*)),
-body.salty .popup h5:not(.salty-panel:not(*)),
-body.salty :where(#character_popup) h5:not(.salty-panel:not(*)):is(.bl-s, *) {
+body.salty .drawer-content h3:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)),
+body.salty .popup h3:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)),
+body.salty :where(#character_popup) h3:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):is(.bl-s, *),
+body.salty .drawer-content h4:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)),
+body.salty .popup h4:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)),
+body.salty :where(#character_popup) h4:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):is(.bl-s, *),
+body.salty .drawer-content h5:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)),
+body.salty .popup h5:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)),
+body.salty :where(#character_popup) h5:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):is(.bl-s, *) {
 font-weight:650;
 letter-spacing:-0.01em;
 }
@@ -191,51 +191,51 @@ body.salty .drawer-content h3:where(:not(.salty-panel:not(*), .inline-drawer-con
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
-body.salty .drawer-content :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)),
-body.salty :where(#character_popup) :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):is(.bl-s, *),
-body.salty .drawer-content .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)),
-body.salty :where(#character_popup) .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):is(.bl-s, *) {
+body.salty .drawer-content :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)),
+body.salty :where(#character_popup) :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):is(.bl-s, *),
+body.salty .drawer-content .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)),
+body.salty :where(#character_popup) .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):is(.bl-s, *) {
 margin:var(--bl-s4) 0 var(--bl-s2) !important;
 padding:0 2px !important;
 }
-body.salty .drawer-content :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
-body.salty :where(#character_popup) :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *),
-body.salty .drawer-content .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
-body.salty :where(#character_popup) .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *) {
+body.salty .drawer-content :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty :where(#character_popup) :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *),
+body.salty .drawer-content .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty :where(#character_popup) .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *) {
 background:none !important;
 background-image:none !important;
 }
-body.salty .drawer-content :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)),
-body.salty :where(#character_popup) :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):is(.bl-s, *),
-body.salty .drawer-content .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)),
-body.salty :where(#character_popup) .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):is(.bl-s, *) {
+body.salty .drawer-content :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)),
+body.salty :where(#character_popup) :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):is(.bl-s, *),
+body.salty .drawer-content .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)),
+body.salty :where(#character_popup) .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):is(.bl-s, *) {
 border:0 !important;
 border-radius:0 !important;
 }
-body.salty .drawer-content :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
-body.salty :where(#character_popup) :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *),
-body.salty .drawer-content .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
-body.salty :where(#character_popup) .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *) {
+body.salty .drawer-content :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty :where(#character_popup) :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *),
+body.salty .drawer-content .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty :where(#character_popup) .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *) {
 box-shadow:none !important;
 }
-body.salty .drawer-content :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)),
-body.salty :where(#character_popup) :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):is(.bl-s, *),
-body.salty .drawer-content .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)),
-body.salty :where(#character_popup) .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):is(.bl-s, *) {
+body.salty .drawer-content :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)),
+body.salty :where(#character_popup) :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):is(.bl-s, *),
+body.salty .drawer-content .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)),
+body.salty :where(#character_popup) .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):is(.bl-s, *) {
 filter:none !important;
 font-size:var(--bl-fs-body) !important;
 font-weight:650 !important;
 }
-body.salty .drawer-content :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
-body.salty :where(#character_popup) :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *),
-body.salty .drawer-content .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
-body.salty :where(#character_popup) .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *) {
+body.salty .drawer-content :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty :where(#character_popup) :where(h4):is(.bl-s, *):is(.bl-s, *):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *),
+body.salty .drawer-content .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty :where(#character_popup) .standoutHeader:not(.inline-drawer-header):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *) {
 color:var(--salty-text) !important;
 }
-body.salty .drawer-content :is(h4, .standoutHeader:not(.inline-drawer-header)):not(.salty-panel:not(*)) b,
-body.salty :where(#character_popup) :is(h4, .standoutHeader:not(.inline-drawer-header)):not(.salty-panel:not(*)) b:is(.bl-s, *),
-body.salty .drawer-content :is(h4, .standoutHeader:not(.inline-drawer-header)):not(.salty-panel:not(*)) strong,
-body.salty :where(#character_popup) :is(h4, .standoutHeader:not(.inline-drawer-header)):not(.salty-panel:not(*)) strong:is(.bl-s, *) {
+body.salty .drawer-content :is(h4, .standoutHeader:not(.inline-drawer-header)):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)) b,
+body.salty :where(#character_popup) :is(h4, .standoutHeader:not(.inline-drawer-header)):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)) b:is(.bl-s, *),
+body.salty .drawer-content :is(h4, .standoutHeader:not(.inline-drawer-header)):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)) strong,
+body.salty :where(#character_popup) :is(h4, .standoutHeader:not(.inline-drawer-header)):not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)) strong:is(.bl-s, *) {
   font-weight: inherit;
 }
 body.salty .title_restorable {
@@ -281,14 +281,14 @@ body.salty .popup hr,
 body.salty :where(#character_popup) hr:is(.bl-s, *) {
 opacity:0;
 }
-body.salty .drawer-content small:not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
-body.salty .popup small:not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
-body.salty :where(#character_popup) small:not(.salty-panel:not(*)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *) {
+body.salty .drawer-content small:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty .popup small:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))),
+body.salty :where(#character_popup) small:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))):is(.bl-s, *) {
 color:var(--salty-muted);
 }
-body.salty .drawer-content small:not(.salty-panel:not(*)),
-body.salty .popup small:not(.salty-panel:not(*)),
-body.salty :where(#character_popup) small:not(.salty-panel:not(*)):is(.bl-s, *) {
+body.salty .drawer-content small:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)),
+body.salty .popup small:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)),
+body.salty :where(#character_popup) small:not(.salty-panel:not(*)):where(:not(.lmc-ui *, .sp-popup *)):is(.bl-s, *) {
 opacity:1 !important;
 }
 body.salty .drawer-content .toggle-description:not(.salty-panel:not(*)) {
@@ -16559,6 +16559,35 @@ body.salty .mes .mes_block > .input-feedback.inline-drawer {
   background: var(--salty-fill-shade, var(--salty-shade));
   border-color: var(--salty-line);
   transition-property: opacity;
+}
+/* css/43-companion-extensions.css */
+body.salty #sk-panel,
+body.salty #sk-fab,
+body.salty :where(.stff-overlay):is(#bl-s, *),
+body.salty :where(.ecc-item):is(#bl-s, *),
+body.salty :where(.ecc-ai-box):is(#bl-s, *),
+body.salty :where(.ecc-ai):is(#bl-s, *) {
+  --SmartThemeBorderColor: var(--salty-line);
+}
+body.salty:not(.gcost-theme-dark) .gcost-compare-note:is(bl-s, *),
+body.salty:not(.gcost-theme-dark) .gcost-log-del-btn:is(bl-s, *),
+body.salty:not(.gcost-theme-dark) .gcost-empty-msg span {
+  color: #64748b;
+}
+body.salty:not(.gcost-theme-dark) .gcost-conn-toggle-btn:not(.is-open) .gcost-conn-caret,
+body.salty:not(.gcost-theme-dark) .gcost-preset-meta-tag:is(.bl-s, *):is(.bl-s, *) {
+  color: #64748b !important;
+}
+body.salty.salty-icons-line .mes .mes_button:is(.sp_mes_rate, .bt-mark-btn, .sk-ask-btn, .sk-bm-btn, .stbs-mes-btn, .nrt-extra, .gcost_mes_calc_btn)::before {
+  font-size: 16px;
+}
+body.salty.salty-icons-line .mes .mes_button.nrt-hat > .nrt-gat-sign {
+  width: 18px;
+  height: 18px;
+}
+body.salty .stff-overlay.stff-t-theme .stff-site.on,
+body.salty .stff-overlay.stff-t-theme .stff-primary:is(.bl-s, *) {
+  color: var(--salty-on-accent);
 }
 /* css/44-settings-search.css */
 .bl-settings-search { position: relative; margin: 2px 0 10px; }

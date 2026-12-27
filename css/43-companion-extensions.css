@@ -1,0 +1,32 @@
+/* ===== css/43-companion-extensions.css =====
+   함께 쓰는 확장의 화면이 이 테마 위에서 흐려지거나 튀는 곳만 맞춰요.
+   선택자는 그 확장이 만든 클래스 · 아이디에만 걸려요 — 확장이 없으면 화면이 그대로예요.
+   ===== */
+
+/* 테마는 --SmartThemeBorderColor 를 투명으로 둬요(실리태번 칸은 면 색으로 구분).
+   이 변수로 자기 창의 칸 · 단추를 나누는 확장은 선이 통째로 사라져서, 그 창 안에서만 팔레트 선 색을 돌려줘요 */
+body.salty :is(#sk-panel, #sk-fab, .stff-overlay, .ecc-item, .ecc-ai-box, .ecc-ai) {
+  --SmartThemeBorderColor: var(--salty-line);
+}
+
+/* 비용 계산기: 밝은 화면에서 #94a3b8 로 적힌 작은 글이 흰 바탕에 2.6:1 이라 안 읽혔어요. 어두운 화면은 그 확장 색 그대로 */
+body.salty:not(.gcost-theme-dark) :is(.gcost-compare-note, .gcost-log-del-btn, .gcost-empty-msg span) {
+  color: #64748b;
+}
+body.salty:not(.gcost-theme-dark) :is(.gcost-conn-toggle-btn:not(.is-open) .gcost-conn-caret, .gcost-preset-meta-tag) {
+  color: #64748b !important;
+}
+
+/* 메시지 단추: 테마의 선 아이콘은 20px 칸에 그림이 16px 쯤이에요. 확장이 넣은 속찬 아이콘은 20px 를 꽉 채워 혼자 커 보여서 그림 크기만 맞춰요(누르는 칸은 그대로) */
+body.salty.salty-icons-line .mes .mes_button:is(.sp_mes_rate, .bt-mark-btn, .sk-ask-btn, .sk-bm-btn, .stbs-mes-btn, .nrt-extra, .gcost_mes_calc_btn)::before {
+  font-size: 16px;
+}
+body.salty.salty-icons-line .mes .mes_button.nrt-hat > .nrt-gat-sign {
+  width: 18px;
+  height: 18px;
+}
+
+/* 팬픽 창 「테마 색」: 포인트 색 단추의 글자가 흰색으로 고정이라, 포인트 색이 밝은 어두운 팔레트에서 안 보였어요 */
+body.salty .stff-overlay.stff-t-theme :is(.stff-site.on, .stff-primary) {
+  color: var(--salty-on-accent);
+}

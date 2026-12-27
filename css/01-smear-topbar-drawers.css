@@ -114,7 +114,8 @@ body.salty .drawer-content:not(.fillLeft):not(.fillRight) {
   border-radius: 0 0 var(--bl-r-lg) var(--bl-r-lg) !important;
 }
 /* 제목 */
-body.salty :is(.drawer-content, .popup, :where(#character_popup)) :is(h3, h4, h5):not(.salty-panel *) {
+/* .lmc-ui · .sp-popup: 자기 바탕색을 칠하는 확장 창 — 제목 · 작은 글까지 테마 색으로 덮으면 어두운 팔레트에서 흰 바탕에 흰 글이 됐어요 */
+body.salty :is(.drawer-content, .popup, :where(#character_popup)) :is(h3, h4, h5):not(.salty-panel *):where(:not(.lmc-ui *, .sp-popup *)) {
   color: var(--salty-text);
   font-weight: 650;
   letter-spacing: -0.01em;
@@ -128,7 +129,7 @@ body.salty .drawer-content h3:where(:not(.salty-panel *, .inline-drawer-content 
 }
 /* 묶음 이름(h4 · 강조 머리줄): 띠 없이, 오른쪽 버튼은 조용한 아이콘
    7.9.3: 작고 흐린 12.4/650 → 같은 서랍의 접는 칸 제목(.inline-drawer-header b)과 같은 본문 크기 · 600 · 글자색 — 사용자 설정 「UI 테마 · 기타 · 채팅/메시지 처리」, 서식 「컨텍스트 템플릿」, AI 응답 「채팅 완성 프리셋」 */
-body.salty :is(.drawer-content, :where(#character_popup)) :is(h4, .standoutHeader:not(.inline-drawer-header)):not(.salty-panel *) {
+body.salty :is(.drawer-content, :where(#character_popup)) :is(h4, .standoutHeader:not(.inline-drawer-header)):not(.salty-panel *):where(:not(.lmc-ui *, .sp-popup *)) {
   margin: var(--bl-s4) 0 var(--bl-s2) !important;
   padding: 0 2px !important;
   background: none !important;
@@ -141,7 +142,7 @@ body.salty :is(.drawer-content, :where(#character_popup)) :is(h4, .standoutHeade
   font-weight: 650 !important;
   color: var(--salty-text) !important;
 }
-body.salty :is(.drawer-content, :where(#character_popup)) :is(h4, .standoutHeader:not(.inline-drawer-header)):not(.salty-panel *) :is(b, strong) {
+body.salty :is(.drawer-content, :where(#character_popup)) :is(h4, .standoutHeader:not(.inline-drawer-header)):not(.salty-panel *):where(:not(.lmc-ui *, .sp-popup *)) :is(b, strong) {
   font-weight: inherit;
 }
 /* 캐릭터 칸 이름(설명 · 첫 메시지 등): 입력칸 위 글자만 */
@@ -167,7 +168,7 @@ body.salty :is(.drawer-content, .popup, :where(#character_popup)) hr {
   background: none !important;
   opacity: 0;
 }
-body.salty :is(.drawer-content, .popup, :where(#character_popup)) small:not(.salty-panel *) {
+body.salty :is(.drawer-content, .popup, :where(#character_popup)) small:not(.salty-panel *):where(:not(.lmc-ui *, .sp-popup *)) {
   color: var(--salty-muted);
   opacity: 1 !important;
 }
