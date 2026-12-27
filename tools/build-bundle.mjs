@@ -53,25 +53,10 @@ const FEATURE_LOAD = /\bload\('(\w+)',\s*'(\.\/[^']+)'\)/g;
 const ADAPT = {
     'src/features.js': code => {
         const n = (code.match(FEATURE_LOAD) || []).length;
-        if (n < 30) throw new Error(`features.js load(이름, 주소) 꼴이 ${n}곳뿐이에요 — 표를 다시 봐요`);
+        if (n < 8) throw new Error(`features.js load(이름, 주소) 꼴이 ${n}곳뿐이에요 — 표를 다시 봐요`);
         return must(code.replace(FEATURE_LOAD, "load('$1',()=>import('$2'))"), 'frameReady.then(() => import(url))', 'frameReady.then(() => url())');
     },
-    'src/addons/perf/start.js': code => must(code, 'await import(`./${file}.js`);', "await ({loadtimer:()=>import('./loadtimer.js'),perfassist:()=>import('./perfassist.js'),'watchdog-main':()=>import('./watchdog-main.js'),savededupe:()=>import('./savededupe.js'),requestlog:()=>import('./requestlog.js')})[file]();"),
-    // 한글화 패널은 실리태번 모듈 주소를 글자로 이어 받아요 — dist 깊이(src 와 같음)로 고정해요
-    'src/addons/prompt/index.js': code => [
-        ["const base = bundled ? '../../../../../../../' : tp ? '../../../../' : '../../../';", "const base = '../../../../../';"],
-        ["const base2 = bundled ? '../../../../../../' : tp ? '../../../' : '../../';", "const base2 = '../../../../';"],
-        ["const base=bundled?'../../../../../../../':'../../../../';", "const base='../../../../../';"],
-        ["const base2=bundled?'../../../../../../':'../../../';", "const base2='../../../../';"],
-    ].reduce((text, [find, to]) => must(text, find, to), code),
     'src/chat-appearance.js': code => must(code, "new URL('./chat-appearance.css', import.meta.url)", "new URL('./chat-appearance.gen.css', import.meta.url)"),
-    'src/addons.js': code => must(code, "await import(id==='order'?'./addons/order/panel.js':'./addons/perf/hub.js')", "await(id==='order'?import('./addons/order/panel.js'):import('./addons/perf/hub.js'))"),
-    // 1.1.8 늦게 받는 창 CSS 글(const STYLE = `…`)의 주석 · 들여쓰기 · 띄어쓰기를 묶음에서만 걷어요(원본은 읽기 쉬운 그대로 · 모양은 같아요) — dist 여유를 되찾아요(로그 복사 시트 약 5.4KB)
-    'src/log-copy-sheet.js': code => minStyle(code, 'STYLE'),
-    'src/mart-import-ui.js': code => minStyle(code, 'STYLE'),
-    'src/log-copy-tune-ui.js': code => minStyle(code, 'FINE_STYLE'),
-    'src/log-copy-handoff.js': code => minStyle(code, 'STYLE'),   // 1.2.0 붙이는 길 · 다시 받기 창
-    'src/mart-retake.js': code => minStyle(code, 'STYLE'),
 };
 /** const <name> = `css`; 한 곳의 CSS 를 줄여요 — 글 끼우기(${…}) · 거꾸로 빗금이 든 글은 건드리지 않고 멈춰요(조용히 깨지지 않게).
  *  따옴표 글(url("data:image/svg+xml,…") 같은 것)은 떼어 두었다가 그대로 되돌려요 — 그 안의 띄어쓰기 · 쉼표 · 「>」 는 뜻이 있어요 */
@@ -89,9 +74,7 @@ export function minStyle(code, name) {
 //   줄바꿈 하나는 남겨요 — 보통 글(white-space: normal · nowrap · pre-line)은 줄바꿈 + 공백 묶음을 공백 하나로 모으니 화면이 같아요.
 //   공백이 그대로 보이는 곳(pre · textarea · code · samp · white-space:pre* · 실리태번 .multiline 등) 안쪽과, 앞뒤가 HTML 태그가 아닌 곳(프롬프트 XML 같은 글)은 건드리지 않아요.
 export const HTML_GAP_FILES = [
-    'src/addons/rewrite/settings-html.js', 'src/addons/assets/panel.js', 'src/addons/perf/panel.js', 'src/panel.js', 'src/addons/prompt/index.js',
-    'src/addons/bookmarks/panel.js', 'src/addons/bookmarks/settings-view.js', 'src/addons/direction/index.js', 'src/addons/tts/guide.js',
-    'src/addons/customstyle/index.js', 'src/addons/rewrite/guide.js', 'src/addons/models/panel.js', 'src/addons/regexlink/regexperf.js',
+    'src/panel.js',
 ];
 const HTML_TAG = new Set(('a abbr article aside b blockquote br datalist button caption col colgroup dd del details div dl dt em fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hr i img input '
     + 'ins kbd label legend li main mark meter nav ol optgroup option output p picture progress q s section select small source span strong sub summary sup table tbody td '
@@ -143,15 +126,8 @@ const CHUNK_URL = {
 // 다시 받기: 못 받은 모듈 주소는 브라우저가 기억해요 — 다시 받을 땐 묶음 조각 주소 뒤에 ?retry=<횟수> 를 붙여요. 파일 → [받을 모듈, src 의 글, 횟수 변수 이름]
 //   src 의 글은 「(횟수 ? import(`./모듈.js?retry=${횟수}`) : import('./모듈.js'))」 꼴 그대로여야 해요(바뀌면 빌드가 멈춰요)
 const RETRY_IMPORT = {
-    'src/addons/tts/shell.js': ['src/addons/tts/index.js', "(attempt ? import(`./index.js?retry=${attempt}`) : import('./index.js'))", 'attempt'],
     'src/lite.js': ['src/gate-css.js', "(gateTry ? import(`./gate-css.js?retry=${gateTry}`) : import('./gate-css.js'))", 'gateTry'],   // 뗀 규칙 시트 몸통(켠 꾸밈이 있을 때만 받아요)
-    'src/notice.js': ['src/notice-old.gen.js', "(oldTry ? import(`./notice-old.gen.js?retry=${oldTry}`) : import('./notice-old.gen.js'))", 'oldTry'],   // 1.0.0 앞 판 공지(공지 창을 열 때만 받아요)
 };
-// 내장 스크립트 · 제목 사전: 설정의 파일 이름으로 받아요 — dist/plain · dist/titles 에 이름 그대로
-const REAL_META = {
-    'src/scripts/runtime.js': ['new URL(`./plain/${item.file}.js${bust?`?r=${Date.now().toString(36)}`:\'\'}`,import.meta.url)', 'new URL(`./titles/${item.file}.gen.js${bust?`?r=${Date.now().toString(36)}`:\'\'}`,import.meta.url)'],
-};
-
 // 실리태번 사이트 절대 주소(/script.js · /scripts/extensions.js …)인가 — 묶지 않고 그대로 둬요.
 //   리눅스(GitHub Actions)에서는 저장소 자신의 파일 경로도 / 로 시작해요(/home/runner/work/…/index.js).
 //   「/ 로 시작 = 사이트 주소」로만 보면 입구 index.js 까지 바깥으로 빠져 rollup 이
@@ -239,8 +215,6 @@ function plugin(bootModules = new Set(), { root = ROOT, workers = [], worker = n
         name: 'blue-lemonade',
         buildStart() {
             if (worker) return;   // 워커 그래프 묶음은 자기 입구만 — 내장 스크립트 · 워커 조각은 메인 묶음이 dist 에 써요
-            const emit = (file, fileName) => this.emitFile({ type: 'chunk', id: path.join(root, file), fileName, preserveSignature: 'strict' });
-            for (const dir of ['plain', 'titles']) for (const f of fs.readdirSync(path.join(root, 'src/scripts', dir))) if (f.endsWith('.js')) emit(`src/scripts/${dir}/${f}`, `${dir}/${f}`);
             // 따로 묶은 워커 그래프 조각은 다시 묶지 않고 그대로 써요 — 입구(엔진 · 워커) 주소는 아래 transform 의 CHUNK_URL 이 그 파일로 이어요
             for (const w of workers) {
                 const asset = new Map(w.chunks.map(c => [c.fileName, this.emitFile({ type: 'asset', fileName: c.fileName, source: c.code })]));
@@ -268,11 +242,8 @@ function plugin(bootModules = new Set(), { root = ROOT, workers = [], worker = n
                 if (!refs.has(target)) refs.set(target, this.emitFile({ type: 'chunk', id: path.join(root, target), preserveSignature: 'strict' }));
                 code = must(code, find, `import(import.meta.ROLLUP_FILE_URL_${refs.get(target)}+(${count}?\`?retry=\${${count}}\`:''))`);
             }
-            const keep = REAL_META[name] || [];
-            const held = keep.map((text, i) => { code = must(code, text, `__BL_REAL_META_${i}__`); return text; });
             // split-css.js 처럼 URL 을 가린 모듈이 있어 globalThis.URL 로 써요
             if (code.includes('import.meta.url')) code = code.split('import.meta.url').join(`new globalThis.URL(${JSON.stringify(`../${name}`)},import.meta.url).href`);
-            held.forEach((text, i) => { code = code.split(`__BL_REAL_META_${i}__`).join(text); });
             return { code, map: null };
         },
         // 시작 그래프(index.js 에서 정적 import 로만 닿는 모듈) — 아래 「작은 조각 합치기」가 늦게 받는 모듈을 시작 조각에 끼우지 못하게 쓰는 표
@@ -356,11 +327,6 @@ export async function buildBundle() {
     // 맨 위 await 모듈이 다른 모듈과 한 조각에 들면 그 모듈들까지 기다려요 — 혼자 있어야 해요
     const strays = chunks.filter(c => c.fileName === 'index.js').flatMap(c => Object.entries(c.modules)).filter(([id, m]) => m.renderedLength > 0 && !bootModules.has(id.replace(/^ /, ''))).map(([id]) => rel(id));
     if (strays.length) throw new Error(`늦게 받는 모듈이 시작 조각(dist/index.js)에 들었어요: ${strays.slice(0, 5).join(' · ')}`);
-    for (const name of ['src/live-models.js']) {   // word-tools.js 는 설정 창 정적 그래프 안이라 예전에도 창이 기다렸어요
-        const c = chunks.find(x => Object.keys(x.modules).some(k => rel(k) === name));
-        const others = c ? Object.entries(c.modules).filter(([k, v]) => rel(k) !== name && v.renderedLength > 0).map(([k]) => rel(k)) : [];
-        if (others.length) throw new Error(`맨 위 await 모듈 ${name} 이 다른 모듈과 묶였어요: ${others.slice(0, 5).join(' · ')}`);
-    }
     if (process.env.BL_BUNDLE_META) fs.writeFileSync(process.env.BL_BUNDLE_META, JSON.stringify(chunks.map(c => ({ file: `dist/${c.fileName}`, bytes: Buffer.byteLength(c.code), entry: c.facadeModuleId ? rel(c.facadeModuleId) : null, modules: Object.fromEntries(Object.entries(c.modules).map(([k, v]) => [rel(k.replace(/^ /, '')), v.renderedLength])), imports: c.imports, dynamicImports: c.dynamicImports }))));
     const sorted = chunks.map(c => `dist/${c.fileName}`).sort();
     const stamp = { source: sourceHash(), files: sorted };

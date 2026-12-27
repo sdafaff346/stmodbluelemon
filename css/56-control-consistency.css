@@ -9,17 +9,6 @@
    폰(손가락 화면)의 누르는 칸은 ::before 투명 상자 — 세로 44, 가로는 월드인포 항목 머리줄(숫자 칸이 2px 옆)에서는 32 까지만(옆 칸을 덮지 않게), 나머지는 44. */
 /* 1.0.0 도움말 하나로(10-31): 월드인포 칸 ? (.bl-wi-help) · TTS 대본 편집기 ? (.lvs-help-button.bl-help-btn)의 모양(선 원 · 포인트 색)은 걷고 76-help-button 의 H3 하나로 그려요.
    여기는 폰 누르는 칸(::before)과 숨김만 남겨요. */
-html body.salty .bl-wi-help::before { content:none; }
-@media (pointer: coarse) {
-  html body.salty :is(.bl-wi-help,.lvs-dialog.lv-editor button.lvs-button.lvs-help-button)::before {
-    content:''; position:absolute; left:50%; top:50%; right:auto; bottom:auto; width:max(100%,44px); height:max(100%,44px); transform:translate(-50%,-50%);   /* 51-integrations 의 inset:-8px 를 덮는다 */
-    background:none; border:0; box-shadow:none;
-  }
-  html body.salty #WorldInfo .world_entry .WIEnteryHeaderControls .bl-wi-help::before { width:max(100%,32px); }
-}
-html body.salty :is(.bl-wi-help,.lvs-dialog.lv-editor button.lvs-button.lvs-help-button)[hidden],
-html body.salty.salty-help-off .bl-wi-help { display:none!important; }
-html body.salty :is(.bl-wi-help,.lvs-help-button):focus-visible { outline:2px solid var(--salty-accent)!important; outline-offset:2px!important; }
 /* ---------- 실리태번 원본 ? (8.1.0 전수조사 · 페르소나 관리 옆 ? 가 옛 모양이던 것) ----------
    원본 index.html 의 fa-circle-question · note-link-span 32곳 + 연결 프로필(connection-manager) · 정규식 편집 창을 전부 테마의 선 원 ? (--salty-mi-help, 포인트 색)로 그린다.
    8.0.2 는 #WorldInfo h3 > a.notes-link 하나만 공용 목록에 :where 로 넣었는데, 페르소나 관리 제목 링크는 notes-link 클래스가 없고(<a href target>)
@@ -115,14 +104,8 @@ html body.salty :is(#extensions_settings, #extensions_settings2) a.notes-link:ha
 /* W 월드인포 항목 「포함 그룹」: 같은 항목의 칸 이름 ? (.bl-wi-help 1.25em · 0.2em)와 같은 규격 */
 html body.salty #WorldInfo .world_entry a.notes-link[href*="inclusion-group"] { font-size:inherit!important; margin:0 0 0 0.2em!important; }
 /* 1.0.0 도움말 하나로: 옆 칸 이름 ? 와 같은 H3 라 흐리게(.5) 하던 규칙은 걷었어요 */
-html body.salty #pt-panel .pt-page-fixed .pt-act-row .pt-qhelp-mark {
-  position:relative; display:block; width:15px; height:15px; min-width:15px; flex:none; border:0; border-radius:0; background:none;   /* 7.9.1: 옆 작업 단추 아이콘(FA 15px)과 같은 크기 · 같은 글자색 — 1em(11px) · 포인트 색 · 선 아이콘 설정일 때만 그려지던 것 */
-  font-size:0; line-height:1; color:inherit;
-}
-html body.salty #pt-panel .pt-page-fixed .pt-act-row .pt-qhelp-mark::before { content:"\f128"; display:block; font:900 15px/1 "Font Awesome 6 Free"; color:inherit; }
 /* 1.0.0 도움말 하나로: 「? 설명」 작업 단추의 표시도 선 원(\f059 · 선 아이콘 마스크) 대신 ? 글리프 하나 */
 /* 7.9.1 「? 설명」도 줄의 다른 작업 단추(번역본 · 제목)와 같은 면 · 1px 선 · 글자색 */
-html body.salty #pt-panel .pt-page-fixed .pt-act-row > .pt-qhelp.pt-act { background:var(--pt-bg-item) !important; color:var(--pt-text) !important; border:1px solid var(--pt-border) !important; }
 .salty-panel {
   --bl-settings-control: 34px;
   --bl-settings-chip: 32px;
@@ -251,45 +234,11 @@ html body .salty-panel.bl-editor .bl-settings-toprow .bl-settings-close {
 .salty-panel .bl-setting-locks .salty-row { flex-wrap:wrap; }
 
 /* 1.0.0 되살림: 설치 · 충돌 점검 (src/install-health.js · 테마 › 설치 점검) */
-/* 점검의 실행 버튼과 결과는 별도 행으로 유지한다. */
-.salty-panel .bl-install-health { display:grid; gap:16px; padding:16px; margin:16px 0; border:1px solid var(--salty-line); border-radius:12px; background:var(--salty-panel-card,var(--salty-surface)); min-width:0; }
-.salty-panel .bl-install-health > [data-health-result]:empty { display:none; } /* 7.8.2: 결과가 없을 때 빈 줄 + 간격 16 이 칸을 키웠다(사용자 사진 「박스가 왤케 큼」) */
-.salty-panel .bl-health-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
-.salty-panel .bl-health-head > div { flex:1 1 180px; min-width:0; }
-.salty-panel .bl-health-head h3 { margin:0 0 4px; font-size:calc(15 * var(--sp)); line-height:1.5; }
-.salty-panel .bl-health-head p,.salty-panel .bl-health-item p { margin:0; line-height:1.6; overflow-wrap:anywhere; }
-.salty-panel .bl-health-head p { color:var(--salty-muted); font-size:calc(12 * var(--sp)); }
-.salty-panel .bl-install-health .salty-btn { flex:none; width:auto; margin:0; white-space:normal; word-break:keep-all; }
+/* 점검의 실행 버튼과 결과는 별도 행으로 유지한다. */ /* 7.8.2: 결과가 없을 때 빈 줄 + 간격 16 이 칸을 키웠다(사용자 사진 「박스가 왤케 큼」) */
 .salty-panel [data-health-result] { display:grid; gap:12px; min-width:0; font-size:calc(13 * var(--sp)); }
-.salty-panel .bl-health-summary { display:grid; gap:4px; padding:12px 12px; border-radius:8px; background:var(--salty-fill-accent-10,var(--salty-accent-10)); border-left:3px solid var(--salty-accent); }
-.salty-panel .bl-health-summary strong { font-size:calc(14 * var(--sp)); line-height:1.5; }
-.salty-panel .bl-health-summary span { color:var(--salty-muted); line-height:1.6; }
-.salty-panel .bl-health-summary[data-state="attention"] { border-left-style:double; border-left-width:5px; }
-.salty-panel .bl-health-item { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:12px 0; border-bottom:1px solid var(--salty-line); }
-.salty-panel .bl-health-item p { flex:1 1 220px; }
-.salty-panel .bl-health-details { min-width:0; }
-/* 5.5.3 세로 중앙: summary 는 블록이라 min-height 가 남으면 글자가 위에 붙는다 → 남는 높이를 위아래 padding 으로 나눔 (1lh = 한 줄, 높이 그대로 · ▶ 표시 유지) */
-.salty-panel .bl-health-details summary { cursor:pointer; --bl-pad: max(12px, calc((44px - 1lh) / 2)); padding:calc(var(--bl-pad) + var(--bl-text-nudge, 0px)) 0 calc(var(--bl-pad) - var(--bl-text-nudge, 0px)); min-height:44px; color:var(--salty-muted); line-height:1.5; }
-.salty-panel .bl-health-details :is(p,li) { line-height:1.65; overflow-wrap:anywhere; }
-.salty-panel .bl-health-details ul { padding-left:20px; max-height:240px; overflow:auto; }
-.salty-panel .bl-health-versions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 0 12px; }
-.salty-panel .bl-health-versions > div { display:grid; gap:4px; padding:10px; background:var(--salty-fill-shade,var(--salty-shade)); border-radius:8px; min-width:0; }
-.salty-panel .bl-health-versions dt { font-size:calc(12 * var(--sp)); color:var(--salty-muted); }
-.salty-panel .bl-health-versions dd { margin:0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
-.salty-panel .bl-usage-mode { display:block; padding:12px; margin:0 0 16px; border:1px solid var(--salty-line); border-radius:10px; }
-.salty-panel .bl-usage-mode label { display:grid; gap:8px; font-weight:650; }
-.salty-panel .bl-usage-mode select { width:100%; min-width:0; min-height:44px; font:inherit; }
-.salty-panel .bl-usage-mode p { margin:0; color:var(--salty-muted); font-size:calc(12 * var(--sp)); line-height:1.6; }
-.salty-panel .bl-usage-mode button { margin:0; }
-.salty-panel .bl-usage-mode [role="status"]:empty { display:none; }
-
-.salty-panel .bl-prompt-source { margin:4px 0 16px; color:var(--salty-muted); font-size:calc(12 * var(--sp)); line-height:1.7; }
-.salty-panel .bl-prompt-source a { color:var(--salty-accent-ink, var(--salty-accent)); text-underline-offset:3px; } /* 8.1.x 흰 면 위 링크 글자도 잉크(포인트 그대로 4.43:1) */
+/* 5.5.3 세로 중앙: summary 는 블록이라 min-height 가 남으면 글자가 위에 붙는다 → 남는 높이를 위아래 padding 으로 나눔 (1lh = 한 줄, 높이 그대로 · ▶ 표시 유지) */ /* 8.1.x 흰 면 위 링크 글자도 잉크(포인트 그대로 4.43:1) */
 
 /* 5.5.3 세로 중앙: 줄 높이(1.7)보다 min-height 32px 가 커서 글자가 위에 붙던 것 → 남는 높이를 위아래로 나눔 (글자가 커서 남는 높이가 없으면 0 · 보정도 그 안에서만) */
-.salty-panel .bl-usage-mode summary { cursor:pointer; min-height:32px; line-height:1.7; font-size:calc(14 * var(--sp)); --bl-pad: max(0px, calc((32px - 1lh) / 2)); padding-top:calc(var(--bl-pad) + clamp(calc(0px - var(--bl-pad)), var(--bl-text-nudge, 0px), var(--bl-pad))); padding-bottom:calc(var(--bl-pad) - clamp(calc(0px - var(--bl-pad)), var(--bl-text-nudge, 0px), var(--bl-pad))); }
-.salty-panel .bl-usage-mode summary strong { font-weight:650; }
-.salty-panel .bl-usage-mode-body { display:grid; gap:12px; padding-top:16px; }
 
 /* 5.5.3 세로 중앙: 크롬은 글꼴 ascent · descent 를 정수 px 로 반올림하고 위쪽 반행간((줄 높이 - 두 값의 합) / 2)의 소수점을 버려 한 줄 글자가 0~1px 위로 뜬다.
    보정 = 버린 소수점 - k × 반올림 차이의 절반(ascent 가 올라가면 글자도 내려간다). 위 padding 에 더하고 아래에서 빼 상자 높이는 그대로.
@@ -300,13 +249,11 @@ html body .salty-panel.bl-editor .bl-settings-toprow .bl-settings-close {
 /* 7.7.6 확장만 모드: 글꼴 비율 변수(--bl-font-asc …)는 :root 가 아니라 테마 창 뿌리(.salty-panel 등 — apply.js 가 테마를 끈 상태에서 변수를 다는 곳)에만 있어,
    body 에서 계산한 보정이 무효(→ 0px)로 상속돼 설정 창 단추 글자가 0.5~1px 위에 떴다(리그 화면 사진 −1 ~ −2.3). 그 뿌리에서 한 번 더 선언해 그 자리 변수로 계산 */
 @supports (width: mod(3px, 2px)) and (width: round(1.5px, 1px)) and (width: 1lh) {
-  html body, .salty-panel, .bl-capture-dialog, .bl-tool-dialog, .bl-credits-dialog { --bl-text-nudge: round(calc(mod(calc((1lh - round(calc(var(--bl-font-asc) * 1em), 1px) - round(calc(var(--bl-font-desc) * 1em), 1px)) / 2), 1px) - (round(calc(var(--bl-font-asc) * 1em), 1px) - var(--bl-font-asc) * 1em - round(calc(var(--bl-font-desc) * 1em), 1px) + var(--bl-font-desc) * 1em) * var(--bl-ink-k) / 2), 0.015625px);
+  html body, .salty-panel, .bl-tool-dialog, .bl-credits-dialog { --bl-text-nudge: round(calc(mod(calc((1lh - round(calc(var(--bl-font-asc) * 1em), 1px) - round(calc(var(--bl-font-desc) * 1em), 1px)) / 2), 1px) - (round(calc(var(--bl-font-asc) * 1em), 1px) - var(--bl-font-asc) * 1em - round(calc(var(--bl-font-desc) * 1em), 1px) + var(--bl-font-desc) * 1em) * var(--bl-ink-k) / 2), 0.015625px);
     --bl-text-nudge-frac: round(mod(calc((1lh - round(calc(var(--bl-font-asc) * 1em), 1px) - round(calc(var(--bl-font-desc) * 1em), 1px)) / 2), 1px), 0.015625px); }
 }
 /* 공통 조작부의 모양. 색 견본/스위치/사진에 사용자가 고른 모양은 별개다. */
-html body.salty :is(dialog.popup, .bl-settings-dialog, .bl-capture-dialog, .bl-tool-dialog,
-  .bl-translator-dialog, .bl-assets-dialog, .bl-ctsi-dialog, .bl-direction-dialog,
-  .bl-rewrite-dialog, .bl-notes-dialog, .bl-credits-dialog) {
+html body.salty :is(dialog.popup, .bl-settings-dialog, .bl-tool-dialog, .bl-credits-dialog) {
   border-radius:var(--bl-r-lg);
 }
 html body.salty :is(.salty-panel, .popup-content) :is(.salty-btn, .menu_button, .text_pole):where(:not(input[type="color"])) {
@@ -334,15 +281,15 @@ html body.salty toolcool-color-picker {
 /* 5.6.4 ↺ · × · ‹ › 글자 단추를 선 그림으로: 이 글자들은 기기의 대체 글꼴(윈도 Cambria Math · Noto, 폰은 또 다른 글꼴)에서 와서
    상자 안에서 1.8~3px 아래로 처졌다(기본 글꼴의 ‹ › 도 1.75px). 글자는 그대로 두고(읽기 프로그램 · 상자 크기 그대로) 채움만 투명하게,
    같은 색(currentColor) 마스크 그림을 칸 한가운데에 놓는다 — 그림의 잉크 상자가 viewBox 가운데라 글꼴과 상관없이 가운데 */
-:is(html body .bl-editor .bl-setting-reset, :is(.salty-panel, .bl-ft-dialog) .bl-view-resize > button:not(.bl-view-toggle), .salty-panel .bl-settings-close,
+:is(html body .bl-editor .bl-setting-reset, :is(.salty-panel) .bl-view-resize > button:not(.bl-view-toggle), .salty-panel .bl-settings-close,
   .salty-panel .bl-editor-directory-head > [data-act="editor-catalog-close"], .salty-panel .bl-search-field > [data-settings-clear],
-  .bl-credits-dialog > header > button, .pt-help-dialog > header > button, body.salty .salty-panel .bl-preview-samples > button) {
+  .bl-credits-dialog > header > button, body.salty .salty-panel .bl-preview-samples > button) {
   position:relative;
   -webkit-text-fill-color:transparent;
 }
-:is(html body .bl-editor .bl-setting-reset, :is(.salty-panel, .bl-ft-dialog) .bl-view-resize > button:not(.bl-view-toggle), .salty-panel .bl-settings-close,
+:is(html body .bl-editor .bl-setting-reset, :is(.salty-panel) .bl-view-resize > button:not(.bl-view-toggle), .salty-panel .bl-settings-close,
   .salty-panel .bl-editor-directory-head > [data-act="editor-catalog-close"], .salty-panel .bl-search-field > [data-settings-clear],
-  .bl-credits-dialog > header > button, .pt-help-dialog > header > button, body.salty .salty-panel .bl-preview-samples > button)::before {
+  .bl-credits-dialog > header > button, body.salty .salty-panel .bl-preview-samples > button)::before {
   content:'';
   position:absolute;
   inset:0;
@@ -355,17 +302,17 @@ html body.salty toolcool-color-picker {
   pointer-events:none;
 }
 /* ↺ 기본값으로 · 미리보기 기본 높이 */
-:is(html body .bl-editor .bl-setting-reset, :is(.salty-panel, .bl-ft-dialog) .bl-view-resize > button:not(.bl-view-toggle)) {
+:is(html body .bl-editor .bl-setting-reset, :is(.salty-panel) .bl-view-resize > button:not(.bl-view-toggle)) {
   --bl-glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.4 5H10A6.2 6.2 0 1 1 5.62 6.82M10.9 2.5 8.4 5l2.5 2.5'/%3E%3C/svg%3E");
 }
-:is(.salty-panel, .bl-ft-dialog) .bl-view-resize > button:not(.bl-view-toggle) { --bl-glyph-size:16px; } /* 7.9.1: 14 → 16 — 옆 돋보기(FA 12.5)와 같은 규격(마스크 16) */
+:is(.salty-panel) .bl-view-resize > button:not(.bl-view-toggle) { --bl-glyph-size:16px; } /* 7.9.1: 14 → 16 — 옆 돋보기(FA 12.5)와 같은 규격(마스크 16) */
 /* × 닫기 · 지우기 — 7.7.9 도구 줄 아이콘은 잉크 크기 하나(≈12.5 CSS px: FA 12.2px · 마스크 상자 16px). 닫기 ×만 16px 잉크로 커서(상자 20) 눈에 띄어 같은 크기로(머티리얼 · 애플 지침 모두 도구 줄 아이콘 한 규격, 닫기도 예외 아님). 검색 지우기는 입력칸 안이라 18 상자(≈14) 유지. 공용: design-system/components/icon-button.css */
-:is(.salty-panel .bl-settings-close, .salty-panel .bl-editor-directory-head > [data-act="editor-catalog-close"], .salty-panel .bl-search-field > [data-settings-clear], .bl-credits-dialog > header > button, .pt-help-dialog > header > button) {
+:is(.salty-panel .bl-settings-close, .salty-panel .bl-editor-directory-head > [data-act="editor-catalog-close"], .salty-panel .bl-search-field > [data-settings-clear], .bl-credits-dialog > header > button) {
   --bl-glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M3 3l14 14M17 3 3 17'/%3E%3C/svg%3E");
 }
 .salty-panel .bl-settings-close, .salty-panel .bl-editor-directory-head > [data-act="editor-catalog-close"] { --bl-glyph-size:16px; }
 .salty-panel .bl-search-field > [data-settings-clear] { --bl-glyph-size:18px; }
-.bl-credits-dialog > header > button, .pt-help-dialog > header > button { --bl-glyph-size:14px; } /* 한글화 패널 사용방법 창 × 도 출처 창과 같은 규칙(26px system-ui) */
+.bl-credits-dialog > header > button { --bl-glyph-size:14px; } /* 한글화 패널 사용방법 창 × 도 출처 창과 같은 규칙(26px system-ui) */
 /* ‹ › 미리보기 표본 넘기기 */
 body.salty .salty-panel .bl-preview-samples > button {
   --bl-glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.5 5 7.5 10l5 5'/%3E%3C/svg%3E");
@@ -390,26 +337,22 @@ html body.salty #WorldInfo .bl-wi-actions > summary::before {
 }
 /* 7.9.1 한글화 패널 선택 줄(전체 선택 체크 · 「N개 · 토큰」 칩 · 검색) — 검색 아래 줄과 붙고 체크 · 개수 칩 여백이 어긋나던 것:
    검색칸이 줄 높이를 꽉 채워 바로 밑 구분선에 붙었다 → 아래 안쪽 여백 8. 체크 ↔ 칩 간격이 바깥 여백(3) + 간격(8) = 11 로 칩 ↔ 검색(8)과 달랐다 → 체크 오른쪽 · 위아래 바깥 여백 0, 간격 8 하나.
-   체크 왼쪽 선은 아래 목록 행의 체크와 같은 선(행 테두리 1 + 머리 안쪽 여백 10 = 11, 그다음 체크 왼쪽 바깥 여백은 목록 체크와 같은 값) */
-html body.salty:not(#bl-pt-a):not(#bl-pt-b) #pt-panel .pt-page-fixed .pt-select-row { padding: 0 0 8px !important; margin-bottom: 8px !important; gap: 8px !important; align-items: center !important; }   /* 줄 묶음 규칙(padding 0 !important, id 둘)보다 무겁게 */
-html body.salty:not(#bl-pt-a):not(#bl-pt-b) #pt-panel .pt-page-fixed .pt-select-row:has(> .pt-checkbox) { padding-left: 12px !important; }
-html body.salty #pt-panel .pt-page-fixed .pt-select-row > .pt-checkbox { margin-top: 0 !important; margin-right: 0 !important; margin-bottom: 0 !important; flex: none; }   /* 왼쪽 바깥 여백은 목록 행 체크와 같은 규칙을 그대로 받는다(창 4 · 서랍 10) */
+   체크 왼쪽 선은 아래 목록 행의 체크와 같은 선(행 테두리 1 + 머리 안쪽 여백 10 = 11, 그다음 체크 왼쪽 바깥 여백은 목록 체크와 같은 값) */   /* 줄 묶음 규칙(padding 0 !important, id 둘)보다 무겁게 */   /* 왼쪽 바깥 여백은 목록 행 체크와 같은 규칙을 그대로 받는다(창 4 · 서랍 10) */
 
 /* ---------- 1.0.0 도움말 하나로(10-31 사용자 승인 「실리태번 원래 ? · ⓘ 도 테마가 덮어 H3 하나로」) ----------
    실리태번이 그리는 맨 아이콘 ? · ⓘ (i · span · div · small 에 fa-circle-question · fa-question-circle · fa-circle-info · fa-info-circle)를 테마가 꾸미는 서랍 · 창 안에서
    H3 와 같은 면 원으로: 옆 글자의 1.3em 원 · --bl-control 면 · 선 없음 · 글리프 0.75em ? (원본 ⓘ 도 칸 설명 말풍선이라 같은 뜻 — 10-31 조정 「같은 뜻이면 ? 하나로」) · 보조 글자색 · 흐림(opacity50p) 없음 · 앞 글자와 0.35em.
    아이콘 자신이 글리프라 글자 크기를 0.75em 으로 줄이고 상자는 1.3em ÷ 0.75 로 되돌려요. 단추 · 링크 안 아이콘(그 단추의 그림)은 건드리지 않아요. 링크 ? (a.notes-link)는 위 목록이 맡아요. */
-html body.salty :is(#WorldInfo, #left-nav-panel, #rm_api_block, #user-settings-block, #AdvancedFormatting, #rm_extensions_block, #PersonaManagement, #right-nav-panel, #character_popup, .regex_editor) :is(i, span, div, small):is(.fa-circle-question, .fa-question-circle, .fa-circle-info, .fa-info-circle):not(:is(a, button, .menu_button, .menu_button_icon, .bl-wi-help) *):not(.menu_button) {
+html body.salty :is(#WorldInfo, #left-nav-panel, #rm_api_block, #user-settings-block, #AdvancedFormatting, #rm_extensions_block, #PersonaManagement, #right-nav-panel, #character_popup, .regex_editor) :is(i, span, div, small):is(.fa-circle-question, .fa-question-circle, .fa-circle-info, .fa-info-circle):not(:is(a, button, .menu_button, .menu_button_icon) *):not(.menu_button) {
   box-sizing:border-box!important; display:inline-flex!important; align-items:center!important; justify-content:center!important; flex:0 0 auto!important;
   font-size:inherit!important; line-height:1!important; width:var(--bl-help-d)!important; height:var(--bl-help-d)!important; min-width:var(--bl-help-d)!important; min-height:var(--bl-help-d)!important;
   margin:0 0 0 var(--bl-help-gap)!important; padding:0!important; border:0!important; border-radius:50%!important; align-self:center!important;
   background:var(--bl-control)!important; color:var(--salty-muted)!important; opacity:1!important; box-shadow:none!important; vertical-align:middle!important; transform:translateY(var(--bl-help-y));
   -webkit-mask:none!important; mask:none!important;
 }
-html body.salty :is(#WorldInfo, #left-nav-panel, #rm_api_block, #user-settings-block, #AdvancedFormatting, #rm_extensions_block, #PersonaManagement, #right-nav-panel, #character_popup, .regex_editor) :is(i, span, div, small):is(.fa-circle-question, .fa-question-circle):not(:is(a, button, .menu_button, .menu_button_icon, .bl-wi-help) *):not(.menu_button)::before { content:""!important; display:block!important; width:var(--bl-help-glyph)!important; height:var(--bl-help-glyph)!important; font:0/0 a!important; background:currentColor!important; -webkit-mask:var(--bl-help-mask) center/contain no-repeat!important; mask:var(--bl-help-mask) center/contain no-repeat!important; }
-html body.salty :is(#WorldInfo, #left-nav-panel, #rm_api_block, #user-settings-block, #AdvancedFormatting, #rm_extensions_block, #PersonaManagement, #right-nav-panel, #character_popup, .regex_editor) :is(i, span, div, small):is(.fa-circle-info, .fa-info-circle):not(:is(a, button, .menu_button, .menu_button_icon, .bl-wi-help) *):not(.menu_button)::before { content:""!important; display:block!important; width:var(--bl-help-glyph)!important; height:var(--bl-help-glyph)!important; font:0/0 a!important; background:currentColor!important; -webkit-mask:var(--bl-help-mask) center/contain no-repeat!important; mask:var(--bl-help-mask) center/contain no-repeat!important; }
-/* 같은 자리에 둘이 붙은 곳(월드 인포 「포함 그룹」 ? ? · 「우선」 ? ⓘ)은 테마 ? 하나만 — src/wi-help.js 가 옆 원본 ? · ⓘ 에 bl-wi-dup 를 붙여요(「설명 ? 단추」를 끄면 원본이 다시 보여요) */
-html body.salty:not(.salty-help-off):not(#bl-h1):not(#bl-h2) .bl-wi-dup.bl-wi-dup { display:none!important; }   /* 원본 ? 덮개(ID 둘 특이도)의 display:inline-flex 를 이기게 */
+html body.salty :is(#WorldInfo, #left-nav-panel, #rm_api_block, #user-settings-block, #AdvancedFormatting, #rm_extensions_block, #PersonaManagement, #right-nav-panel, #character_popup, .regex_editor) :is(i, span, div, small):is(.fa-circle-question, .fa-question-circle):not(:is(a, button, .menu_button, .menu_button_icon) *):not(.menu_button)::before { content:""!important; display:block!important; width:var(--bl-help-glyph)!important; height:var(--bl-help-glyph)!important; font:0/0 a!important; background:currentColor!important; -webkit-mask:var(--bl-help-mask) center/contain no-repeat!important; mask:var(--bl-help-mask) center/contain no-repeat!important; }
+html body.salty :is(#WorldInfo, #left-nav-panel, #rm_api_block, #user-settings-block, #AdvancedFormatting, #rm_extensions_block, #PersonaManagement, #right-nav-panel, #character_popup, .regex_editor) :is(i, span, div, small):is(.fa-circle-info, .fa-info-circle):not(:is(a, button, .menu_button, .menu_button_icon) *):not(.menu_button)::before { content:""!important; display:block!important; width:var(--bl-help-glyph)!important; height:var(--bl-help-glyph)!important; font:0/0 a!important; background:currentColor!important; -webkit-mask:var(--bl-help-mask) center/contain no-repeat!important; mask:var(--bl-help-mask) center/contain no-repeat!important; }
+/* 같은 자리에 둘이 붙은 곳(월드 인포 「포함 그룹」 ? ? · 「우선」 ? ⓘ)은 테마 ? 하나만 — src/wi-help.js 가 옆 원본 ? · ⓘ 에 bl-wi-dup 를 붙여요(「설명 ? 단추」를 끄면 원본이 다시 보여요) */   /* 원본 ? 덮개(ID 둘 특이도)의 display:inline-flex 를 이기게 */
 
 /* ---------- 1.0.0 도움말 ? 한 규격(10-31 사용자 확대 사진 — 「원이 글자보다 커요 · 위로 떠요 · 제목에서 멀어요 · 원 안 ? 가 가운데가 아니에요」) ----------
    모든 ? (테마 · 애드온 · 빠른 설정 · 실리태번 원본)이 이 값 하나를 써요: 원 지름 --bl-help-d(옆 글자의 1.1em) · 제목 글자 끝에서 --bl-help-gap ·
@@ -433,45 +376,32 @@ html body.salty #WorldInfo :is(small, label) > .fa-comments::before { font-size:
    부모의 gap 은 그대로 두고(다른 칸 간격이 바뀌지 않게) ? 쪽 margin 에서 그만큼 빼요. 자리마다 잰 값(help-shape 「제목과 간격」 ±1px 가 지켜요). */
 html body .salty-panel.bl-editor .bl-editor-group-head:has(> .bl-help-btn) { column-gap:0!important; display:block; }   /* 1.0.1 도움말 원 세로 맞춤: ? 가 든 묶음 제목은 flex 가 아니라 글 줄 — flex 가운데는 줄 상자 가운데인데, 글자는 크로미움이 반행간을 정수 px 로 내림해 위로 붙어(16px · 줄 1.4 → 0.7px) 원이 0.7~1.2px 처졌어요. 글 줄이면 원도 글자와 같은 기준선에서 재요(아래 --bl-help-y-line) */
 /* 월드 인포 칸 이름(flex · gap 8): ? · 💬 · ⓘ 가 든 칸은 gap 8 로 고정하고 ? 는 그만큼 당겨요. 체크 줄은 글자 칸이 늘어나 ? 가 끝으로 밀리던 것 → 글자 칸은 글자만큼 */
-html body.salty #WorldInfo :is(.world_entry_edit, .world_entry, #wiCheckboxes, #wiSliders) :is(small, label, .inline-drawer-toggle):has(> :is(.bl-wi-help, .fa-comments, .fa-circle-info, .fa-info-circle)) { column-gap:8px!important; }
-html body.salty:not(#bl-h1):not(#bl-h2) #WorldInfo :is(.world_entry_edit, .world_entry, #wiCheckboxes, #wiSliders) :is(small, label, .inline-drawer-toggle) > :is(.bl-wi-help, .fa-comments, .fa-circle-info, .fa-info-circle) { margin-left:calc(var(--bl-help-gap) - 8px)!important; }
-html body.salty #WorldInfo :is(.world_entry_edit, .world_entry, #wiCheckboxes) :is(label, .inline-drawer-toggle) > :is(span, small, strong, b):not(.bl-wi-help):has(~ .bl-wi-help) { flex:0 1 auto!important; }   /* :has 는 고를 칸에(has-invalidation-scope) */
-html body.salty:not(#bl-h1):not(#bl-h2) #WorldInfo :is(.world_entry_edit, .world_entry, #wiCheckboxes) :is(label, .inline-drawer-toggle) > .bl-wi-help:not(:has(~ .bl-wi-help)) { margin-right:auto!important; }
-html body.salty:not(#bl-h1):not(#bl-h2) #WorldInfo .world_entry_form_control > .bl-wi-help { margin-left:calc(var(--bl-help-gap) - 2px)!important; }
+html body.salty #WorldInfo :is(.world_entry_edit, .world_entry, #wiCheckboxes, #wiSliders) :is(small, label, .inline-drawer-toggle):has(> :is( .fa-comments, .fa-circle-info, .fa-info-circle)) { column-gap:8px!important; }
+html body.salty:not(#bl-h1):not(#bl-h2) #WorldInfo :is(.world_entry_edit, .world_entry, #wiCheckboxes, #wiSliders) :is(small, label, .inline-drawer-toggle) > :is( .fa-comments, .fa-circle-info, .fa-info-circle) { margin-left:calc(var(--bl-help-gap) - 8px)!important; }   /* :has 는 고를 칸에(has-invalidation-scope) */
 /* 1.5.2 월드인포 칸 ? 의 세로: 공용 올림값(--bl-help-y −0.085em — 줄 높이가 큰 제목 줄에서 글자가 위로 붙는 몫)은 여기서 넘쳤어요. 월드인포의 칸 이름은 줄 높이가 낮은 작은 글자라 글자가 줄 가운데에 거의 그대로 있어서,
    ? 만 1.05 ~ 1.33px 위에 떴어요(디자인 관문 가운데 검사 · 열두 곳 넘게 같은 값). 올림을 걷어 줄 가운데에 둬요 */
-html body.salty:not(#bl-h1):not(#bl-h2) #WorldInfo .bl-wi-help { --bl-help-y: 0em; }
 /* 1.1.5 (11-12 폰 사진 「삽입 방스?」「이름 포힘?」): 전역 설정 체크 줄 이름 · 「삽입 방식」 이름은 flex 가 아니라 글 줄이라 위 column-gap 8 이 안 생겨요 — 거기서 8 을 빼면 ? 가 -2.6px 로 마지막 글자를 덮었어요(한국어는 뒤 공백도 없음). 글 줄 칸은 간격 그대로 */
-html body.salty:not(#bl-h1):not(#bl-h2) #WorldInfo :is(#wiCheckboxes label.checkbox_label > small, #wiSliders > .flex-container:where([data-bl-row~="wics"]):is(#bl-s, *) > small) > .bl-wi-help { margin-left:var(--bl-help-gap)!important; }
 /* 1.7.4 월드인포 칸 ? 를 칸 이름과 같은 글 줄에(1.7.3 게시 뒤 help-shape 새 실패 — 「모든 채팅에 켤 월드인포」 · 「주 키워드」 · 「재귀 안 됨」 ? 가 1.0 ~ 1.1px 처짐):
    칸 이름이 flex 면 ? 는 줄 상자 가운데에 서는데 글자는 화면의 소수 px 자리마다 따로 맞춰 그려져(설정창 묶음 제목 1.1.1 과 같은 일) 같은 모양 칸도 자리만 바뀌면 0.1 ↔ 1.1px 로 갈렸어요
    (위 1.5.2 올림 걷기는 그 가운데 한쪽 값으로 맞춘 것). 칸 이름을 글 줄로 두고 ? 를 글자와 같은 기준선에서 세우면(--bl-help-y-line · 설정창 묶음 제목과 같은 식)
    자리와 상관없이 0 ~ 0.21px(사용자 글꼴 · 폰 384 · 전역 설정 + 항목 37곳 · 칸 배치 둘). 이름 글 상자는 inline-block — 실리태번 원본 줄바꿈 공백이 ? 앞 빈칸으로 남지 않게.
-   체크 줄 넷은 ? 를 이름 글 상자 안에 넣어요(src/wi-help-data.js 'append' — 체크 칸 자리 · 체크 줄 flex 는 그대로). 「지속 · 재사용 대기 · 지연」 뒤 💬 는 글 줄의 공백(≈ 0.18em) 뒤라 5px 만 더해 예전 칸 간격 8 에 맞춰요 */
-html body.salty:not(#bl-h1):not(#bl-h2):not(#bl-h3) #WorldInfo small:has(> .bl-wi-help) { display:block!important; text-align:start!important; }
-html body.salty:not(#bl-h1):not(#bl-h2):not(#bl-h3) #WorldInfo .range-block-title > small:has(> .bl-wi-help) { display:inline-block!important; }
-html body.salty:not(#bl-h1):not(#bl-h2):not(#bl-h3) #WorldInfo :is(small, label.checkbox > span) > span:has(+ .bl-wi-help) { display:inline-block!important; }
-html body.salty:not(#bl-h1):not(#bl-h2):not(#bl-h3) #WorldInfo :is(small, label.checkbox > span) > .bl-wi-help { --bl-help-y: 0em; top:var(--bl-help-y-line)!important; margin-left:var(--bl-help-gap)!important; }
-html body.salty:not(#bl-h1):not(#bl-h2):not(#bl-h3) #WorldInfo small > .bl-wi-help.bl-wi-help ~ :is(.fa-comments, .fa-solid) { margin-left:5px!important; }   /* 1.7.4 통합: 주어 아닌 :has 를 걷은 같은 뜻 · 같은 우선순위(클래스 두 번) — has-guard 기준 93 */
+   체크 줄 넷은 ? 를 이름 글 상자 안에 넣어요(src/wi-help-data.js 'append' — 체크 칸 자리 · 체크 줄 flex 는 그대로). 「지속 · 재사용 대기 · 지연」 뒤 💬 는 글 줄의 공백(≈ 0.18em) 뒤라 5px 만 더해 예전 칸 간격 8 에 맞춰요 */   /* 1.7.4 통합: 주어 아닌 :has 를 걷은 같은 뜻 · 같은 우선순위(클래스 두 번) — has-guard 기준 93 */
 /* 실리태번 서랍의 맨 아이콘 ? · ⓘ: 부모 flex gap 만큼 */
 html body.salty:not(#bl-h1):not(#bl-h2) #left-nav-panel .flex-container > :is(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle) { margin-left:calc(var(--bl-help-gap) - 10px)!important; }
 html body.salty:not(#bl-h1):not(#bl-h2) #user-settings-block small > :is(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle) { margin-left:calc(var(--bl-help-gap) - 4px)!important; }
 html body.salty:not(#bl-h1):not(#bl-h2) #AdvancedFormatting summary > :is(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle) { margin-left:calc(var(--bl-help-gap) - 8px)!important; }
 html body.salty:not(#bl-h1):not(#bl-h2) :is(#AdvancedFormatting, #user-settings-block, #left-nav-panel) label.checkbox_label > :is(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle, a.notes-link) { margin-left:calc(var(--bl-help-gap) - 12px)!important; }
 /* 글 줄(block) 안: 앞 공백 글자(≈0.17em) 만큼 */
-html body.salty:not(#bl-h1):not(#bl-h2):not(#bl-h3) .blzi :is(h2, h3, h4) > .blzi-help { margin-left:calc(var(--bl-help-gap) - 0.17em)!important; }
 html body.salty:not(#bl-h1):not(#bl-h2) #AdvancedFormatting small > :is(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle) { margin-left:calc(var(--bl-help-gap) - 0.17em)!important; }
 /* 원본 링크 ? 의 제목(T) 줄 gap 도 같은 값, 라벨 옆(L)은 앞 공백만큼 */
 html body.salty:not(#bl-h1):not(#bl-h2) :is(#WorldInfo > .flex-container > h3, #PersonaManagement h3, #user-settings-block h3:has(> a.notes-link), #AdvancedFormatting h3:has(> a.notes-link), h3:has(> a.notes-link[href*="connection-profiles"]), #character_popup h4:has(> a.notes-link), :is(#extensions_settings, #extensions_settings2) b:has(> a.notes-link)) { column-gap:0!important; }
 html body.salty:not(#bl-h1):not(#bl-h2) :is(#WorldInfo > .flex-container > h3, #PersonaManagement h3, #user-settings-block h3, #AdvancedFormatting h3, h3:has(> a.notes-link[href*="connection-profiles"]), #character_popup h4, :is(#extensions_settings, #extensions_settings2) b) > a.notes-link { margin-left:var(--bl-help-gap)!important; }   /* 제목(T) 옆: ? 글자 크기 기준 간격 */
 html body.salty:not(#bl-h1):not(#bl-h2) :is(#AdvancedFormatting, #rm_api_block, #left-nav-panel) :is(h4, h5) > a.notes-link { margin-left:calc(var(--bl-help-gap) - 0.17em)!important; }
 html body.salty:not(#bl-h1):not(#bl-h2) :is(#rm_api_block h4, #AdvancedFormatting h4.range-block-title) > a.notes-link { margin-left:calc(var(--bl-help-gap) - 0.18em)!important; }   /* 제목 글자 칸 끝의 공백(≈0.18em)만큼 */
-html body.salty:not(#bl-h1):not(#bl-h2) #WorldInfo small:has(> span[data-i18n="Global World Info/Lorebook activation settings"], > span[data-i18n="Active World(s) for all chats"]) > .bl-wi-help { margin-left:calc(var(--bl-help-gap) - 0.18em)!important; }
 /* 1.0.1 페르소나 「임시 페르소나 사용 중 ⓘ」(실리태번이 임시일 때만 그리는 안내 줄 div.flex-container.alignItemsBaseline): flex gap 5 가 ⓘ 간격에 더해져 5px 멀었어요 → 글 줄로 바꿔 간격은 ⓘ margin 하나, 세로는 글 줄 식 하나(--bl-help-y-line) */
 html body.salty #PersonaManagement #persona_connections_info_block > .flex-container:has(> :is(.fa-circle-info, .fa-info-circle)) { display:block!important; }
 html body.salty #PersonaManagement #persona_connections_info_block > .flex-container > :is(.fa-circle-info, .fa-info-circle) { --bl-help-y: 0em; position:relative; top: var(--bl-help-y-line); font-family:inherit!important; }   /* FA 글꼴의 ex · cap 이 아니라 안내 글자 글꼴로 풀리게(글리프는 ::before 마스크) */
-/* 데우스 빠른 설정 머리줄: 제목 · 판 알약 다음 ? 는 머리줄 칸 간격(8, 철칙 7)만 — ? 의 제목 간격 margin 은 빼요 */
-html body.salty:not(#bl-h1):not(#bl-h2):not(#bl-h3) #bl-deus-popover .dq-head > .dq-help-button { margin-left:0!important; transform:none!important; }   /* 알약과 같은 칸 가운데 */
+/* 데우스 빠른 설정 머리줄: 제목 · 판 알약 다음 ? 는 머리줄 칸 간격(8, 철칙 7)만 — ? 의 제목 간격 margin 은 빼요 */   /* 알약과 같은 칸 가운데 */
 /* ---------- 1.0.0 ? 세로 자리(자리별 --bl-help-y) — 원 잉크 가운데 = 그 줄 글꼴의 한글 잉크 띠 가운데(±0.5px, help-shape 사진 재기 · 규칙 33) ----------
    기본(html)은 글 줄 · 월드 인포 칸처럼 「줄 가운데 + 조금 위」. 줄 높이 · 글자 크기가 다른 자리만 따로(4배 사진으로 잰 값을 em 으로).
    1.0.1: 테마가 만든 글 줄 제목(설정창 묶음 제목 · 낱말 가림 · 성능 보조 · 북마크 설정 · ZIP 설치)은 자리별 상수 대신 식 하나(--bl-help-y-line, 위). */
@@ -480,11 +410,7 @@ html body .salty-panel.bl-editor :is(.bl-editor-group-head, .bl-help-head):has(>
 html body.salty :is(#WorldInfo > .flex-container > h3, #PersonaManagement h3, #user-settings-block h3, #AdvancedFormatting h3, h3:has(> a.notes-link[href*="connection-profiles"]), #character_popup h4, :is(#extensions_settings, #extensions_settings2) b, label[for="openai_reasoning_effort"]) > :is(a.notes-link, a.fa-circle-question) { --bl-help-y: 0em; }   /* 실리태번 제목(T) 옆 */
 html body.salty #left-nav-panel :is(.flex-container, label) > :is(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle) { --bl-help-y: 0em; }
 html body.salty #AdvancedFormatting small > :is(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle) { --bl-help-y: -0.14em; }   /* 글 줄(block) 속 작은 글자 */
-html body.salty #AdvancedFormatting summary > :is(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle) { --bl-help-y: 0em; }   /* 1.7.8 접힘 머리(summary · flex 가운데 · 글자 굵게): 공용 올림(−0.085em)이 넘쳐 「스토리 문자열 시퀀스 ?」 의 ? 가 글자보다 1.25px 위였어요(디자인 관문 · 묵은 줄) → 줄 가운데 그대로 */
-html body.salty :is(.bl-tool-label > b > .bl-word-help, .cg-page-title > .bl-help-btn, .blzi :is(h2, h3, h4) > .blzi-help) { --bl-help-y: 0em; top: var(--bl-help-y-line); }   /* 글 줄(block) 제목 옆: 낱말 가림 「치환 규칙」 · 성능 보조 「별 두 개 메뉴」 · 북마크 설정 머리 · ZIP 설치 제목 */
+html body.salty #AdvancedFormatting summary > :is(.fa-circle-info, .fa-info-circle, .fa-circle-question, .fa-question-circle) { --bl-help-y: 0em; }   /* 1.7.8 접힘 머리(summary · flex 가운데 · 글자 굵게): 공용 올림(−0.085em)이 넘쳐 「스토리 문자열 시퀀스 ?」 의 ? 가 글자보다 1.25px 위였어요(디자인 관문 · 묵은 줄) → 줄 가운데 그대로 */   /* 글 줄(block) 제목 옆: 낱말 가림 「치환 규칙」 · 성능 보조 「별 두 개 메뉴」 · 북마크 설정 머리 · ZIP 설치 제목 */
 /* ZIP 설치 머리 「📦 ZIP으로 간편 설치 ?」: 맨 앞 그림 아이콘(FA 글리프)도 같은 글 줄 식으로 — 기준선에 그대로 서면 글리프 잉크가 한글 잉크보다 0.8px 아래라 제목 전체가 처져 보였어요.
-   아이콘 상자를 1em 가운데 맞춤 상자로 두고(글리프 em 상자 = 상자) 원과 같은 middle + top. 상자 글꼴은 제목을 따라 ex · cap 이 제목 글꼴로 풀리고, 글리프는 ::before 가 FA 글꼴로 그려요 */
-html body.salty .blzi :is(h2, h3, h4) > i:first-child { display:inline-flex!important; align-items:center; justify-content:center; height:1em; line-height:1; vertical-align:middle; position:relative; top:calc(var(--bl-help-y-line) - 0.05em); font-family:inherit!important; }
-html body.salty .blzi :is(h2, h3, h4) > i:first-child::before { font-family:var(--fa-style-family, "Font Awesome 6 Free"); line-height:1; }
-html body.salty #WorldInfo :is(small.flex-container, .inline-drawer-toggle) > .bl-wi-help { --bl-help-y: 0em; }   /* 월드 인포 「지속 · 재사용 대기 · 지연」 줄 · 「추가로 찾을 곳」 펼침 머리 */
+   아이콘 상자를 1em 가운데 맞춤 상자로 두고(글리프 em 상자 = 상자) 원과 같은 middle + top. 상자 글꼴은 제목을 따라 ex · cap 이 제목 글꼴로 풀리고, 글리프는 ::before 가 FA 글꼴로 그려요 */   /* 월드 인포 「지속 · 재사용 대기 · 지연」 줄 · 「추가로 찾을 곳」 펼침 머리 */
 html body.salty :is(#rm_api_block h4, #AdvancedFormatting h4.standoutHeader:not(.range-block-title)) > a.notes-link { --bl-help-y: -0.125em; }   /* 실리태번 작은 제목(h4) 옆 */

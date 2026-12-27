@@ -15,7 +15,7 @@
    ========================================================= */
 'use strict';
 const lib = require('./css-lib.cjs');
-const { isDemSlotNode, isDemSlotRule } = require('./css-dem-slots.cjs');
+const isDemSlotNode = () => false, isDemSlotRule = () => false;
 
 // 검사 기준 두 기기(규칙 24): 폰 384 · PC 1280. 높이는 판정하지 않는다
 const PROFILES = [

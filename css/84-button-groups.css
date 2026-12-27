@@ -61,20 +61,13 @@ html:not(#bl-groups-off) body.salty :is(.bl-check-grid, .llmt-settings .llmt-che
 html:not(#bl-groups-off) body.salty :is(.bl-check-grid, .llmt-settings .llmt-checks--grid):not([data-bl-cols="1"]) > label > span { white-space: nowrap; overflow: visible; }
 html:not(#bl-groups-off) body.salty :is(.bl-check-grid, .llmt-settings .llmt-checks--grid)[data-bl-cols="1"] > label > span { white-space: normal; }
 /* TTS 키 줄(.lv-key: 입력칸 · 저장 · 연결 확인): 좁은 창에서 「연결 확인」만 다음 줄로 떨어지던 것 → 입력칸 한 줄 전체, 단추 둘은 같은 폭 2열 */
-@container lvcard (max-width: 30em) {
-  html:not(#bl-groups-off) body.salty #lv_settings .lv-key { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: var(--bl-s2, 8px) !important; }
-  html:not(#bl-groups-off) body.salty #lv_settings .lv-key > .text_pole { grid-column: 1 / -1 !important; width: 100% !important; }
-  html:not(#bl-groups-off) body.salty #lv_settings .lv-key > .menu_button { width: 100% !important; min-width: 0 !important; margin: 0 !important; justify-content: center !important; white-space: nowrap !important; }
-}
 /* 테마 설정 창: 묶음 단추 줄(.salty-btns, 글자 단추 2개 이상 · 아이콘 단추 없음)도 같은 2열 — 줄 안의 작은 묶음(.salty-row > .salty-btns)은 그대로 */
-html:not(#bl-groups-off) body.salty .salty-panel :is(.salty-group, .bl-editor-group-body, .bl-tool-body, .bl-addon-config, .salty-sec) > .salty-btns:has(> .salty-btn:nth-child(2)):not(:has(> .salty-btn-icon, > .bl-icon-btn, > .salty-icon-btn, > .salty-btn:only-child)):not([data-bl-cols="1"]) {
+html:not(#bl-groups-off) body.salty .salty-panel :is(.salty-group, .bl-editor-group-body, .bl-tool-body, .bl-addon-config, .salty-sec) > .salty-btns:has(> .salty-btn:nth-child(2)):not(:has(> .salty-btn-icon, > .salty-btn:only-child)):not([data-bl-cols="1"]) {
   display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: var(--bl-s2, 8px) !important; width: 100% !important;
 }
-html:not(#bl-groups-off) body.salty .salty-panel :is(.salty-group, .bl-editor-group-body, .bl-tool-body, .bl-addon-config, .salty-sec) > .salty-btns:has(> .salty-btn:nth-child(2)):not(:has(> .salty-btn-icon, > .bl-icon-btn, > .salty-icon-btn)) > .salty-btn {
+html:not(#bl-groups-off) body.salty .salty-panel :is(.salty-group, .bl-editor-group-body, .bl-tool-body, .bl-addon-config, .salty-sec) > .salty-btns:has(> .salty-btn:nth-child(2)):not(:has(> .salty-btn-icon)) > .salty-btn {
   width: 100% !important; min-width: 0 !important; margin: 0 !important; flex: none !important; justify-content: center !important; white-space: nowrap !important; word-break: keep-all !important;
 }
 html:not(#bl-groups-off) body.salty .salty-panel :is(.salty-group, .bl-editor-group-body, .bl-tool-body, .bl-addon-config, .salty-sec) > .salty-btns[data-bl-cols="1"] { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: var(--bl-s2, 8px) !important; }
 html:not(#bl-groups-off) body.salty .salty-panel :is(.salty-group, .bl-editor-group-body, .bl-tool-body, .bl-addon-config, .salty-sec) > .salty-btns[data-bl-cols="1"] > .salty-btn { white-space: normal !important; }
 /* 낱말 가림 도구(설정 창 › 확장 › 낱말): 짧은 체크 3개 */
-html:not(#bl-groups-off) body.salty .salty-panel .bl-tool-grid.bl-word-options:not([data-bl-cols="1"]) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: var(--bl-s2, 8px) var(--bl-s3, 12px) !important; }
-html:not(#bl-groups-off) body.salty .salty-panel .bl-tool-grid.bl-word-options[data-bl-cols="1"] { grid-template-columns: minmax(0, 1fr) !important; }

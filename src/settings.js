@@ -15,8 +15,6 @@ import { FRAME_DEFAULTS, FRAME_RANGE, tidyFrame } from './frames.js';
 import { cutEdgeDefaults, tidyCutEdge } from './cutedge.js';
 // 설정 저장 칸: extension_settings.salty
 import { PALETTE_ALIASES, isPaletteId } from './palettes.js';
-import { moveToLook } from './usage-mode.js';
-import { PRIVATE_FLAGS } from './private-addons.js';   // 내장 단독 확장 플래그(공개판은 빈 표)
 
 export const KEY = 'salty';
 // 6.9.5 처음 설정 안내(first-run.js): 이 모듈을 읽는 순간 테마 설정 칸이 없었나 — getSettings() 가 칸을 만들기 전에 잰다 (기존 사용자는 늘 false · 1.0.0 되살림)
@@ -112,7 +110,7 @@ export const DEFAULTS = {
     multiAvatar: { on: true, when: 'chat', includeCard: true, chars: {} },
     customPalettes: [],   // [{ id, name, light, dark }] custompalette.js
     activeCustomPalette: '',
-    addons: { zipinstall: false, tts: false, direction: false, assets: false, order: false, perf: false, words: false, capture: false, models: false, modelswitch: false, regexlink: false, rewrite: false, bookmarks: false, notes: false, translator: false, prompt: false, customstyle: false, mermaid: false, 'prompt-template': false, ...PRIVATE_FLAGS },
+    addons: { zipinstall: false, tts: false, direction: false, assets: false, order: false, perf: false, words: false, capture: false, models: false, modelswitch: false, regexlink: false, rewrite: false, bookmarks: false, notes: false, translator: false, prompt: false, customstyle: false, mermaid: false, 'prompt-template': false },
     addonCarry: 0,   // 8.3.0 개인 확장 플래그 이어받기를 어느 단계까지 했나 (private-addons.js ADDON_CARRY · addons.js 가 한 번 올린다)
     addonUI: { translatorDrawer: true, ttsDrawer: true, orderIcon: false, perfIcon: false, wordsMenu: false, captureMenu: false, modelswitchMenu: true, notesMenu: true, notesBarMenu: true, zipinstallMenu: true, perfMenu: { watchdog:false, timer:true, perf:false, log:true, dedupe:false, storage:true },
         // 4.5.5: 성능 보조의 도구를 아예 안 불러오게 (perfMenu 는 '메뉴에 보이기', 이것은 '불러오기').
@@ -730,7 +728,7 @@ export function getSettings() {
     if (isObj(ext[KEY].chat) && ext[KEY].chat.mbPromptCapV === undefined) { if (Number(ext[KEY].chat.mbPromptCap) === 120000) ext[KEY].chat.mbPromptCap = 0; ext[KEY].chat.mbPromptCapV = 2; }
     // 옛 스크립트 접기 값 이어받기
     if (isObj(ext[KEY].chat) && ext[KEY].chat.triangleFold === undefined && typeof ext.blue_lemonade_scripts?.enabled?.fold === 'boolean') ext[KEY].chat.triangleFold = ext.blue_lemonade_scripts.enabled.fold;
-    moveToLook(ext[KEY]);   // 「테마 + QR」로 한 번만 옮겨요(usage-mode.js)
+    if (isObj(ext[KEY])) ext[KEY].usageMode = 'look';   // 다른 사용 모드는 이 판에 없어요
     const migrateWordSyntax = ext[KEY].wordTools && ext[KEY].wordTools.syntax !== 'comma';
     const s = fill(ext[KEY], DEFAULTS);
     appearance?.syncDeviceLayout(s);

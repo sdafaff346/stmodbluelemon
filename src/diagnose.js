@@ -56,17 +56,11 @@ export async function buildDiagnosis() {
         const disabled = new Set(ctx.extensionSettings?.disabledExtensions || []);
         extensions = (ext.extensionNames || []).filter(n => !disabled.has(n)).map(n => n.replace(/^third-party\//, '')).join(', ') || '없음';
     } catch { /* 실리태번 구조가 다르면 목록 없이 */ }
-    // 6.7.1 켠 애드온은 판도 (업데이트 탭과 같은 앞 4KB 읽기, 한 번 읽으면 기억)
-    const versions = await import('./addon-versions.js').then(m => m.addonVersions(m.versionFlags(s))).catch(() => []);
-    const versionOf = id => versions.find(item => item.id === id)?.version;
-    const addons = Object.entries(s.addons || {}).filter(([, on]) => on).map(([id]) => versionOf(id) ? `${id} ${versionOf(id)}` : id).join(', ') || '없음';
-    const scripts = Object.entries(ctx.extensionSettings?.blue_lemonade_scripts?.enabled || {}).filter(([, on]) => on).map(([id]) => id + (ctx.extensionSettings?.blue_lemonade_scripts?.overrides?.[id] ? '*' : '')).join(', ') || '없음';
     const lines = [
         `블루 레몬에이드 ${currentVersion() || '?'} · 실리태번 ${stVersion} · ${short(navigator.userAgent)} · ${localStamp()} (UTC${-new Date().getTimezoneOffset() >= 0 ? '+' : '-'}${Math.abs(new Date().getTimezoneOffset() / 60)})`,
         `화면 ${window.innerWidth}×${window.innerHeight} @${devicePixelRatio} ${window.innerWidth < window.innerHeight ? '세로' : '가로'} · 실리태번 표시: ${flags.join(' ') || '기본'} · 언어 ${ctx.powerUserSettings?.ui_language || navigator.language}`,
         `테마: 팔레트 ${s.palette}${s.customName ? `(${s.customName})` : ''} · 내 메시지 ${s.chat?.user} · 이름 줄 ${s.chat?.header} · 아이콘 ${s.chat?.icons} · 프로필 ${s.profile?.mode}/${s.profile?.headerLayout}/${s.profile?.nameAlign}/${s.profile?.nameRowAlign} · 내 프로필 ${s.userProfile?.mode}/${s.userProfile?.nameAlign}/${s.userProfile?.nameRowAlign} · 고정 버튼 ${(s.chat?.mesPins || []).length}개 · 좌우 여백 ${s.type?.gutter} · 날씨 ${s.chat?.weather}`,
         `커스텀 CSS ${css.lines}줄 ${css.rules}규칙${css.chat.length ? ` · 메시지 칸을 건드림 ${css.chat.length}개: ${css.chat.slice(0, 6).join(' | ')}${css.chat.length > 6 ? ' …' : ''}` : ' · 메시지 칸 무관'}${s.compat?.muteCustomCss ? ' · 테마가 끄는 중' : ''}`,
-        `애드온 ${addons} · 스크립트 ${scripts}`,
         `확장 ${extensions}`,
     ];
     // 6.7.1 최근 블루레몬에이드 오류 · 번역 중단 이유 (주소 · 키는 가림) — 새로고침하면 비워진다

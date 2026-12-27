@@ -6,7 +6,6 @@
   "optional": [],
   "js": "dist/index.js",
   "css": "style.css",
-  "generate_interceptor": "blueLemonadeGenerate",
   "author": "",
   "version": "2.0.4",
   "bl_series": 2,

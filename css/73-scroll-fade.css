@@ -34,7 +34,6 @@ html:not(#bl-tab-scroll-off) body.salty dialog.ss-dlg .popup-content[data-bl-fad
 /* ② 서랍 받침 — 위 막대 묶음 안의 서랍만(이동 UI 로 #movingDivs 에 옮긴 서랍은 다른 쌓임 맥락이라 받침이 위로 올라올 수 있어 제외) */
 @supports (anchor-name: --bl-drawer) and (width: anchor-size(--bl-drawer width, 0px)) {
   html:not(#bl-tab-scroll-off) body.salty #top-settings-holder .drawer-content:is([data-bl-fade-y="top"], [data-bl-fade-y="bottom"], [data-bl-fade-y="both"]) { anchor-name: --bl-drawer; }
-  html:not(#bl-tab-scroll-off) body.salty #top-settings-holder > .bl-drawer-backing { display: block; position: fixed; z-index: -1; pointer-events: none; top: anchor(--bl-drawer top, 0px); left: anchor(--bl-drawer left, 0px); width: anchor-size(--bl-drawer width, 0px); height: anchor-size(--bl-drawer height, 0px); background: var(--bl-fill-page, var(--bl-page)); border-radius: 0 0 var(--bl-r-lg) var(--bl-r-lg); }
   /* 1.9.8 폰 서랍 아래끝 가림(사용자 11-21 「패널 열었을 때 흐려지는 건 다 상태창 쪽에 맞춰 줘 · 확장 쪽 패널은 별로 안 흐려서 입체감 없음」):
      채팅 위 상태 띠는 띠 높이까지 바탕색 그대로, 그 아래 16px 를 바탕색 → 투명으로 옅게 해 굴린 본문이 띠 밑으로 사라져요(그림자 · 흐림(backdrop) 없음 · 굴림 값 0).
      서랍도 같은 꼴로: 열린 위 서랍은 넘치지 않아도 받침을 깔고, 받침을 서랍 아래끝에서 16px 더 내려 그 16px 를 바탕색 → 투명으로 옅게 해요.
@@ -45,7 +44,6 @@ html:not(#bl-tab-scroll-off) body.salty dialog.ss-dlg .popup-content[data-bl-fad
      폰(1000px 아래)만 — PC 서랍은 떠 있는 카드라 가로 전체 가림이 어울리지 않아요. 끄기 길은 탭 줄 흐림과 따로(#bl-drawer-scrim-off). */
   @media screen and (max-width: 1000px) {
     html:not(#bl-drawer-scrim-off) body.salty #top-settings-holder .drawer-content.openDrawer:not(.fillLeft, .fillRight) { anchor-name: --bl-drawer; }
-    html:not(#bl-drawer-scrim-off) body.salty #top-settings-holder > .bl-drawer-backing { display: block; position: fixed; z-index: -1; pointer-events: none; top: anchor(--bl-drawer top, 0px); left: anchor(--bl-drawer left, 0px); width: anchor-size(--bl-drawer width, 0px); height: calc(anchor-size(--bl-drawer height, 0px) + 16px); max-height: calc(100dvh - var(--topBarBlockSize, 40px)); background: linear-gradient(to bottom, var(--bl-page) calc(100% - 16px), transparent); border-radius: 0; }
   }
 }
 @supports not ((anchor-name: --bl-drawer) and (width: anchor-size(--bl-drawer width, 0px))) {

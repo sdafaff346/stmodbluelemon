@@ -1,45 +1,26 @@
 import { deviceKind } from './device-layout-options.js';
-import { MB_SWITCHES, MB_GROUPS, switchOf, switchOn, setSwitch, setAll as mbSetAll } from './mb-switch.js';   // 1.7.3 미트볼 맞춤 스위치
-import { UP, upHas, upWhere, upAlso } from './mb-upstream.js';   // 1.7.7 미트볼 원작이 스스로 갖게 된 기능(그 판에서는 스위치 대신 안내 한 줄)
-import { ruleTokens as mbRuleTokens, ruleBlock as mbRuleBlock, estimate as mbPromptEstimate, block as mbPromptBlock, LEVELS as MB_PROMPT_LEVELS, allText as mbPromptAllText, onceActive as mbPromptOnceActive, armOnce as mbPromptArmOnce, endOnce as mbPromptEndOnce } from './mb-prompt.js';   // 1.6.0 미트볼 문구: 블루레몬 추천 — 토큰 어림 · 덧붙는 글(순수 함수만)
 import { armGuard, disarmGuard } from './cheap-guards.js';
-import { leaveSettingsDialog } from './settings-dialog.js';   // 1.7.4 레몬 탭으로 데려갈 때 설정 창(맨 위 층)을 먼저 닫아요
-import { isLemonPath, gotoMbLemon } from './mb-lemon.js';   // 1.7.4 「미트볼 맞춤」 묶음은 확장 탭 › 미트볼 상태창 칸의 「블루레몬」 탭으로 옮겼어요 — 설정 찾기 · 변경한 설정은 그 탭으로 데려가요
-import { trackerWeatherOn } from './weather-readability.js';
 import { gradientControls, mixControls, gradientAction, bindGradientColors } from './gradient-ui.js';
 import { syncProfileClip } from './profile-clip.js';
 import { refreshPreset, FRAME_PRESETS, FRAME_LIMIT, PRESET_LABELS, PRESET_LABEL_MAX, PRESET_MOTIONS, presetFrame, saveFrame, useFrame, deleteFrame } from './frame-library.js';
 import { syncDecor, hasFrame, frameFilter } from './decor.js';
 import './chat-appearance.js';
-import { addonsEnabled, themeEnabled, usageMode, zeroView } from './usage-mode.js';
-import {promptToolsMarkup,fruitPromptMarkup,fruitTypographyGroup,bindPromptTools,solaQuickShortcutMarkup} from './prompt-tools.js';
-import { saveAddonsNow } from './addon-save.js';
+import { themeEnabled } from './usage-mode.js';
+import { currentVersion, loadVersion } from './notice.js';
+loadVersion();   // 창을 열기 전에 판 번호를 읽어 둬요
 import { readabilityReport, fixReadability } from './readability.js';
 import { appearanceArchive, rememberAppearance, restoreAppearance } from './appearance-archive.js';
 import { LOCK_GROUPS } from './setting-locks.js';
 import { bindComparison, comparisonView } from './appearance-compare.js';
-import { listMenuButtons, pinLabel, PIN_LIMIT } from './mes-pins.js';
-import { bindAddonLayout } from './addon-layout.js';
 import { markPopup } from './popup-marks.js';
-import { titleBadgesHtml } from './version-pill.js';   // 1.0.0 바탕: 제목 옆 판 알약 · ⓒ (공지 · 새 판 · 출처 창)
 import { typesetRoot } from './typography.js';
-import { syncAddonIcons } from './addons.js';
-import { addonMarkup, addonsNeedReload, bindAddons, syncRegexlinkFlag, setAddonCredits, setNotesVersion, setPerfTail } from './addons-panel.js';   // 1.1.5 애드온 카드는 설정 창을 열 때만
-import { NOTES_VERSION } from './addons/notes/version.js';   // 1.0.0 되살림: 메모 카드 판 알약
-setNotesVersion(NOTES_VERSION);
-import { addonCreditHtml } from './addon-credits.js';   // 1.0.0 바탕: 애드온 카드 꼬리 출처 줄
-setAddonCredits(addonCreditHtml);
-// 1.0.3 확장 충돌 검사(src/extcheck/) — 9.0.0 에 걷은 「확장 충돌 진단」 자리. 켜 두는 기능이 아니라 누를 때만 받는 도구라 켜기 스위치 · 상태 줄이 없어요
-const EXTCHECK_CARD = `<section class="bl-addon-group-tool bl-extcheck-card" data-search-anchor="확장 충돌 검사"><div class="bl-addon-header"><h3><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> 확장 충돌 검사</h3></div><p class="salty-note">설치된 확장끼리 같은 슬래시 명령 · 전역 이름 · 설정 칸 · 단추 id 를 쓰는지, 같은 함수를 덮어쓰는지 찾아요. 켜 둘 필요 없이 누를 때만 받아요. GitHub 주소로 설치 전 검사 · AI 검토(선택)도 돼요. 입력창 /extconflict 로도 열려요.</p><button type="button" class="salty-btn bl-tool-primary" data-extcheck-open><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 검사 열기</button></section>`;
-setPerfTail(EXTCHECK_CARD);
-import { wordToolsMarkup, bindWordTools } from './word-tools.js';   // 1.0.0 되살림: 단어 치환 · 잠시 가리기 · 채팅 캡처 페이지(8.2.5 그대로 한 모듈)
 import { bindEditor, openEditorCatalog, arrangeEditor, revealEditorTarget, selectEditorGroup } from './settings-editor.js';
 import { openFoldsFor } from './settings-advanced.js';
 import { catalogMarkup, chipsMarkup, screenTitle, changedByScreen } from './settings-screens.js';   // 1.0.0 같은 틀 화면 합치기 · 설정 선택 목록
 import { SettingsHistory } from './settings-history.js';
 import { bindTouchSliders } from './touch-sliders.js';
 import { restorePreviewRules } from './lite.js';
-import { changedSettings, settingChanged, settingDefault, resetSetting, settingRoute, TEXT_TOKEN_ROUTE, mbOffKey } from './settings-differences.js';
+import { changedSettings, settingChanged, settingDefault, resetSetting, settingRoute, TEXT_TOKEN_ROUTE } from './settings-differences.js';
 const TEXT_SCREEN_TOKENS = new Set(Object.keys(TEXT_TOKEN_ROUTE));   // 1.0.0 중복 정리: 글자 모양 화면에 있는 색(색 고치기에서는 뺌)
 import { SETTING_LABELS, SETTING_VALUES } from './settings-labels.js';
 import { FRAME_RANGE } from './frames.js';
@@ -48,23 +29,19 @@ import { FRAME_RANGE } from './frames.js';
 import { getSettings, invalidateSettings, saveSettings, resetSettings, FONT_SET, FONT_SLOTS, IMAGE_RANGE, PROFILE_RANGE, TEXT_LIMIT, isDataImage } from './settings.js';
 import { PALETTES, PALETTE_FAMILIES, paletteFamily, paletteVariant, paletteBrightness, withBrightness, TOKEN_GROUPS, paletteColors, parseColor, sameColor, safeColor } from './palettes.js';
 import './palette-data.js';   // 1.0.0 에이드 11벌 · 커스텀 (설정 창과 함께 받아요)
-import { markZeroOff } from './zero-panel.js';   // 1.0.2 제로: 제로가 받지 않는 기능 칸은 회색 + 「제로 모드에서 꺼짐」
 import './catalog-full.js';   // 1.0.0 글꼴 목록 전체(8.2.5 와 같은 1,016개) — 설정 창과 함께 받아요
 import { customLibrary, newCustomPalette, useCustomPalette, openCustomBuilder, customBuilder, bindCustomBuilder, setCustomMode, seedCustom, saveCustomPalette, saveCurrentPalette, deleteCustomPalette } from './custompalette.js';
 import { GROUPS, LANGS, SAMPLES, fontsFor, findFont } from './fonts.js';
 import { previewStack, queuePreview, isPreviewReady, isPreviewBlank, addGoogleFont, addCssFont, uploadFont, removeCustomFont } from './fonts-ui.js';   // 1.1.5 목록 미리보기 · 내 글꼴은 설정 창을 열 때만
 import { applyAll, syncSamples } from './apply.js';
-import { setDemGlowPreview, demGlowPreviewing } from './dem-glow.js';   // 「테두리 빛」을 끄는 동안은 설정 창 표본만, 채팅은 손을 뗄 때
 import { getIssues } from './checks.js';
 import { applySillyTavernTheme, saveAsSillyTavernTheme, alreadyMatches, restoreState, offerRestore } from './sttheme.js';
 import { classifyAll } from './assets.js';
 import { CUT_EDGE_RANGES, CUT_EDGE_PRESETS, cutEdgeDefaults, imageFrameOn, resolveCutEdge, toCustom, ringFilterMarkup, baseInk, darkBackground, outlineVisible, shadowVisible } from './cutedge.js';
-import { restingFor } from './ext-presence.js';   // 칵테일 · 바이바이가 켜져 있어 쉬는 성능 기능의 안내
 import { customCssReport, buildDiagnosis } from './diagnose.js';
 import { splashState, checkSplash, SPLASH_COMMAND, SPLASH_IMPORT, faviconFileState, checkFaviconFile, prepareFaviconCommand, homeIconShape } from './splash.js';   // 1.0.0 되살림: 새로고침 화면 · 탭 아이콘 명령
 import { PRESETS, MAX_STYLES, captureStyle, applyStyleData, sameStyle, sharePayload, encodeStyle, decodeStyle, newStyleId, uniqueName, mergeFonts, currentKey, keyLabel } from './styles.js';
 import { charStyleModule } from './features.js';
-import { adeChatLabel, adeForgetChat, adeBase, adeSetBase, adeChatList, adeForgetKey, families as adeFamilies } from './ade.js';   // 1.1.1 시제품 에이드 갈아입기 (이 창은 시작 그래프 밖)
 import { listExtensionColorTargets } from './extension-colors.js';
 import { decodeAnyImage, imageWidth, imageHeight, IMAGE_ACCEPT } from './imagedecode.js';
 import { bindSettingsSearch, searchMarkup, paintSettingsSearch } from './settings-search.js';
@@ -73,7 +50,6 @@ import { bindPreviewViews } from './preview-view.js';
 import { PRESET_GROUPS, capturePreset, readPreset, applyPreset } from './preset-sharing.js';
 import { MARKDOWN_CONTROLS, MARKDOWN_TUNING } from './markdown.js';
 import { markdownControls } from './markdown-ui.js';
-import { sceneSoundMarkup, bindSceneSound } from './scene-sound-ui.js';   // 6.9.8 장면 소리 (채팅 › 화면 › 날씨)
 import { ask as askConfirm } from './ask.js';   // 7.0.1 테마 확인 창 (이 파일의 ask 는 입력 창)
 import { roleIconsMarkup, roleIconAction, roleIconFile, filterRoleIcons, roleIconHistoryValue, pick as rolePick } from './role-icons-ui.js';   // 7.9.3 단추 아이콘
 import { roleLabel } from './role-icons-core.js';
@@ -84,19 +60,16 @@ const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 // 대분류 탭 · 소분류 칩 — id 는 저장돼 있으니(localStorage) 바꾸지 말 것
 // 2.7.0: 글꼴 탭을 글자 탭에 합침 — 역할(본문 · 대사 · 메뉴 · 속마음 · 강조 · 코드)마다 한 화면에서 글꼴 · 크기 · 굵기 · 자간을 다 만짐
-const TABS = [['theme', '테마'], ['text', '글자'], ['chat', '채팅'], ['image', '이미지'], ['prompt', '프롬프트'], ['extensions', '확장']];
+const TABS = [['theme', '테마'], ['text', '글자'], ['chat', '채팅'], ['image', '이미지']];
 const SUBS = {
-    theme: [['palette', '색'], ['colors', '색 고치기'], ['icons', '단추 아이콘'], ['styles', '스타일'], ['changes', '변경한 설정'], ['backup', '백업'], ['update', '업데이트'], ['etc', '기타 설정']],
+    theme: [['palette', '색'], ['colors', '색 고치기'], ['icons', '단추 아이콘'], ['styles', '스타일'], ['changes', '변경한 설정'], ['backup', '백업'], ['etc', '기타 설정']],
     text: [['text', '본문'], ['dialogue', '대사'], ['ui', '메뉴'], ['em', '속마음'], ['strike', '취소선'], ['strong', '강조'], ['code', '코드'], ['para', '문단'], ['markdown', '마크다운'], ['shadow', '그림자 · 외곽선']],
     chat: [['message', '메시지'], ['profile', '캐릭터 프로필'], ['user-profile', '내 프로필'], ['name', '캐릭터 이름 · 시간'], ['user-name', '내 이름 · 시간'], ['screen', '화면'], ['etc', '기타']],
     // 1.0.0: 「흐림」 화면은 걷음 — 흰 배경 지우기는 「모양」(옛 id image/fade 로 오면 모양)
     image: [['layout', '배치'], ['shape', '모양'], ['frame', '테두리'], ['size', '크기'], ['cutedge', '투명 그림']],
-    prompt: [['deus', '데우스 엑스 마키나'], ['fruit', '과일 계열'], ['sola', '솔라']],
-    extensions: [['tts', 'TTS'], ['assets', '캐릭터 에셋'], ['words', '단어 치환'], ['capture', '채팅 캡처'], ['order', '확장 순서'], ['perf', '성능 보조'], ['models', '모델 관리'], ['bookmarks', '북마크'], ['notes', '메모'], ['zipinstall', 'ZIP 설치'], ['translator', 'LLM 번역'], ['prompt','한글화 패널'], ['customstyle','커스텀 CSS 조절'], ['mermaid','Mermaid 도표'], ['prompt-template','프롬프트 템플릿'], ['rewrite', '다시 쓰기'], ['direction', '전개 지시'], ],
 };
 
 const panels = new Set();
-globalThis.window?.addEventListener('bl:multi-avatar-changed', () => refreshPanels());   // 7.9.9 관리 창이 사진 · 고정을 바꾸면 등록 목록을 다시 그린다
 const stored = (key, fallback) => { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } };
 const store = (key, value) => { try { localStorage.setItem(key, value); } catch { /* 무시 */ } };
 
@@ -126,7 +99,6 @@ const GONE_SUBS = { image: { fade: 'shape' } };   // 1.0.0 걷은 화면 → 남
 if (ui.tab === 'font') { ui.tab = 'text'; if (ui.subs.font && !ui.subs.text) ui.subs.text = ui.subs.font; }
 function subOf(tab) {
     if (GONE_SUBS[tab]?.[ui.subs[tab]]) ui.subs[tab] = GONE_SUBS[tab][ui.subs[tab]];   // 1.0.0 걷은 화면(이미지 › 흐림)을 기억한 사람은 남은 화면으로
-    if(tab==='extensions') ui.subs.extensions=({scripts:'prompt',modelswitch:'models',regexlink:'perf',conflicts:'perf',taste:'perf',requestview:'perf',retranslate:'perf'})[ui.subs.extensions]||ui.subs.extensions;
     if (tab === 'theme' && ui.subs.theme === 'faq') ui.subs.theme = 'etc';   // 9.0.0 자주 묻는 질문 탭은 걷었다 (설치 점검은 1.0.0 되살림)
     if (tab === 'theme' && ui.subs.theme === 'custom') return 'custom';   // 커스텀 에이드 만들기 화면 (칩 목록에는 없음)
     const list = SUBS[tab] || [];
@@ -167,7 +139,7 @@ function edgeThemeNow() {
 }
 const isNum = v => typeof v === 'number' && Number.isFinite(v);
 const isSet = v => !!v && typeof v === 'object'; // 글꼴 칸이 언어별 묶음인지 ('same' 이 아닌지)
-const previewChat = s => !s.enabled || s.chat?.weather === 'tracker' && !trackerWeatherOn(s) ? { ...s.chat, weather:'off' } : s.chat?.weather === 'tracker' ? { ...s.chat, weatherDeusRead: !!s.deus?.on } : s.chat;
+const previewChat = s => !s.enabled ? { ...s.chat, weather: 'off' } : s.chat;
 const history = new SettingsHistory();
 for (const event of ["bl:device-layout", "bl:settings-replaced"]) window.addEventListener(event, () => { history.clear(); syncHistoryButtons(); });
 let historyToast;
@@ -196,7 +168,6 @@ function historyLabel(path) {
         return `${PALETTES[path.split('.')[2]]?.label || '테마'} · 그라데이션 · ${label}`;
     }
     const scope = ({'type.dialogueSize':'대사','type.uiSize':'메뉴','type.codeSize':'코드'})[path] ?? { markdown:'마크다운', ui:'메뉴', code:'코드', profile: '캐릭터 프로필', userProfile: '내 프로필', image: '에셋 이미지', type: '본문', dialogue: '대사', em: '속마음', strong: '강조', chat: '채팅' }[path.split('.')[0]];
-    if (mbOffKey(path)) return `미트볼 맞춤 · ${MB_SWITCHES.find(sw => sw.key === mbOffKey(path))?.name || path}`;   // 1.7.6 끈 미트볼 맞춤 스위치(가짜 경로 chat.mbOff.<열쇠>)
     if (path.startsWith('roleIcons.')) return `단추 아이콘 · ${roleLabel(path.split('.')[1])}`;
     if (path.startsWith('pickedIcons.')) return '단추 아이콘 · 내 단추';   // 화면에서 고른 단추 (어느 단추인지는 값 쪽 이름에)
     if (path.startsWith('colorOverrides.')) {
@@ -226,21 +197,9 @@ function historyValue(value, path) {
     if (typeof value === 'string' && (/^(data:|https?:)/.test(value) || value.length > 100)) return '이미지 · 사용자 자료';
     return typeof value === 'number' ? `${numText(path, value)}${NUM[path]?.unit || ''}` : String(value);
 }
-async function syncChangedAddons(paths) {
-    if (!paths.some(path => /^(addons|addonUI)(\.|$)|^(enabled|usageMode)$/.test(path))) return;
-    await syncRegexlinkFlag();
-    await syncAddonIcons();
-}
+
 // 「블루레몬에이드 사용」: 화면은 쉬고 있다고 하니 돌던 애드온도 실제로 멈춰야 해요. 사용 방식 바꾸기와 같이 저장을 확인한 뒤 새로고침해요. 돌던 애드온이 없으면 그대로예요
-async function reloadForMasterSwitch() {
-    if (!addonsNeedReload(getSettings())) return;
-    try {
-        toastr.info('저장한 뒤 새로고침해서 적용해요', 'Blue Lemonade');
-        await saveAddonsNow(); location.reload();
-    } catch (error) {
-        toastr.warning(`저장을 확인하지 못했어요. 확장 기능은 새로고침해야 멈추거나 시작돼요. ${error.message || ''}`, 'Blue Lemonade');
-    }
-}
+
 async function stepHistory(redo) {
     const changes = history.step(getSettings(), redo);
     if (!changes.length) { syncHistoryButtons(); return; }
@@ -254,8 +213,6 @@ async function stepHistory(redo) {
         return;
     }
     saveSoon();
-    await syncChangedAddons(changes.map(change => change.path));
-    if (changes.some(change => change.path === 'enabled')) await reloadForMasterSwitch();
     refreshPanels(changes);
     // 2026-10-06: 내부 표시(지운 에이드 표시 · 옛 기본색 정리 표시)는 설정이 아니라 알림 줄에서 뺀다 — 키 이름이 그대로 보였다
     const shown = changes.filter(c => !/^(deletedCustomSlot|legacyColorsRev)(\.|$)/.test(c.path));
@@ -301,10 +258,9 @@ function syncSettingResets() {
     for (const panel of panels) for (const button of panel.querySelectorAll('.bl-setting-reset')) { const hide = !settingChanged(settings, button.dataset.setting) || button.dataset.setting === 'replyNotify.on' && globalThis.Notification?.permission !== 'granted'; if (button.hidden !== hide) button.hidden = hide; }
 }
 function jumpToSetting(root, path) {
-    if (isLemonPath(path)) { goMbLemon(root, mbOffKey(path) ? `@mb:${mbOffKey(path)}` : path); return; }   // 1.7.4 레몬 탭으로 옮긴 설정 · 1.7.6 끈 스위치는 그 줄로
     if (!settingDefault(getSettings(),path).allowed) return;
     const route = settingRoute(path);
-    root._catalogOpen = false; ui.tab = route.tab; ui.subs[route.tab] = route.sub; ui.picker = null; ui.mbOnly = /^(chat\.mbFace(Tone|Look)?|fonts\.mb(\..+)?)$/.test(path);   // 미트볼 꾸미기 칸은 그 세 칸만 보이는 보기로
+    root._catalogOpen = false; ui.tab = route.tab; ui.subs[route.tab] = route.sub; ui.picker = null;   // 미트볼 꾸미기 칸은 그 세 칸만 보이는 보기로
     // Inspecting an override for another palette should not silently change the active theme.
     if ((path.startsWith('colorOverrides.') && path.split('.')[1] !== getSettings().palette) || (path.startsWith('gradients.overrides.') && path.split('.')[2] !== getSettings().palette)) {
         toastr.info('이 색은 다른 테마에 저장돼 있어요. 색 목록에서 해당 테마를 선택해 주세요.', '저장된 테마 색');
@@ -333,7 +289,7 @@ function saveSoon() {
 /** '처음 설정으로' — 되돌릴 묶음을 고르는 창. 취소하면 null, 아니면 { look, addons, tools, library } */
 async function askResetGroups() {
     const ctx = SillyTavern.getContext();
-    const rows = [['look', '테마 모습', true], ['addons', '애드온 켬 · 설정', false], ['tools', '단어 치환 · 캡처', false], ['library', '프레임 · 팔레트 · 날씨 그림 · 모양', false]];
+    const rows = [['look', '테마 모습', true], ['library', '프레임 · 팔레트 · 날씨 그림 · 모양', false]];
     const box = document.createElement('div');
     box.className = 'salty-reset-pick';
     box.innerHTML = `<p><b>처음 설정으로</b></p>${rows.map(([id, label, on]) => `<label><input type="checkbox" data-reset="${id}" ${on ? 'checked' : ''}><span>${label}</span></label>`).join('')}<p class="salty-note">내 글꼴 · 내 스타일은 남아요.</p><p class="salty-note">「테마 모습」을 되돌려도 쓰는 방식(한글화 · 길게 눌러 도움말 · 입력창 동작 · 머리 스위치 줄 · 사용 방식 · 잠금)은 그대로 남아요.</p>`;
@@ -345,15 +301,7 @@ async function askResetGroups() {
     return Object.values(groups).some(Boolean) ? groups : null;
 }
 
-export function mountPanel(container, { popup = false, onFullscreen = null, initialExtension = null } = {}) {
-    // Route before creating any preview/font cards; opening capture must not
-    // render the previously visited settings page and then throw it away.
-    if (popup && SUBS.extensions.some(([id])=>id===initialExtension)) {
-        ui.tab='extensions';ui.subs.extensions=initialExtension;ui.picker=null;ui.mbOnly=false;
-        store('salty_tab',ui.tab);store('salty_subs',JSON.stringify(ui.subs));
-    }
-    if (popup && initialExtension === 'mb-deco') { ui.tab = 'chat'; ui.subs.chat = 'screen'; ui.picker = null; ui.mbOnly = true; }
-    else if (popup) ui.mbOnly = false;   // 1.5.2 통합: 평소대로 연 창은 좁은 보기를 풀어요(꾸미기에서 한 번 연 뒤 검색 · 변경한 설정이 그 세 칸에 갇혀 있었어요)
+export function mountPanel(container, { popup = false, onFullscreen = null } = {}) {
     const root = document.createElement('div');
     root.className = popup ? 'salty-panel in-popup bl-editor' : 'salty-panel bl-editor';
     root._onFullscreen = onFullscreen;
@@ -366,11 +314,10 @@ export function mountPanel(container, { popup = false, onFullscreen = null, init
     bind(root);
     bindEditor(root);
     const navigate = entry => {
-        if (isLemonPath(entry.path)) { goMbLemon(root, entry.path); return; }   // 1.7.4 「미트볼 맞춤」 (옛 이름 · 별칭 그대로) → 확장 탭의 레몬 탭
         if (GONE_SUBS[entry.tab]?.[entry.sub]) entry = { ...entry, sub: GONE_SUBS[entry.tab][entry.sub] };   // 1.0.0 걷은 화면 id(옛 즐겨찾기 · 검색) → 남은 화면
         if (!SUBS[entry.tab]?.some(([sub])=>sub===entry.sub) && !(entry.tab==='theme'&&entry.sub==='custom')) return;
         root._catalogOpen = false;
-        ui.tab = entry.tab; ui.subs[entry.tab] = entry.sub; ui.picker = null; ui.mbOnly = /^(chat\.mbFace(Tone|Look)?|fonts\.mb(\..+)?)$/.test(entry.path || '');   // 1.5.2 통합: 검색에서 미트볼 꾸미기 세 칸을 고르면 그 칸이 그려지는 보기로(jumpToSetting 과 같은 판정 — 전엔 화면 맨 위로 떨어졌어요)
+        ui.tab = entry.tab; ui.subs[entry.tab] = entry.sub; ui.picker = null;
         store('salty_tab', ui.tab); store('salty_subs', JSON.stringify(ui.subs));
         refreshPanels();
         const path = entry.path ? root.querySelector(`[data-toggle="${entry.path}"], [data-path="${entry.path}"], [data-range="${entry.path}"], [data-num="${entry.path}"], [data-color-path="${entry.path}"]`) : null;
@@ -394,7 +341,6 @@ export function mountPanel(container, { popup = false, onFullscreen = null, init
     bindSettingsSearch(root, navigate, {
         read: path => path === 'palette' ? paletteBrightness(getSettings().palette) : getPath(getSettings(), path),
         write: changes => update(st => { for (const [path, value] of changes) { if (path === 'palette') st.palette = withBrightness(st.palette, value); else setPath(st, path, value); } }),
-        ai: () => getSettings().searchAi || {},
     });
     bindFavorites(root, navigate, () => {
         for (const panel of panels) {
@@ -430,7 +376,7 @@ export function unmountPanel(root) {
     root._healthCleanup?.();
     root._updateCleanup?.(); root._updateCleanup=null;
     root._aiConnectionCleanup?.(); root._aiConnectionCleanup=null;
-    root._searchAi?.controller?.abort(); root._searchAi=null;   // 「AI 에게 맡기기」가 도는 중에 창을 닫으면 요청을 끊어요 — 전에는 볼 사람이 없는데도 끝까지 가서 답을 받았어요(유료 연결이면 요금)
+    
     root._previewCleanup?.();
     for (const key of ['_fontIO', '_rowsRO', '_mainStickRO']) { root[key]?.disconnect(); root[key] = null; }
     root.remove(); panels.delete(root); root._pv = {}; root._previewViews?.clear();
@@ -440,26 +386,6 @@ export function unmountPanel(root) {
 
 /** 1.7.4 미트볼 설정 칸 「블루레몬」 탭 안에 「미트볼 맞춤」 묶음 하나만 그리는 작은 판(src/mb-lemon.js 가 그 탭을 처음 열 때 불러요).
  *  설정 창과 같은 그리기 · 누름 처리(bind)를 그대로 써서 키 · 저장 · 동작 · 변경 기록이 같아요. 설정이 바뀌면 refreshPanels 가 다시 그려요 · 떼는 것은 unmountPanel */
-export function mountMbFit(container) {
-    const root = document.createElement('div');
-    root.className = 'salty-panel bl-mb-fit-embed';
-    root._mbFit = true;
-    armGuard('panel');
-    container.appendChild(root);
-    panels.add(root);
-    bindTouchSliders(root);
-    bind(root);
-    renderMbFit(root);
-    return root;
-}
-function renderMbFit(root) {
-    const focusSnap = focusSnapshot(root);
-    root.innerHTML = mbFitGroups(getSettings());
-    restoreFocus(root, focusSnap);
-}
-function goMbLemon(root, path) {
-    Promise.resolve(leaveSettingsDialog(root)).catch(() => {}).then(() => gotoMbLemon(path)).catch(error => console.warn('[Blue Lemonade] 미트볼 레몬 탭 열기', error));
-}
 
 /** 5.1.2: 보이는 설정 창이 그 탭 · 소분류를 열어 두었는가 (index.js — 커스텀 CSS 를 치는 동안은 그 보고서가 보이는 화면에서만 다시 그린다) */
 export function panelShows(tab, sub) {
@@ -494,7 +420,7 @@ export function refreshPanels(changes) {
             unmountPanel(root);
             continue;
         }
-        if (popupOpen && !root.classList.contains('in-popup') && !root._mbFit) continue;
+        if (popupOpen && !root.classList.contains('in-popup')) continue;
         render(root);
     }
 }
@@ -598,36 +524,12 @@ function segMulti(main, options, current) {
 }
 
 // ··· 메뉴 버튼 고르기 (4.1.3): 지금 실리태번 · 다른 확장이 메뉴에 넣어 둔 버튼을 그대로 보여 준다
-function mesPinPicker(s) {
-    const items = listMenuButtons();
-    const pins = s.chat.mesPins || [];
-    const gone = pins.filter(key => !items.some(item => item.key === key)).map(pinLabel);   // 1.0.0 후보: 지금 안 잡힌 고정 단추도 사람이 읽는 이름 · 아이콘(열쇠 이름 · ? 아이콘 없음)
-    if (!items.length && !gone.length) return '<p class="salty-note">채팅을 열면 고를 수 있는 단추가 나와요.</p>';
-    return `<div class="salty-seg bl-mespins">${[...items, ...gone].map(item =>
-        `<button data-act="mes-pin" data-key="${esc(item.key)}" class="${pins.includes(item.key) ? 'on' : ''}" aria-pressed="${pins.includes(item.key)}"><i class="${esc(item.icon)}" aria-hidden="true"></i><span>${esc(item.title)}</span></button>`).join('')}</div>
-        <p class="salty-note">누른 단추는 메뉴를 열지 않아도 이름 줄에 보여요. ${PIN_LIMIT}개까지 골라요.</p>`;
-}
+
 
 // 연결 선택 코드는 이 칸이 보일 때만 받아요. 회사별 모델 목록은 번역기와 같은 공용 목록이에요.
-function fillSearchAiConnection(root) {
-    const slot = root.querySelector('[data-search-ai-connection]');
-    if (!slot) return;
-    import('./settings-ai-connection.js').then(m => {
-        if (!slot.isConnected || root.querySelector('[data-search-ai-connection]') !== slot) return;
-        root._aiConnectionCleanup?.();
-        root._aiConnectionCleanup = m.mountSettingsAiConnection(slot, {
-            read: () => getSettings().searchAi,
-            write: mutate => update(st => mutate(st.searchAi), false), stack, esc,
-        });
-    }).catch(() => { if (slot.isConnected) slot.textContent = '연결 설정을 불러오지 못했어요. 창을 다시 열어 주세요.'; });
-}
+
 /** 「요청 한 번 약 N 토큰」 — 그 줄이 보일 때만 settings-ai.js 를 받아 세요 */
-function fillSearchAiTokens(root) {
-    const slot = root.querySelector('[data-search-ai-tokens]');
-    if (!slot) return;
-    import('./settings-ai.js').then(m => m.requestTokens(path => getPath(getSettings(), path)))
-        .then(n => { if (slot.isConnected) slot.textContent = Number(n).toLocaleString('ko-KR'); }, () => { if (slot.isConnected) slot.textContent = '?'; });
-}
+
 
 function toggle(path, checked) {
     return `<label class="salty-switch"><input type="checkbox" data-toggle="${path}" aria-label="${esc(historyLabel(path))}" ${checked ? 'checked' : ''}><span></span></label>`;
@@ -675,33 +577,8 @@ function qrSample(showFind = true, ctxNames = false, s = null) {
 }
 
 /** 「가볍게」 줄: 같은 기능을 켠 다른 확장이 있어 쉬면 그 안내를 설명 끝에 붙인다 (토글 값은 그대로) */
-function restNote(feature, part = '') {
-    const who = restingFor(feature);
-    // 1.0.1 받침 따라 이/가(칵테일이 · 바이바이가 · 프롬프트 그룹이)
-    const code = who ? who.charCodeAt(who.length - 1) - 0xAC00 : -1;
-    const ga = code >= 0 && code < 11172 && code % 28 ? '이' : '가';
-    return who ? ` · <b class="bl-rest-note">${part}${who}${ga} 같은 기능을 켜고 있어 지금은 쉬어요</b>` : '';
-}
 
-// 1.1.1 시제품 에이드 갈아입기 (ade.js · 기본 꺼짐) — 켜 두면 지금 채팅방이 기억한 에이드와 「이 채팅방 기억 지우기」. ade.js 는 이 창(시작 그래프 밖)에서 바로 불러요(상태 읽기 · 지우기만)
-let adeListOpen = false;   // 「기억한 채팅방」 목록을 펼쳤는지 (창을 다시 그려도 그대로)
-function adeListRows() {
-    const list = adeChatList();
-    if (!list.length) return '';
-    const rows = adeListOpen ? list.map(item => `<div class="salty-row"><span>${esc(item.name)}<small>${esc(item.label)}${item.here ? ' · 지금 채팅방' : ''}</small></span><button class="salty-btn" data-act="ade-forget-key" data-key="${esc(item.key)}" aria-label="${esc(item.name)} 기억 지우기">지우기</button></div>`).join('') : '';
-    return `<div class="salty-btns"><button class="salty-btn" data-act="ade-list" aria-expanded="${adeListOpen}">기억한 채팅방 ${list.length}곳 ${adeListOpen ? '접기' : '보기'}</button></div>${rows}`;
-}
-function adeRows(s) {
-    const q = s.quick || {};
-    const here = q.adeChat === true ? adeChatLabel() : '';
-    return `${cap('에이드 갈아입기', '시제품')}<div class="salty-group">
-        ${row('채팅방마다 다른 에이드', toggle('quick.adeChat', q.adeChat === true), `채팅방(캐릭터 · 그룹)마다 에이드를 기억해요 · 켠 뒤 채팅방에서 에이드를 고르면 그 방에 적히고, 다른 방으로 가면 기본 에이드로 돌아와요 · 밝기(화이트 · 나이트)는 지금 것을 따라요${here ? ` · 이 채팅방: ${esc(here)}` : ''}`)}
-        ${here ? '<div class="salty-btns"><button class="salty-btn" data-act="ade-forget">이 채팅방 기억 지우기</button></div>' : ''}
-        ${q.adeChat === true ? adeListRows() : ''}
-        ${q.adeChat === true || q.adeDaily === true ? row('기본 에이드', `<select data-ade-base aria-label="기본 에이드">${adeFamilies().map(f => `<option value="${f}"${f === (adeBase() || 'blue') ? ' selected' : ''}>${esc(PALETTE_FAMILIES[f]?.label || f)}</option>`).join('')}</select>`, '채팅방 기억이 없는 방에서 쓰는 에이드예요 · 오늘의 에이드를 켜 두면 날마다 이 값이 바뀌어요 · 캐릭터별 스타일이 입혀진 채팅은 그 스타일 그대로예요') : ''}
-        ${row('오늘의 에이드', toggle('quick.adeDaily', q.adeDaily === true), '날마다 에이드가 차례로 바뀌어요(12벌 순서대로 · 커스텀 제외 · 같은 날은 같은 에이드) · 채팅방이 기억한 에이드가 있으면 그쪽이 먼저예요 · 오늘 직접 고른 에이드는 내일까지 그대로예요')}
-    </div>`;
-}
+
 function row(label, control, note = '') {
     labelHistoryControl(label, control);
     return `<div class="salty-row" data-search-anchor="${esc(label)}"><span>${label}${note ? `<small>${note}</small>` : ''}</span>${control}</div>`;
@@ -713,101 +590,20 @@ function stack(label, control, note = '') {
     return `<div class="salty-stack"><span>${label}${note ? `<small>${note}</small>` : ''}</span>${control}</div>`;
 }
 
-// 1.6.0 미트볼 문구: 블루레몬 추천(src/mb-prompt.js) — 단계 고르기 · 지금 채팅 기준 토큰 어림 · 한 번만 싣기 · 덧붙는 글 펼쳐 보기
-const mbNum = n => Number(n).toLocaleString('ko-KR');
-const mbBig = n => (n >= 10000 ? `약 ${(Math.round(n / 1000) / 10).toLocaleString('ko-KR')}만` : `약 ${mbNum(Math.round(n / 100) * 100)}`);
-function mbPromptAll(s) {
-    try { return mbPromptAllText(undefined, s.chat.mbPromptCap ?? 0); } catch { return null; }
-}
-function mbPromptRows(s) {
-    const lv = MB_PROMPT_LEVELS.includes(s.chat.mbPrompt) ? s.chat.mbPrompt : 'off';
-    const n = s.chat.mbPromptCount ?? 9, m = s.chat.mbPromptChars ?? 2000, cap = s.chat.mbPromptCap ?? 0;
-    const tok = v => { try { return mbNum(mbPromptEstimate(v, undefined, n, m, cap)); } catch { return '?'; } };
-    const all = mbPromptAll(s);
-    const allLine = all ? `채팅 전체: 지금 채팅 보이는 메시지 ${mbNum(all.total)}개 · ${mbBig(all.tokens)} 토큰 · 상태창 만들기 1번(5회쯤) = ${mbBig(all.tokens * 5)} 토큰${all.summarized || all.cut || all.dropped ? ` · 상한 때문에 ${[all.summarized ? `오래된 ${mbNum(all.summarized)}개는 기억 요약으로` : '', all.cut ? `${mbNum(all.cut)}개는 앞 1,000자만` : '', all.dropped ? `${mbNum(all.dropped)}개는 뺐어요` : ''].filter(Boolean).join(' · ')}(상한 없이는 ${mbBig(all.full)})` : cap ? '' : ' · 상한 없음 — 다 실어요'}` : '채팅 전체: 지금 채팅을 못 읽었어요';
-    const cost = `요청 1회에 더 드는 토큰(지금 채팅 기준 어림) — 가볍게 약 ${tok('light')} · 마지막 답 전체 약 ${tok('last')} · 최근 답 여러 개 약 ${tok('recent')} · 칸 다시 생성 · AI로 수정은 1회, 상태창 만들기는 5회쯤 보내요 · 어느 단계든 본편 답마다 약 ${mbNum(mbRuleTokens())}(줄 꼴 규칙: 시간 · 장소는 새 값만 · 인물은 한 줄에 한 사람)`;
-    return `${stack('미트볼 문구: 블루레몬 추천', seg('chat.mbPrompt', [['off', '적용 안 함'], ['light', '가볍게'], ['last', '마지막 답 전체'], ['recent', '최근 답 여러 개'], ['all', '채팅 전체']], 'off', 'bl-seg-2col'), switchOf('prompt').desc)}
-            <p class="salty-note">${cost}</p>
-            <p class="salty-note bl-mb-prompt-all" data-keep-note>${allLine}</p>
-            ${row('이번 한 번만 채팅 전체로', `<button class="salty-btn" data-act="mb-prompt-once">${mbPromptOnceActive() ? '거두기' : '한 번만 싣기'}</button>`, '다음 미트볼 생성에만 실어요')}
-            ${slider('chat.mbPromptCap', '채팅 전체: 요청 1회 상한(어림 토큰 · 0 = 없음 · 기본 0 = 다 실어요)', 0, 500000, 10000, 0)}
-            ${lv === 'recent' ? `${slider('chat.mbPromptCount', '마지막 답 앞의 메시지 수', 0, 30, 1, 9)}${slider('chat.mbPromptChars', '앞 메시지마다 읽을 글자 수', 500, 8000, 100, 2000)}` : ''}
-            ${lv !== 'off' ? `<details class="salty-note bl-mb-prompt-peek"><summary>덧붙는 글 보기</summary><pre>${esc(mbPromptBlock(lv))}</pre><pre>${esc(mbRuleBlock())}</pre></details>` : ''}`;
-}
 // 1.7.3 미트볼 맞춤 스위치(src/mb-switch.js): 블루레몬이 미트볼 상태창에 손대는 것 하나하나 — 머리에 전부 끄기 · 켜기, 화면만 바꾸는 것 / 데이터를 고치는 것 두 갈래
 // 1.7.7 줄 밑에는 한마디(22자 안)만 두고, 자세한 설명은 묶음 이름 옆 「?」 창(src/help-sheet.js)으로 — 설정 창의 긴 설명 → 묶음 「?」 와 같은 길이에요
-const MB_FIT_TOP = [
-    ['전부 끄기 · 켜기', '고르는 칸(얼굴 표시 · 미트볼 문구)은 「전부 켜기」로 저절로 고르지 않고, 「전부 끄기」 전에 고른 값으로 돌아가요'],
-    ['원작 그대로 보기 (이 기기)', '켜면 이 기기에서만 맞춤 화면을 통째로 쉬어요(아래 스위치 값은 그대로) · 데이터를 고치는 것 가운데 화면에 붙는 것만 같이 쉬어요 · 이 탭은 그대로 남아요'],
-    ['화면만 바꾸는 것', '미트볼의 자료 · 설정은 그대로 두고 보이는 모양 · 동작만 바꿔요 · 끄면 다시 읽지 않아도 바로 원작 모양이에요'],
-    ['데이터를 고치는 것', '미트볼의 저장 자료 · 설정 값 · AI 요청을 바꿔요 · 끄면 더는 안 고쳐요(이미 고친 기록은 그대로 · 되돌리기는 미트볼 되돌리기)'],
-];
+
 // 스위치 줄 바로 아래에 딸린 줄의 자세한 설명(그 스위치 다음에 실어요)
-const MB_FIT_EXTRA = {
-    face: [['미트볼 글꼴 · 얼굴 표시', '미트볼 상태창 › 꾸미기 화면에도 있어요(「블루레몬 꾸미기」 묶음) · 여기서도 열 수 있어요']],
-    prompt: [['이번 한 번만 채팅 전체로', '추천 — 단계는 그대로 두고, 다음 미트볼 생성(상태창 만들기 · 칸 다시 생성 · AI로 수정)에만 채팅 전체를 실어요 · 미트볼의 상태창 만들기 화면에서도 고를 수 있어요(「채팅 읽기」) · 생성이 끝나고 4분쯤 조용하거나 10분 안에 안 만들면 저절로 원래 단계로 돌아가고 알려요']],
-};
+
 /** 묶음 「?」 창에 실을 것 — id: top(맨 위 네 줄) · 스위치 묶음(look · place · add · tr · data) */
-export function mbFitHelp(id) {
-    if (id === 'top') return { title: '미트볼 맞춤', list: MB_FIT_TOP };
-    if (id === 'up') return { title: '미트볼이 스스로 하게 된 것', list: MB_SWITCHES.filter(mbHanded).map(sw => [sw.name, upWhere(sw.key)]) };   // 통합 1.7.8: 안내 줄의 긴 글은 여기로
-    const group = MB_GROUPS.find(([g]) => g === id); if (!group) return null;
-    // 통합 1.7.8(겹침 걷기 × 다듬기): 일부만 맡긴 스위치의 미트볼 쪽 자리 · 미트볼에도 생긴 같은 뜻의 설정은 줄 밑이 아니라 여기 한 줄 더
-    const upMore = sw => [UP[sw.key]?.part && upHas(sw.key) ? upWhere(sw.key) : '', sw.key === 'hidden' ? upAlso('hidden') : ''].filter(Boolean).join(' · ');
-    return { title: group[1], list: MB_SWITCHES.filter(sw => sw.group === id && !mbHanded(sw)).flatMap(sw => [[sw.name, [sw.more || sw.desc, upMore(sw)].filter(Boolean).join(' · ')], ...(MB_FIT_EXTRA[sw.key] || [])]) };
-}
-const mbFitHelpBtn = (id, name) => `<button type="button" class="bl-help-btn" data-act="mb-fit-help" data-group="${id}" aria-label="${esc(name)} 설명"><i class="fa-solid fa-question" aria-hidden="true"></i></button>`;
-const mbFitHead = (name, id, control, note) => `<div class="salty-row bl-mb-fit-head" data-search-anchor="${esc(name)}"><span><b>${esc(name)}</b>${id ? mbFitHelpBtn(id, name) : ''}<small>${note}</small></span>${control}</div>`;
-function mbFitSwitch(sw, s) {
-    return `<label class="salty-switch"><input type="checkbox" data-act="mb-fit" data-key="${sw.key}" aria-label="${esc(sw.name)}" ${switchOn(s, sw.key) ? 'checked' : ''}><span></span></label>`;
-}
-function mbFitButtons(kind, all = false) {
-    return `<span class="salty-btns bl-mb-fit-btns"><button class="salty-btn" data-act="mb-fit-all" data-kind="${kind}" data-on="0">${all ? '전부 끄기' : '끄기'}</button><button class="salty-btn" data-act="mb-fit-all" data-kind="${kind}" data-on="1">${all ? '전부 켜기' : '켜기'}</button></span>`;
-}
+
 // 이미 있던 켬끔 스위치는 그 키 그대로(변경 기록 · 되돌리기 · 「처음으로」 가 예전처럼) — 「추억 앨범 단추」 만 거꾸로(켬 = 숨기기)라 묶음 스위치로 그려요
-const MB_OLD_TOGGLES = {
-    back: s => toggle('chat.mbBack', s.chat.mbBack !== false),
-    floors: s => toggle('chat.mbMapFloors', s.chat.mbMapFloors !== false),
-    hidden: s => toggle('chat.mbHiddenSync', s.chat.mbHiddenSync !== false),
-    autoen: s => toggle('chat.mbAutoEn', s.chat.mbAutoEn !== false),
-    helpers: s => toggle('chat.mbHelpers', s.chat.mbHelpers !== false),
-};
+
 /** 1.7.7 미트볼이 스스로 하게 돼 테마가 통째로 손을 뗀 스위치인가(일부만 맡긴 것은 스위치가 남아요) */
-const mbHanded = sw => upHas(sw.key) && !UP[sw.key].part;
+
 /** 그런 스위치의 안내 줄 — 스위치 없이 이름과 「미트볼 설정 어디서 켜고 끄는지」 한 줄만(숨긴 표식 data-mb-up 으로 설정 찾기가 이 줄을 찾아요) */
-const mbUpRow = sw => row(sw.name, `<span data-mb-up="${sw.key}" hidden></span>`, '미트볼 설정에서 켜고 꺼요');   // 통합 1.7.8: 줄 밑은 한마디(22자 안) · 어디서 켜고 끄는지(upWhere)는 묶음 「?」 창
-function mbFitRow(sw, s) {
-    if (UP[sw.key]?.part && upHas(sw.key)) return row(sw.name, mbFitSwitch(sw, s), '끄면 그 고르기도 없어요');   // 일부만 맡긴 것(만들기 화면 「채팅 읽기」) — 미트볼 쪽 자리(upWhere)는 묶음 「?」 창
-    if (sw.key === 'hidden' && upAlso('hidden')) return row(sw.name, MB_OLD_TOGGLES.hidden(s), sw.desc);   // 미트볼에도 생긴 같은 뜻의 설정(upAlso)은 묶음 「?」 창
-    if (MB_OLD_TOGGLES[sw.key]) return row(sw.name, MB_OLD_TOGGLES[sw.key](s), sw.desc);
-    if (sw.key === 'prompt') return mbPromptRows(s);
-    if (sw.key === 'face') return `${stack(sw.name, seg('chat.mbFace', [['icon', '아이콘 (원작)'], ['initial', '이름 첫 글자']], 'icon'), sw.desc)}${row('미트볼 글꼴 · 얼굴 표시', '<button class="salty-btn" data-act="mb-deco">열기</button>', '미트볼 꾸미기 화면에도 있어요')}`;
-    return row(sw.name, mbFitSwitch(sw, s), sw.desc);
-}
-function mbFitRaw() {
-    let raw = false; try { raw = localStorage.getItem('bl-ext-view:ss-settings') === 'raw'; } catch { raw = false; }
-    return row('원작 그대로 보기 (이 기기)', `<label class="salty-switch"><input type="checkbox" data-act="mb-fit-raw" aria-label="원작 그대로 보기" ${raw ? 'checked' : ''}><span></span></label>`, '이 기기에서만 맞춤 화면을 쉬어요');
-}
-function mbFitGroups(s) {
-    const handed = MB_SWITCHES.filter(mbHanded);   // 1.7.7 미트볼이 스스로 하게 된 것 — 묶음 · 켜짐 수에서 빼고 맨 아래 안내 줄로
-    const count = kind => { const list = MB_SWITCHES.filter(sw => !sw.choice && !handed.includes(sw) && (kind === 'all' || sw.kind === kind)); return `${list.filter(sw => switchOn(s, sw.key)).length} / ${list.length}개 켜짐`; };
-    const groupRows = (kind) => MB_GROUPS.map(([id, label]) => { const list = MB_SWITCHES.filter(sw => sw.kind === kind && sw.group === id && !handed.includes(sw)); return list.length ? `${kind === 'screen' ? `<p class="salty-note bl-mb-fit-sub">${label}${mbFitHelpBtn(id, label)}</p>` : ''}${list.map(sw => mbFitRow(sw, s)).join('')}` : ''; }).join('');
-    // 1.7.4 미트볼 설정 칸의 「블루레몬」 탭 안(mountMbFit)에만 그려요 — 묶음 제목 · 설명은 그 탭 머리가 맡아요. 갈래는 묶음 안 머리 줄(끄기 · 켜기)로 나눠요
-    return `<div class="salty-group bl-mb-fit">
-            ${mbFitHead('전부', 'top', mbFitButtons('all', true), count('all'))}
-            ${mbFitRaw()}
-            ${mbFitHead('화면만 바꾸는 것', '', mbFitButtons('screen'), count('screen'))}
-            ${groupRows('screen')}
-            ${mbFitHead('데이터를 고치는 것', 'data', mbFitButtons('data'), count('data'))}
-            ${groupRows('data')}
-            ${handed.length ? `<p class="salty-note bl-mb-fit-sub">미트볼이 스스로 하게 된 것${mbFitHelpBtn('up', '미트볼이 스스로 하게 된 것')}</p>${handed.map(mbUpRow).join('')}` : ''}
-        </div>`;
-}
-/** 「채팅 전체」 를 고르거나 한 번만 싣기 전에 한 번 묻는 글 */
-function mbPromptConfirmText(s) {
-    const all = mbPromptAll(s);
-    return `미트볼이 AI 를 부를 때마다 채팅 전체가 실려요.\n지금 채팅은 보이는 메시지 ${all ? mbNum(all.total) : '?'}개 · ${all ? mbBig(all.tokens) : '?'} 토큰(넉넉히 잡은 어림)이에요.\n상태창 만들기는 5번쯤 보내니 한 번에 ${all ? mbBig(all.tokens * 5) : '?'} 토큰이 들어요.`;
-}
+   // 통합 1.7.8: 줄 밑은 한마디(22자 안) · 어디서 켜고 끄는지(upWhere)는 묶음 「?」 창
+
 
 // 묶음 제목 (+ 옆에 옅은 예시)
 function cap(label, hint = '') {
@@ -1060,20 +856,6 @@ function regexStage() {
     </div>`;
 }
 
-// 폰 화면 표본 (3.2.0, 채팅 › 화면 › 폰): 작은 폰 그림 — 몰입 읽기를 켜면 위 바 · 입력창이 비켜났다 돌아오는 것을 되풀이해 보여 주고,
-// 한 손 버튼 줄을 켜면 입력창 위에 버튼 알약이 선다. 모양은 팔레트 변수만 (css/31-styles-panel.css)
-function phoneMock(saved) {
-    const s = zeroView(saved);   // 1.1.5 제로에서는 바 숨기기 · 한 손 줄이 실제로 쉬어요(usage-mode.js zeroView) — 모형도 같은 값으로
-    const lines = widths => `<p>${widths.map(w => (w < 0 ? `<i class="q" style="width:${-w}%"></i>` : `<i style="width:${w}%"></i>`)).join('')}</p>`;
-    const keys = ['swipe', 'swipe', '', 'top', 'bottom', 'jump', 'delLast', '', 'imp', 'cont', 'regen'].filter(key => !key || s.onehand?.[key] !== false);
-    const buttons = s.onehand?.on ? keys.map(key => (key ? '<b></b>' : '<span></span>')).join('') : '';
-    const many = keys.filter(Boolean).length > 7;
-    return `<div class="salty-phonemock${s.reader?.autoHide ? ' is-reader' : ''}${s.onehand?.on ? ' is-onehand' : ''}" aria-hidden="true" inert>
-        <div class="pm-body"><div class="pm-scroll">${lines([96, 90, 62])}${lines([-84, -58])}${lines([94, 88, 91, 40])}${lines([-76])}${lines([92, 86, 70])}${lines([95, 60])}</div></div>
-        <div class="pm-top"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="pm-form">${buttons ? `<div class="pm-onehand${many ? ' is-many' : ''}">${buttons}</div>` : ''}<div class="pm-input"><i></i><u></u></div></div>
-    </div>`;
-}
 
 // 무대 자리 — 탭 맨 위에 붙어 있는 칸. 테마를 끄면 아예 안 그린다:
 // 복사한 규칙이 전부 body.salty 를 요구해서 꺼진 상태에선 맨 글자만 남아 더 헷갈린다
@@ -1087,10 +869,6 @@ function prevBox(attrs, inner = '') {
 
 function chatPreview() {
     return getSettings().enabled ? prevBox('data-pv="chat"') : '';
-}
-
-function regexPreview() {
-    return getSettings().enabled ? prevBox('data-pv="regex"') : '';
 }
 
 function colorStage() {
@@ -1127,21 +905,6 @@ function sampleCut() { return new URL('./preview-art/character.webp', import.met
 // 지금 채팅에 있는 아바타를 빌려 온다 (미리보기에 내 캐릭터가 나온다).
 // 큰 프로필을 꾸밀 때 채팅 사진이 없으면 같은 세라피나 표본으로 크기 · 자르기 · 액자를 확인해요.
 function panelAppearanceSettings() { const s = getSettings(); return themeEnabled(s) ? s : { ...s, enabled: false }; }
-// 1.1.5 이름 줄 단추를 실제처럼: 고정한 메뉴 단추(mes-pins.js — ⋯ 앞, 고른 차례)와 1.0.3 연필 앞 휴지통(quick/mes-delete.js).
-//   켜는 조건은 features.js 와 같아요(테마 켬 · 확장만 아님 · 제로는 zeroView 로 고정 0). 진짜 단추를 옮기지 않고 같은 class 의 빈 칸만 그려요(무대는 inert)
-function prevMarks(stage) {
-    const saved = getSettings(), s = zeroView(saved);
-    const on = s.enabled !== false;
-    const pins = on ? (s.chat?.mesPins || []) : [];
-    const del = on && s.usageMode !== 'extensions' && s.usageMode !== 'zero' && s.quick?.mesDelete === true && !restingFor('quickMesDelete');
-    for (const bar of stage.querySelectorAll('.mes_buttons')) {
-        bar.querySelectorAll(':scope > .bl-pinned, :scope > .bl_mes_del').forEach(el => el.remove());
-        const hint = bar.querySelector(':scope > .extraMesButtonsHint');
-        for (const key of pins) { const el = document.createElement('div'); el.className = `mes_button bl-pinned ${key.split('__')[0]} ${pinLabel(key).icon}`; bar.insertBefore(el, hint); }
-        if (del) { const el = document.createElement('div'); el.className = 'mes_button bl_mes_del fa-solid fa-trash-can'; bar.querySelector(':scope > .mes_edit')?.before(el); }
-    }
-}
-
 function prevFaces(stage) {
     for (const mes of stage.querySelectorAll('.mes')) {
         const mine = mes.getAttribute('is_user') === 'true';
@@ -1197,7 +960,6 @@ function fillPreviews(root) {
             // 떨어졌다 다시 붙은 무대는 ResizeObserver 가 스스로 빠져 있으니 꽂을 때마다 한 번 더 부름
             if (kind === 'chat') {
                 prevFaces(stage);
-                prevMarks(stage);
                 const chatSettings = previewChat(getSettings());
                 if ((chatSettings.weather && chatSettings.weather !== 'off' && getSettings().enabled) || stage._blWeather) import('./weather.js').then(m => m.previewWeather(stage, chatSettings)).catch(() => {});
             }
@@ -1214,7 +976,7 @@ function fillPreviews(root) {
 }
 
 // ───────── 글꼴 ─────────
-const sizeBadge = f => Number.isFinite(Number(f.size)) && Number(f.size) > 0 ? (Number(f.size) >= 1000 ? `${(Number(f.size) / 1000).toFixed(1)}MB` : `${Number(f.size)}KB`) : ''; 
+const sizeBadge = f => Number.isFinite(Number(f.size)) && Number(f.size) > 0 ? (Number(f.size) >= 1000 ? `${(Number(f.size) / 1000).toFixed(1)}MB` : `${Number(f.size)}KB`) : '';
 
 function fontRow(slot, lang, set) {
     const id = set[lang];
@@ -1318,12 +1080,10 @@ function fontBlock(s, slot) {
 
 // ───────── 테마 ─────────
 function tabTheme(s, sub) {
-    if(sub==='etc')return `<div class="salty-group">${row('새 버전 자동 확인', toggle('updateCheck', s.updateCheck !== false), 'GitHub 에 6시간에 한 번 새 판이 있는지 물어요. 끄면 판 알약이 노랗게 빛나지 않아요')}</div><div class="bl-etc-grid"><details class="bl-usage-mode"><summary>사용 모드: <strong>${({both:'테마 + 확장',look:'테마 + QR',theme:'테마만',extensions:'확장만',zero:'블루레몬에이드 제로'})[usageMode(s)]}</strong></summary><div class="bl-usage-mode-body"><label>사용 모드<select data-usage-mode aria-label="사용 모드">${[['look','테마 + QR (확장 없이)'],['both','테마 + 확장'],['theme','테마만'],['extensions','확장만'],['zero','블루레몬에이드 제로 (모양만 · 빠르게)']].map(([v,label])=>`<option value="${v}" ${usageMode(s)===v?'selected':''}>${label}</option>`).join('')}</select></label><p>선택한 모드만 실행해요. 기존 설정은 보관해요.</p><p>테마 + QR 은 테마 모양과 퀵 리플라이 줄 · 접기 · 찾기만 켜요. 내장 도구 · 확장 기능은 불러오지 않아 다른 확장과 덜 부딪혀요.</p><p>제로는 색 · 글꼴 · 말풍선 같은 모양만 켜요. 내장 도구 · 확장 기능 · 성능 보조는 불러오지 않아 가장 가벼워요.</p><button type="button" class="salty-btn" data-usage-apply>저장하고 새로고침</button><span role="status" data-usage-status></span></div></details>
-        <div class="salty-group bl-ext-colors">${row('다른 확장 색 유지', toggle('compat.preserveExtensionColors', !!s.compat?.preserveExtensionColors), '확장 설정 창과 지원되는 팝업이 원래 색을 써요')}${s.compat?.preserveExtensionColors ? extColorList(s) : ''}</div>
-        <div class="salty-group bl-first-run-row" data-search-anchor="처음 설정 다시 보기">${row('처음 설정 다시 보기', '<button type="button" class="salty-btn salty-btn-icon" data-act="first-run" aria-label="처음 설정 다시 보기"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></button>', '팔레트 · 글꼴 · 읽기 방식 · 기기 알림 · 쓰는 방식')}</div></div>`;
+    if(sub==='etc')return `<div class="bl-etc-grid"><div class="salty-group bl-ext-colors">${row('다른 확장 색 유지', toggle('compat.preserveExtensionColors', !!s.compat?.preserveExtensionColors), '확장 설정 창과 지원되는 팝업이 원래 색을 써요')}${s.compat?.preserveExtensionColors ? extColorList(s) : ''}</div>
+        <div class="salty-group bl-first-run-row" data-search-anchor="처음 설정 다시 보기">${row('처음 설정 다시 보기', '<button type="button" class="salty-btn salty-btn-icon" data-act="first-run" aria-label="처음 설정 다시 보기"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></button>', '팔레트 · 글꼴 · 읽기 방식')}</div></div>`;
     // 8.2.5 설치 · 충돌 점검 — 1.0.0 되살림: 무결성표(build-info.js)가 커서 그 화면을 열 때만 받아요(bindHealthSlot)
     // 1.0.1 테마 업데이트 상자(판 목록 · 업데이트 · 새로고침)를 설치 점검 위에 되살려요(bindUpdateSlot)
-    if(sub==='update')return '<div data-update-slot aria-busy="true"></div><div data-health-slot aria-busy="true"></div>';
     if (sub === 'changes') return settingsChanges(s);
     if (sub === 'icons') return roleIconsMarkup(s, { cap, row });   // 7.9.3 단추 아이콘 (role-icons-ui.js)
     if (sub === 'custom') return customBuilder(s);
@@ -1361,7 +1121,7 @@ function tabTheme(s, sub) {
             ${stack('자동 기준', seg('auto.by', [['system', '기기 다크 모드'], ['time', '시간']]))}
             ${s.auto.by === 'time' ? `<div class="salty-row"><span>나이트 시작</span><input type="time" class="salty-time" data-time-path="auto.night" value="${esc(s.auto.night)}" aria-label="나이트 시작"></div><div class="salty-row"><span>화이트 시작</span><input type="time" class="salty-time" data-time-path="auto.day" value="${esc(s.auto.day)}" aria-label="화이트 시작"></div>` : ''}
         </div>` : '';
-    return `${chatPreview()}<div class="bl-palette-tint">${slider(mode === 'dark' ? 'nightTint' : 'lightTint', '배경 테마색 농도', mode === 'dark' ? 1 : .5, 20, .5)}<small>${mode === 'dark' ? '기본 1% · 차콜' : '기본 0.5% · 화이트'}부터 20%까지. 직접 고친 배경색은 유지해요.</small></div><div class="salty-palette-toolbar"><span>${auto ? '자동 · ' : ''}${mode === 'light' ? '화이트' : '나이트'}</span><div class="salty-mode-switch" role="group" aria-label="테마 밝기">${['light', 'dark'].map(kind => `<button type="button" data-act="palette-mode" data-mode="${kind}" aria-label="${kind === 'light' ? '화이트' : '나이트'} 모드" aria-pressed="${!auto && mode === kind}"><i class="fa-regular fa-${kind === 'light' ? 'sun' : 'moon'}" aria-hidden="true"></i></button>`).join('')}<button type="button" data-act="palette-auto" aria-label="자동" aria-pressed="${auto}"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button></div></div>${autoOptions}<div class="salty-palettes">${cards}${custom}</div>${customLibrary(s)}${adeRows(s)}${mixControls(s,{slider,esc})}`;
+    return `${chatPreview()}<div class="bl-palette-tint">${slider(mode === 'dark' ? 'nightTint' : 'lightTint', '배경 테마색 농도', mode === 'dark' ? 1 : .5, 20, .5)}<small>${mode === 'dark' ? '기본 1% · 차콜' : '기본 0.5% · 화이트'}부터 20%까지. 직접 고친 배경색은 유지해요.</small></div><div class="salty-palette-toolbar"><span>${auto ? '자동 · ' : ''}${mode === 'light' ? '화이트' : '나이트'}</span><div class="salty-mode-switch" role="group" aria-label="테마 밝기">${['light', 'dark'].map(kind => `<button type="button" data-act="palette-mode" data-mode="${kind}" aria-label="${kind === 'light' ? '화이트' : '나이트'} 모드" aria-pressed="${!auto && mode === kind}"><i class="fa-regular fa-${kind === 'light' ? 'sun' : 'moon'}" aria-hidden="true"></i></button>`).join('')}<button type="button" data-act="palette-auto" aria-label="자동" aria-pressed="${auto}"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button></div></div>${autoOptions}<div class="salty-palettes">${cards}${custom}</div>${customLibrary(s)}${mixControls(s,{slider,esc})}`;
 
 }
 
@@ -1589,7 +1349,7 @@ function tabText(s, sub) {
                 ${ol.on ? slider('outline.width', '두께', 0.2, 3, 0.1) : ''}
                 ${ol.on ? slider('outline.alpha', '진하기', 0, 100, 1) : ''}
             </div>
-            ${ol.on ? '<p class="salty-note">메시지 본문 전체에 둘러요. 두께는 0.5 안팎이 자연스럽고, 크게 올리면 글자 속이 좁아 보여요. 데우스 대사 색상에만 두르려면 프롬프트 › 데우스 › 대사 색상 가독성 향상을 쓰세요.</p>' : ''}`;
+            ${ol.on ? '<p class="salty-note">메시지 본문 전체에 둘러요. 두께는 0.5 안팎이 자연스럽고, 크게 올리면 글자 속이 좁아 보여요.</p>' : ''}`;
     } else if (sub === 'dialogue') {
         // 대사: 표시 · 형광펜 모양 · 색 → 글자(크기 · 굵기 · 자간) → 글꼴. 2.7.0 부터 한 화면 (미리보기를 접을 수 있어 길어도 됨)
         const marker = s.dialogue.style === 'marker';
@@ -1687,7 +1447,7 @@ function decorControls(prefix, o) {
             <button class="salty-btn" data-act="frame-remove" data-owner="${prefix}">액자 지우기</button>` : ''}
         ${framed ? `<div class="bl-frame-save-row"><input type="text" data-frame-name="${prefix}" aria-label="액자 이름" maxlength="40" placeholder="액자 이름" value="${esc(selected?.name || '')}"><button type="button" class="salty-btn" data-act="frame-save" data-owner="${prefix}">새 액자로 저장</button></div>` : ''}
         <span class="bl-frame-label">내 액자 ${settings.frameLibrary.length} / ${FRAME_LIMIT}</span>
-        <div class="bl-frame-upload-row"><button type="button" class="salty-btn" data-act="mart-import"><i class="fa-solid fa-store" aria-hidden="true"></i><span>마트에서 가져오기</span></button></div>
+        <div class="bl-frame-upload-row"></div>
         <p class="salty-note">불러온 액자는 보관함에 저장돼요. 프로필과 에셋에서 함께 골라 쓸 수 있어요. 그림 액자 · 색을 바꾼 심플 액자는 액자 마트에서 받아요.</p>
         ${settings.frameLibrary.length ? `<div class="bl-frame-library" role="group" aria-label="저장한 액자">${settings.frameLibrary.map(item => { const armed = frameArmed === item.id; return `<div class="bl-frame-item"><button type="button" data-act="frame-use" data-owner="${prefix}" data-id="${esc(item.id)}" class="bl-pick-card ${d.libraryId === item.id ? 'on' : ''}" aria-pressed="${d.libraryId === item.id}">${thumb(item.decor.art, item.name, frameFilter(item.decor))}${fromMart(item.id) ? '<i class="fa-solid fa-cart-shopping bl-frame-mart" role="img" aria-label="마트에서 받음" title="마트에서 받음"></i>' : ''}</button><button type="button" class="bl-frame-x${armed ? ' is-armed' : ''}" data-act="frame-x" data-id="${esc(item.id)}" aria-label="${esc(item.name)} ${armed ? '정말 지우기' : '지우기'}" title="${armed ? '한 번 더 누르면 보관함에서 지워요' : '보관함에서 지우기'}">${armed ? '지우기' : '✕'}</button></div>`; }).join('')}</div>` : ''}
         ${selected ? `<div class="bl-frame-actions"><button type="button" class="salty-btn" data-act="frame-rename" data-owner="${prefix}" data-id="${esc(selected.id)}">이름 바꾸기</button><button type="button" class="salty-btn" data-act="frame-delete" data-id="${esc(selected.id)}">보관함에서 삭제</button></div>` : ''}
@@ -1737,25 +1497,6 @@ function frameControls(prefix, o) {
             + range('edgeShadowBlur', '번짐') + range('edgeShadowSpread', '확장') : ''}
     </div>`;
 }
-// 7.9.9 프로필 여러 개 (multi-avatar/) — 채팅 › 캐릭터 프로필 맨 위. 켬 · 적용 시점 · 원본 섞기는 패널 공통 손잡이(되돌리기 · 저장 규약), 등록 목록 · 정리는 관리 창으로
-function multiAvatarSection(s) {
-    const m = s.multiAvatar || { on: true, when: 'chat', includeCard: true, chars: {} };
-    const chars = SillyTavern.getContext().characters || [];
-    const entries = Object.entries(m.chars || {}).map(([avatar, rec]) => {
-        const ch = chars.find(c => c?.avatar === avatar);
-        const pin = rec.pinned === 'card' ? '원본 고정' : rec.pinned ? `${rec.files.indexOf(rec.pinned) + 1}번 고정` : '';
-        return `<li><img src="/thumbnail?type=avatar&file=${encodeURIComponent(avatar)}" alt="" loading="lazy"><span class="bl-mav-list-name"><b>${esc(ch?.name || avatar)}${ch ? '' : ' <small>(지운 캐릭터)</small>'}</b><small>${rec.files.length}장${pin ? ` · ${pin}` : ''}</small></span><button type="button" class="salty-btn" data-act="mav-open" data-avatar="${esc(avatar)}">열기</button></li>`;
-    }).join('');
-    const ctx = SillyTavern.getContext(), current = !ctx.groupId && ctx.characters?.[ctx.characterId]?.avatar;
-    return `${cap('프로필 여러 개', '시작 인사말처럼 사진도 여러 장')}<div class="salty-group">
-        ${row('프로필 여러 개', toggle('multiAvatar.on', m.on !== false), '캐릭터 선택창 · 채팅 아바타에 등록한 사진 중 하나가 떠요. 카드 PNG 는 그대로예요')}
-        ${m.on !== false ? `${stack('적용 시점', seg('multiAvatar.when', [['message', '답변마다'], ['chat', '채팅방 열 때마다'], ['list', '캐릭터 목록 열 때마다'], ['daily', '하루에 한 번'], ['off', '끔']], undefined, 'bl-seg-2col bl-mav-when'), '「답변마다」는 캐릭터 답변마다 다른 그림이고, 한 번 정한 답변의 그림은 다시 열어도 그대로예요. 나머지는 한 채팅 안에서 같은 그림을 유지해요. 「끔」은 랜덤만 멈추고 고정한 그림은 그대로 써요')}
-        ${row('원본 카드 그림도 섞기', toggle('multiAvatar.includeCard', m.includeCard !== false), '끄면 등록한 사진 중에서만 골라요')}
-        ${entries ? `<div class="salty-label">등록한 캐릭터 (${Object.keys(m.chars).length})</div><ul class="bl-mav-list">${entries}</ul>` : '<p class="salty-note">아직 등록한 캐릭터가 없어요. 캐릭터 편집 화면의 <i class="fa-solid fa-images" aria-hidden="true"></i> 단추나 아래 단추로 사진을 더해요.</p>'}
-        <div class="bl-mav-actions"><button type="button" class="salty-btn bl-tool-primary" data-act="mav-current" ${current ? '' : 'disabled'}>${current ? '지금 캐릭터의 프로필 관리' : '캐릭터 채팅을 열면 관리할 수 있어요'}</button><button type="button" class="salty-btn" data-act="mav-cleanup">남은 파일 정리</button></div>
-        <p class="salty-note">캐릭터를 지워도 사진은 자동으로 지우지 않아요. 「남은 파일 정리」가 지운 캐릭터의 사진과 어디에도 안 적힌 파일을 보여 주고, 확인한 뒤에만 지워요.</p>` : ''}
-    </div>`;
-}
 function profileControls(s, prefix = 'profile') {
     const p = s[prefix];
     const range = (key, label, step = 1) => slider(`${prefix}.${key}`, label, ...PROFILE_RANGE[key], step);
@@ -1779,7 +1520,7 @@ function profileControls(s, prefix = 'profile') {
     </div>${cap('흐림 · 투명도')}<div class="salty-group">
         ${range('fadeY', '위아래 가장자리 (%)')}${range('fadeX', '좌우 가장자리 (%)')}
         ${range('blur', '사진 흐림 (px)', 0.5)}${range('opacity', '사진 진하기 (%)')}
-    </div>${frameControls(prefix, p)}` : ''}${prefix === 'profile' ? multiAvatarSection(s) : ''}`;
+    </div>${frameControls(prefix, p)}` : ''}`;
 }
 
 function tabChat(s, sub) {
@@ -1792,52 +1533,10 @@ function tabChat(s, sub) {
         const css = customCssReport();
         const touch = css.chat.length ? `<p class="salty-note bl-css-touch"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 커스텀 CSS ${css.chat.length}개 규칙이 메시지 칸을 건드려요 — 단추 · 이름 줄이 이상하면 먼저 꺼 보세요<br><small>${css.chat.slice(0, 5).map(esc).join(' · ')}${css.chat.length > 5 ? ' …' : ''}</small></p>` : '';
         const customCss = `${cap('다른 CSS', css.lines ? `커스텀 CSS ${css.lines}줄 · ${css.rules}규칙` : '커스텀 CSS 없음')}<div class="salty-group">${touch}
-            ${row('펼친 카드 아래에 접기 단추',toggle('chat.triangleFold',s.chat.triangleFold??SillyTavern.getContext().extensionSettings?.blue_lemonade_scripts?.enabled?.fold??false),'채팅 카드 맨 아래에서 바로 접어요.')}
             ${row('커스텀 CSS 끄기', toggle('compat.muteCustomCss', !!s.compat?.muteCustomCss), '사용자 설정의 커스텀 CSS 를 테마가 켜진 동안 꺼요 · 지우지는 않아요')}
         </div>
-        ${cap('확장 탭')}<div class="salty-group">
-            ${row('「확장 탭에 보이기」 줄', toggle('headSwitchRows', s.headSwitchRows !== false), '확장 탭 맨 위에 생기는 줄이에요 · 끄면 줄만 사라지고, 이미 제목 줄에 꺼내 둔 스위치는 그대로예요')}
-        </div>
-        ${cap('프롬프트 관리자')}<div class="salty-group">
-            ${row('프롬프트 폴더', toggle('promptFolders.on', s.promptFolders?.on !== false), `프롬프트 목록 아래 도구 줄의 폴더 단추로 항목을 폴더로 묶어 접고 펼쳐요 · 머리 줄에서 켜진 수 · 토큰 합 · 모두 켜기 · 하나만 켜기(택1) · 구분선으로 자동 만들기 · 줄과 보내는 순서는 그대로이고 끌어 옮기면 놓인 자리의 폴더로 들어가요 · 폴더는 프리셋마다 따로 기억해요${restNote('promptFolders')}`)}
-            ${row('프롬프트 켜짐 묶음', toggle('promptSaves.on', s.promptSaves?.on === true), `프롬프트 목록 위에 칩 줄이 생겨요 · 「＋」로 지금 켜고 끈 상태를 이름 붙여 저장하고, 칩을 누르면 한 번에 그 상태로 돌아가요(알림의 ↶ 로 되돌려요) · ✎ 로 덮어쓰기 · 이름 바꾸기 · 순서 바꾸기 · 지우기를 해요 · 묶음은 프리셋마다 따로 기억하고 프리셋 파일은 안 건드려요${restNote('promptSaves')}`)}
-            ${row('프리셋 목록 폴더', toggle('presetFolders.on', s.presetFolders?.on === true), `프리셋 고르기 칸(채팅 완성)을 누르면 폴더로 묶인 목록이 떠요 · 폴더 머리를 눌러 접고 펴요 · ⋯ 로 이름 · 넣을 프리셋 · 순서를 바꾸거나 폴더를 지우고, 맨 아래 「새 폴더」로 더해요 · 프리셋 파일은 그대로이고 폴더만 테마 설정에 기억해요${restNote('presetFolders')}`)}
-        </div>
-        ${cap('캐릭터 관리')}<div class="salty-group">
-            ${row('최근 채팅 · 채팅 폴더', toggle('chatOrganizer.on', s.chatOrganizer?.on === true), `캐릭터 관리 서랍 위에 「캐릭터 · 최근 채팅 · 폴더」 탭을 더해요 · 캐릭터를 넘나드는 최근 대화를 찾고 고정하고, 채팅을 폴더로 묶고(하위 폴더 3단), 여러 채팅을 골라 폴더로 옮기거나 지워요 · 지울 때는 두 번 물어요 · 켤 때만 불러와요${restNote('chatOrganizer')}`)}
-        </div>
-        ${cap('API 연결')}<div class="salty-group">
-            ${row('API 서버 상태', toggle('apiStatus.on', s.apiStatus?.on === true), `API 연결 서랍의 연결 상태 줄 끝에 지금 연결(Chat Completion 소스 · 모델)의 공식 서버 상태를 작은 점으로 보여 줘요 · 누르면 구성 요소 · 진행 중 사고 · 공식 상태 페이지 · 다른 공급자를 한눈에 봐요 · 생성이 실패했을 때 공식 상태도 나쁘면 알림에 한 줄을 붙여요 · 켜 두면 각 회사 공식 상태 페이지(status.claude.com 등 바깥 주소)를 창을 열 때 · 생성이 실패했을 때 · 10분마다(탭이 숨으면 쉼) 읽어요 — 대화 · 키 · 사용자 정보는 보내지 않아요`)}
-        </div>
-        ${cap('로그 복사')}<div class="salty-group">
-            ${row('로그 복사', toggle('logCopy.on', s.logCopy?.on !== false), '채팅에서 글을 끌어 고르면 뜨는 줄에 「로그 복사」가 생겨요 · 받는 쪽에 같은 글꼴이 없으면 비슷한 기본 글꼴로 보여요')}
-        </div>
         ${cap('메시지 편의')}<div class="salty-group">
-            ${row('고른 글 고치기', toggle('quick.selEdit', s.quick?.selEdit === true), `채팅에서 글을 끌어 고르면 뜨는 줄에 「고치기」가 생겨요 · 고른 부분의 원래 글만 작은 창에서 고쳐요(메시지 전체 편집을 안 열어도 돼요) · 자리가 확실하지 않으면 고치지 않고 알려 줘요 · 번역문이 있는 메시지는 번역기의 「번역문 수정」을 써요 · 고친 뒤 알림의 ↶ 로 되돌려요${restNote('quickSelEdit')}`)}
-            ${row('번역문도 고치기', toggle('quick.selEditTr', s.quick?.selEditTr === true), `(시제품) 번역문이 있는 메시지에서도 「고치기」가 떠요 · 원문은 그대로 두고 화면의 번역문만 고쳐요(실리태번 내장 번역처럼 번역문을 메시지에 담는 경우) · 번역기 확장(ST-Interpres · llm-translator)이 따로 보여 주는 번역 칸은 그 번역기의 「번역문 수정」을 써요 · 고친 뒤 편집 알림(사건)을 보내지 않아서 번역 확장이 다시 번역해 고친 글을 덮지 않아요${restNote('quickSelEdit')}`)}
-            ${row('여기부터 · 여기까지', toggle('quick.selSpan', s.quick?.selSpan !== false), '여러 화면에 걸친 글을 한 번에 골라요 · 글을 고르면 뜨는 줄의 「여기부터」로 시작을 찍고, 굴린 뒤 끝낼 곳의 글을 골라 「여기까지」를 누르면 그 사이가 한 선택이 돼요 · 시작 표시는 취소 · 채팅 바꾸기 · 5분 뒤에 사라져요')}
-            ${row('로어북 스캔에서 상태창 글 빼기', toggle('quick.wiSkip', s.quick?.wiSkip === true), '로어북이 키워드를 찾을 때 코드 칸(\`\`\`)과 접는 칸(details) 안의 글은 보지 않아요 · 상태창 · 트래커에 적힌 낱말 때문에 엉뚱한 항목이 켜지는 것을 막아요 · AI 에게 보내는 글은 그대로예요 · 이 테마 뒤에 도는 다른 확장은 그 사이 뺀 글을 볼 수 있어요')}
             ${row('퀵 리플라이 줄 접기', toggle('quick.qrFold', s.quick?.qrFold === true), '입력창 요술봉 뒤 ⌃ 단추로 퀵 리플라이 줄을 통째로 접고 펼쳐요 · 접은 상태를 기억해요 · 켜 둔 동안 줄 앞의 「QR 접기 단추」(채팅 › 화면)는 쉬고, 끄면 그 단추와 접어 둔 상태가 그대로 돌아와요 · Simple QR Bar Toggle 확장을 따로 쓰고 있으면 그쪽을 써요')}
-            ${s.quick?.qrFold === true && s.usageMode !== 'zero' ? addonCreditHtml('qrtoggle') : ''}
-            ${row('연필 옆 지우기 단추', toggle('quick.mesDelete', s.quick?.mesDelete === true), `메시지 이름 줄의 연필(편집) 앞에 휴지통을 둬요 · 확인 창을 거쳐 지워요 · 한 번 누르면 실리태번 확인 창이 뜨고, 다른 답이 여럿인 마지막 답이면 스와이프만 지울지도 골라요 · 답을 만드는 중에는 안 지워요${restNote('quickMesDelete')}`)}
-            ${row('메시지 범위 지우기', toggle('quick.rangeDelete', s.quick?.rangeDelete !== false), `옵션 메뉴(☰)의 「메시지 삭제」 아래에 「범위 지우기」가 생겨요 · 처음 메시지와 끝 메시지를 누르면 그 사이만 지워요(실리태번 기본은 누른 메시지부터 끝까지) · 지우기 전에 몇 개인지 한 번 더 물어요${restNote('quickRangeDelete')}`)}
-        </div>
-        ${cap('단추 설명')}<div class="salty-group">
-            ${row('단추 길게 누르면 설명 보기', toggle('longpressHelp', s.longpressHelp !== false), '실리태번 · 테마 단추를 꾹 누르면 무슨 기능인지 작은 창으로 알려 줘요 · PC 는 마우스를 올려 두면 풍선 글로 보여요 · 짧게 누르면 원래 동작 그대로예요')}
-        </div>
-        ${cap('실리태번 한국어')}<div class="salty-group">
-            ${row('한국어 화면 다듬기', toggle('koUi', s.koUi !== false), '실리태번 화면에 영어로 남은 글과 어색한 번역을 자연스러운 한국어로 바꿔요 · 실리태번 언어가 한국어일 때만 바꾸고, 켜고 끈 것은 새로고침 뒤에 적용돼요')}
-        </div>
-        ${cap('채팅 저장')}<div class="salty-group">
-            ${row('빈 채팅 덮어쓰기 막기', toggle('chat.emptyGuard', s.chat.emptyGuard !== false && SillyTavern.getContext().extensionSettings?.save_dedupe?.emptyGuard !== false), '채팅을 다시 불러오는 사이나 불러오기가 실패했을 때, 메시지가 있던 채팅 파일을 빈 채팅으로 덮어 날아가지 않게 그 저장을 막고 알려 줘요 · 직접 지워 비운 채팅은 그대로 저장해요 · 성능 보조를 켜지 않아도 돼요(성능 보조 › 저장 정리의 체크와 같은 설정이에요)')}
-            ${stack('새 채팅에 직전 작가 노트', seg('chat.noteCarry', [['ask', '물어보기'], ['always', '늘 가져오기'], ['off', '안 함']], 'ask'), '같은 캐릭터 · 그룹에서 새 채팅을 열었는데 작가 노트가 비어 있으면 직전 채팅의 노트(글 · 깊이 · 간격 · 자리 · 역할)를 가져와요 · 캐릭터 노트나 기본 노트가 채운 채팅은 그대로예요 · 마지막 노트는 이 기기 브라우저에만 캐릭터마다 하나 남고(설정 백업 · 내보내기에 안 섞여요), 작가 노트 창의 「마지막으로 쓰던 노트 불러오기」로 되살려요')}
-        </div>
-        ${cap('설정 찾기')}<div class="salty-group">
-            ${row('AI 로 설정 바꾸기', toggle('searchAi.on', !!s.searchAi?.on), `검색창에 「AI 에게 맡기기」가 생겨요 · 누를 때만 요청 한 번(설정 목록 + 검색 문장, 대화는 안 보내요) · 요청 한 번 약 <b data-search-ai-tokens>…</b> 토큰`)}
-            ${s.searchAi?.on ? '<div data-search-ai-connection><p class="salty-note">연결 설정을 불러오는 중…</p></div>' : ''}
-        </div>
-        ${cap('다른 기기')}<div class="salty-group">
-            ${row('다른 기기 변경 알림', toggle('syncWatch', s.syncWatch !== false), '이 채팅이 다른 기기에서 바뀌면 위에 띠를 띄우고, 덮어쓰기 전에 물어요')}
         </div>
         ${cap('입력창')}<div class="salty-group">
             ${row('입력창 높이 고정', toggle('inputBox.hold', s.inputBox?.hold === true), '입력 중 자동 수정 밑줄이 잠깐 다른 줄에 보이면 켜 보세요 · 입력창을 다섯 줄 높이로 두고 넘치면 안에서 스크롤해요')}
@@ -1845,38 +1544,21 @@ function tabChat(s, sub) {
         </div>
         ${cap('진단', '지금 상태를 한 덩어리로')}<div class="salty-group">
             ${row('진단 복사', '<button class="salty-btn salty-btn-icon" data-act="diag-copy" aria-label="진단 복사"><i class="fa-solid fa-copy" aria-hidden="true"></i></button>', '버전 · 화면 · 표시 옵션 · 커스텀 CSS · 확장 · 최근 오류(번역 중단 이유)를 글로 복사해요. 댓글에 붙여 넣으면 돼요')}
-            ${row('진단 파일 만들기', '<button class="salty-btn salty-btn-icon" data-act="diag-file" aria-label="진단 파일 만들기"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i></button>', '판 · 켜진 기능 · 최근 오류 · 메시지 하나의 번역 검사를 JSON 파일 하나로')}
         </div>
 `;
         return `${customCss}`;
     }
     if (sub === 'screen') {
-        // 1.5.2 미트볼 꾸미기 칸(글꼴 · 얼굴 표시 · 색 톤): 사용자 「블루레몬에 넣지 말고 미트볼 꾸미기 쪽에」 — 보통 때는 이 화면에 안 보이고,
-        //   미트볼 꾸미기의 「글꼴 고르기」 · 위 안내 줄 · 검색 · 변경한 설정에서 왔을 때(ui.mbOnly)만 이 세 칸만 그려요(글꼴 고르개는 테마 것 그대로)
-        if (ui.mbOnly) return `${cap('미트볼 꾸미기', '미트볼 상태창에만 걸리는 칸이에요 · 미트볼 상태창 › 꾸미기에서도 바꿀 수 있어요')}<div class="salty-group">
-            ${stack('미트볼 얼굴 표시', seg('chat.mbFace', [['icon', '아이콘'], ['initial', '이름 첫 글자']], 'icon'), '미트볼 상태창에서 사람 얼굴이 나오는 자리(프로필 · 관계 · 띠의 속마음 …)를 동물 아이콘 대신 이름 첫 글자로 보여요 · 첫 글자가 같은 사람끼리는 두 글자 · 사람마다 고른 아이콘은 그대로 남아 있어 되돌리면 돌아와요')}
-            ${fontBlock(s, 'mb')}
-            ${s.chat.mbFace === 'initial' ? stack('프로필 얼굴', seg('chat.mbFaceLook', [['color', '색만'], ['letter', '글자']], 'color'), '사람마다 정해 둔 색(TTS · 프리셋)이 있는 동그라미를 색만으로(디스코드 프로필처럼 · 이름은 옆에 그대로) 또는 색 위에 첫 글자로 보여요 · 정해 둔 색이 없는 사람은 어느 쪽이든 첫 글자예요') : ''}
-            ${s.chat.mbFace === 'initial' ? row('사람마다 색 톤', toggle('chat.mbFaceTone', s.chat.mbFaceTone === true), '이름 첫 글자 동그라미의 면 색을 사람마다 팔레트 안 네 가지 톤으로 달리해요 · 끄면(기본) 같은 톤 하나') : ''}
-        </div>`;
         const stFade = !!SillyTavern.getContext().powerUserSettings?.stream_fade_in; // 실리태번 쪽 페이드 인 (무거움) — 켜져 있으면 끄는 줄을 같이 보여 줌
         return `${chatPreview()}<div class="salty-group">
             ${stack('아이콘', seg('chat.icons', [['line', '선 아이콘'], ['default', '기본']]))}
             ${row('배경 이미지 비치기', toggle('chat.bgImage', s.chat.bgImage), '끄면 깨끗한 종이색 바탕이에요')}
             ${s.chat.bgImage ? slider('chat.bgAlpha', '채팅 바탕 농도', 0, 100, 1, 82) : ''}
             ${s.chat.bgImage ? '<p class="salty-note">100이면 채팅 영역과 입력창 둘레를 테마 바탕색으로 완전히 덮어요. 내 메시지 면도 같은 농도를 따라가요.</p>' : ''}
+            ${stack('적힌 글자색', segMulti('chat.unifyInline', [['keep', '그대로', { 'chat.unifyInline': false, 'chat.toneInline': false }], ['tone', '톤 맞추기', { 'chat.unifyInline': false, 'chat.toneInline': true }], ['theme', '테마 색으로', { 'chat.unifyInline': true }]], s.chat.unifyInline ? 'theme' : s.chat.toneInline ? 'tone' : 'keep'), '톤 맞추기: 색은 그대로 두고 채도 · 밝기만 테마에 맞춰요(글자 색이든 형광펜 색이든). 테마 색으로: 메시지에 적힌 글자색을 무시하고 테마 글자색으로 칠해요')}
+            ${!s.chat.unifyInline && s.chat.toneInline ? (PALETTES[s.palette]?.mode === 'dark' ? slider('chat.tone.dark.s', '글자색 채도', 0, 100, 1) + slider('chat.tone.dark.l', '글자색 밝기', 10, 90, 1) : slider('chat.tone.light.s', '글자색 채도', 0, 100, 1) + slider('chat.tone.light.l', '글자색 밝기', 10, 90, 1)) : ''}
             ${row('글자색 대비 맞추기', toggle('chat.inkContrast', s.chat.inkContrast !== false), '메시지에 적힌 글자색이 바탕에 묻히면 색은 두고 밝기만 바꿔 잘 보이게 해요 · 저장된 글은 그대로예요')}
             ${row('이름표를 인물 색으로', toggle('chat.namePeople', s.chat.namePeople === true), '채팅 이름표를 그 사람에게 정해 둔 색(TTS 대사 색 · 프리셋 색)으로 칠해요 · 색이 없는 사람은 지금 이름 색 그대로 · 바탕에 묻히면 밝기만 맞춰요')}
-            ${row('고르기 목록 팝업', toggle('chat.selectPop', s.chat.selectPop !== false), '모델 · 프리셋 같은 고르기 목록을 테마가 그린 팝업으로 띄워요 · 끄면 폰 기본 목록이에요')}
-            ${row('색 고르기 팝업', toggle('chat.colorPop', s.chat.colorPop !== false), '색 칸을 누르면 테마 색 고르기가 떠요')}
-            ${row('큰 숫자는 쉼표로', toggle('chat.numComma', s.chat.numComma !== false), '숫자 칸의 30000 을 30,000 으로 보여 줘요 · 누르면 원래대로, 값은 그대로')}
-            ${row('이전 메시지 저절로 불러오기', toggle('chat.showMoreAuto', s.chat.showMoreAuto !== false), '위로 올리다 채팅 맨 위 「이전 메시지 더 보기」에 가까워지면 누르지 않아도 미리 불러와요. 불러온 뒤에도 보던 자리는 그대로예요')}
-            ${row('긴 채팅의 화면 밖 메시지 가볍게', toggle('chat.chatLight', s.chat.chatLight !== false), '메시지가 60개 이상 그려져 있으면 화면 밖 메시지의 스타일 · 배치 계산을 건너뛰어요(화면 가까이 오면 다시 그려요). 긴 채팅에서 페르소나 설명 · 전개 지시 같은 칸에 글자를 칠 때 덜 끊겨요 · 마지막 메시지 · 편집 중 · 메뉴 열린 메시지는 그대로예요')}
-            ${row('입력 중 목록 갱신 미루기', toggle('chat.personaDefer', s.chat.personaDefer !== false), '페르소나 설명을 치는 동안은 목록 카드의 설명 글 · 토큰 수 갱신을 잠깐 미루고, 손을 멈추거나 칸을 떠날 때(다른 곳 누르기 · 서랍 닫기 · 페르소나 바꾸기) 한 번에 적어요. 저장되는 글은 같아요')}
-            ${row('새 답 첫 줄로 가는 단추', toggle('chat.replyTop', !!s.chat.replyTop), '긴 답이 끝나 첫 줄이 위로 지나가 있으면 ↑ 아이콘이 떠요 · 첫 줄이 보이면 사라져요')}
-            ${row('토큰 수 누르면 내역', toggle('chat.sentTokens', s.chat.sentTokens !== false), '메시지 머리 토큰 수를 누르면 생각 · 본문 · 다음 프롬에 들어가는 양을 한 줄씩 보여 줘요')}
-            ${row('원어 대사 뒤 영어 풀이 접기', toggle('chat.glossFold', s.chat.glossFold !== false), '번역본을 볼 때 일본어 대사 바로 다음 줄의 영어 풀이(따옴표 기울임 한 줄)를 접어요 · 같은 말이 두 번 보이지 않게 · 원문은 그대로')}
-            ${row('웹 검색 · 출처 표시', toggle('chat.webSearchMarks', s.chat.webSearchMarks !== false), '웹 검색을 쓴 답에 지구 표시를 붙여요 · 답의 낱말을 꾹 누르면 진동과 함께 어디서 왔는지 한 줄로 보여요')}
             ${row('페르소나 입력창 높이 2배', toggle('chat.personaTall', !!s.chat.personaTall), '페르소나 본문 칸을 세로로 늘려요 · 끄면 원래 높이로 돌아와요')}
             ${row('채팅 입력창 숨기기', toggle('chat.hideSendTextarea', !!s.chat.hideSendTextarea), '입력창만 숨기고 보내기 · 퀵 리플라이 단추는 그대로예요. 단추만 쓰는 배치에 맞아요')}
             ${splashRow()}
@@ -1889,22 +1571,12 @@ function tabChat(s, sub) {
             ${s.chat.hiddenFade ? row('마우스 올리면 진하게', toggle('chat.hiddenHover', s.chat.hiddenHover !== false), '폰에서는 누르는 동안 진하게 보여요') : ''}
             ${row('추론 요청을 끄면 지난 추론도 숨기기', toggle('chat.reasoningFollow', s.chat.reasoningFollow !== false), '실리태번 「모델 추론 요청」을 따라가요 · 켜면 다시 보여요')}
         </div>
-        ${cap('가볍게', '폰이 느릴 때')}<div class="salty-group">
-            ${row('아바타는 가까워질 때 받기', toggle('chat.lazyAvatars', s.chat.lazyAvatars !== false), '캐릭터 · 페르소나 목록의 화면 밖 아바타는 스크롤해 가까워질 때 받아요 · 캐릭터가 많을 때 목록이 빨리 떠요' + restNote('lazyAvatars'))}
-            ${row('검색은 글자 조합이 끝난 뒤', toggle('chat.searchIme', s.chat.searchIme !== false), '캐릭터 · 월드인포 · 페르소나 · 채팅 파일 · 그룹 멤버 검색 칸에 한글을 조합하는 동안은 찾지 않고, 글자가 완성되고 0.3초 뒤에 한 번만 찾아요' + restNote('searchIme', '캐릭터 검색 칸은 '))}
-            ${row('코드 색 입히기 끄기', toggle('chat.codePlain', !!s.chat.codePlain), '코드 블록이 많은 채팅에서 폰이 느릴 때 켜요 · 메시지 코드 블록의 구문 강조를 건너뛰어요 · 이미 그려진 메시지는 다시 그릴 때부터 적용돼요' + restNote('codePlain'))}
-            ${row('월드인포 긴 목록 가볍게', toggle('chat.worldInfoLight', s.chat.worldInfoLight !== false), '한 쪽에 항목이 80개 이상 보이면 화면 밖 접힌 항목은 그리지 않고 두어 스크롤이 덜 끊겨요 · 펼친 항목 · 끌고 있는 항목은 그대로예요' + restNote('worldInfoLight'))}
-        </div>
-        ${cap('메시지 단추', '··· 메뉴 밖에 늘 보일 단추')}<div class="salty-group">
-            ${mesPinPicker(s)}
-            ${row('뒤로 가기로 창 닫기', toggle('chat.backClose', s.chat.backClose !== false), '폰의 뒤로 가기를 누르면 테마가 연 창(설정 · 로그 복사 · 애드온 창 · 확인 창 · 목록 팝업 · 메뉴)이 맨 위부터 한 겹씩 닫혀요 · 창이 없을 때는 원래대로예요 · 끄면 뒤로 가기가 창을 안 닫고 원래대로(페이지 뒤로) 가요 · 미트볼 창은 아래 스위치를 따라가요')}
-        </div>
         ${cap('퀵 리플라이')}<div class="salty-group bl-control-grid bl-qr-controls">
             <div class="bl-inline-preview" data-pv="qr">${qrSample(s.chat.qrFind !== false && globalThis.quickReplyApi?.settings?.isEnabled === true, s.chat.qrCtxNames === true, s)}</div>
             ${row('하위 목록 단추에 세트 이름', toggle('chat.qrCtxNames', s.chat.qrCtxNames === true), '하위 세트를 묶은 QR 은 오른쪽 ⋮ 를 누르면 목록이 열려요. 켜면 ⋮ 대신 그 세트 이름을 보여요')}
-            ${row('QR 검색 단추', toggle('chat.qrFind', s.chat.qrFind !== false), '실리태번의 QR 사용하기를 켰을 때만 보여요. 과일 · 데우스 빠른 설정은 이 조건과 상관없어요')}
-            ${row('QR 접기 단추', toggle('chat.qrFold', s.chat.qrFold !== false), `${s.quick?.qrFold === true && s.usageMode !== 'zero' ? '<b class="bl-rest-note">요술봉 뒤 접기를 쓰는 동안 쉬어요</b> ' : ''}줄 앞에 접기 · 펴기 단추를 둬요. 접으면 단추만 남고 퀵 리플라이 단추는 숨어요 · 접힌 상태는 기억해요`)}
-            ${row('QR 책장', toggle('qrShelf.on', s.qrShelf?.on === true), `줄 앞에 책 단추를 둬요 · 누르면 모든 QR 을 즐겨찾기 · 최근 · 이 봇 · 세계관 · 카테고리 칸으로 모아 찾고 눌러요(줄을 접어도 책 단추는 남아요) · QR 마다 이름 · 설명 · 카테고리를 붙이고 숨길 수 있어요(테마 설정에만 적고 QR 원본은 그대로) · 「AI 정리」는 누를 때만, 보낼 개수 · 토큰을 묻고 지금 연결로 한 번 보내요 · 다른 확장이 결과 보관함을 열어 두면 답을 채팅 대신 보관함으로 보낼 수도 있어요${restNote('qrShelf')}`)}
+            ${row('QR 검색 단추', toggle('chat.qrFind', s.chat.qrFind !== false), '실리태번의 QR 사용하기를 켰을 때만 보여요')}
+            ${row('QR 접기 단추', toggle('chat.qrFold', s.chat.qrFold !== false), `${s.quick?.qrFold === true ? '<b class="bl-rest-note">요술봉 뒤 접기를 쓰는 동안 쉬어요</b> ' : ''}줄 앞에 접기 · 펴기 단추를 둬요. 접으면 단추만 남고 퀵 리플라이 단추는 숨어요 · 접힌 상태는 기억해요`)}
+            ${row('QR 책장', toggle('qrShelf.on', s.qrShelf?.on === true), `줄 앞에 책 단추를 둬요 · 누르면 모든 QR 을 즐겨찾기 · 최근 · 이 봇 · 세계관 · 카테고리 칸으로 모아 찾고 눌러요(줄을 접어도 책 단추는 남아요) · QR 마다 이름 · 설명 · 카테고리를 붙이고 숨길 수 있어요(테마 설정에만 적고 QR 원본은 그대로) · 「AI 정리」는 누를 때만, 보낼 개수 · 토큰을 묻고 지금 연결로 한 번 보내요 · 다른 확장이 결과 보관함을 열어 두면 답을 채팅 대신 보관함으로 보낼 수도 있어요`)}
             ${stack('자리', seg('chat.qrPlace', [['bottom', '입력창 아래'], ['top', '입력창 위']], 'bottom'), '입력창 옆에 아이콘이 많으면 위가 넓어요')}
             ${stack('넘기기', seg('chat.qrScroll', [['x', '가로 스크롤'], ['y', '세로 스크롤']]))}
             ${s.chat.qrScroll === 'y' ? slider('chat.qrRows', '보이는 줄', 1, 4, 1, 2) : ''}
@@ -1912,17 +1584,13 @@ function tabChat(s, sub) {
         ${cap('날씨')}<div class="salty-group">
             ${row('생성 · 편집 중 날씨 쉬기', toggle('chat.weatherAutoRest', s.chat.weatherAutoRest), '답을 받거나 글을 쓰는 동안 멈추고, 끝나면 이어져요.')}
             ${row('글 읽기 우선', toggle('chat.weatherReadability', s.chat.weatherReadability), '날씨를 조금 옅게 하고, 그림자를 따로 쓰지 않을 때 글자 그림자를 자동으로 보완해요.')}
-            ${sceneSoundMarkup(s, { row, stack, slider, toggle })}
 
-            ${stack('채팅 뒤 효과', weatherSeg(s), weatherMode(s) === 'tracker' && !s.deus?.on ? '미트볼 상태창의 오늘 날씨를 따라가요. 데우스 트래커 · 상태창 글은 데우스 호환을 켜면 같이 읽어요' : weatherMode(s) === 'tracker' ? '트래커 날씨를 읽어 비 · 눈 · 안개 · 햇살 · 밤의 별을 보여요. 안개비 · 여우비처럼 둘이면 겹쳐요' : '')}
+            ${stack('채팅 뒤 효과', weatherSeg(s))}
             ${weatherMode(s) === 'custom' ? weatherImageControls(s) : ''}
             ${['sun','star','firefly','shadow','breeze','lemon','petal'].includes(weatherMode(s)) ? row('그림 효과 사용',toggle('chat.weatherIllustrated',s.chat.weatherIllustrated).replace('<input','<input aria-label="그림 효과 사용"'),'기본은 작고 단순하게. 켜면 이전 그림체를 골라 쓸 수 있어요.') : ''}
             ${s.chat.weatherIllustrated && ['sun','star','firefly','shadow','breeze','lemon','petal'].includes(weatherMode(s)) ? stack('그림 스타일',seg('chat.weatherArtStyle',[['real','실사풍'],['anime','일러스트풍'],['cel','셀 애니풍']],'real'),'색과 움직임은 그대로, 그림의 느낌만 바꿔요. 날씨마다 기억해요.') : ''}
             ${['rain','snow'].includes(weatherMode(s)) ? slider('chat.weatherAmount', weatherMode(s)==='rain'?'비의 양':'눈의 양', 0, 200, 1, 100)+'<p class="salty-note">100%가 기본 양이에요. 숫자를 직접 입력해도 돼요.</p>' : !['off', 'tracker'].includes(weatherMode(s)) ? stack('세기', seg('chat.weatherLevel', [[1, '약하게'], [2, '보통'], [3, '강하게']])) : ''}
-            ${weatherMode(s) === 'tracker' ? `${row('날씨 따라가기: 상태창', toggle('chat.weatherFollowMeatball', s.chat.weatherFollowMeatball !== false), '상태창(미트볼 상태창 등) 달력이 켜진 채팅이면 그 오늘 날씨를 먼저 따라가요. 없거나 달력이 꺼져 있으면 트래커 · 상태창 글을 봐요.')}
             <p class="salty-note">세기 · 색 · 모양은 그 날씨를 직접 골랐을 때 맞춰 둔 값을 그대로 써요. 비는 비대로, 눈은 눈대로요.</p>
-            <button type="button" class="salty-btn bl-weather-skip-fold" data-act="weather-skip-fold" aria-expanded="${!!ui.weatherSkipOpen}">제외할 날씨${(s.chat.weatherTrackerSkip || []).length ? ` · ${s.chat.weatherTrackerSkip.length}` : ''} <i class="fa-solid fa-chevron-${ui.weatherSkipOpen ? 'up' : 'down'}"></i></button>
-            ${ui.weatherSkipOpen ? `<div class="salty-seg bl-weather-choices bl-weather-skip">${[['rain', '비'], ['snow', '눈'], ['fog', '안개'], ['sun', '햇살'], ['star', '별'], ['rainbow', '무지개'], ['breeze', '흩날림']].map(([value, label]) => `<button data-act="weather-skip" data-value="${value}" aria-pressed="${(s.chat.weatherTrackerSkip || []).includes(value)}" class="${(s.chat.weatherTrackerSkip || []).includes(value) ? 'on' : ''}">${label}</button>`).join('')}</div><p class="salty-note">고른 날씨는 트래커에 나와도 화면에 그리지 않아요.</p>` : ''}` : ''}
             ${weatherMode(s) !== 'off' ? `${slider('chat.weatherBubble', '내 메시지 농도', 30, 100, 1, 70)}<p class="salty-note">날씨를 켠 동안 내 메시지 면(말풍선 · 카드 · 테이블)이 이만큼만 칠해져 그 뒤의 날씨가 비쳐요. 100이면 불투명해요.</p>` : ''}
             ${weatherMixing(s) && s.chat.weather2 && s.chat.weather2 !== 'off' ? ['rain','snow'].includes(s.chat.weather2) ? slider('chat.weather2Amount', s.chat.weather2==='rain'?'함께 내리는 비의 양':'함께 내리는 눈의 양',0,200,1,100) : stack('둘째 날씨 세기', seg('chat.weather2Level', [[1, '약하게'], [2, '보통'], [3, '강하게']], 2), '둘째 날씨의 세부 값은 그 날씨를 첫째로 골랐을 때 맞춰 둔 값을 써요') : ''}
         </div>
@@ -1948,15 +1616,7 @@ function tabChat(s, sub) {
             ${slider('chat.weatherSway', '흔들림', 0, 300, 1, 100)}
             ${slider('chat.weatherSpin', '회전', 0, 300, 1, 100)}
             ${s.chat.weather==='meteor'?`${stack('유성우 도는 방향',seg('chat.weatherOrbitDirection',[['left','왼쪽으로 · 반시계'],['right','오른쪽으로 · 시계']]))}${slider('chat.weatherCurvature','유성우 곡률',0,100,1,65)}${slider('chat.weatherOrbitSize','유성우 원 크기',40,240,1,100)}<p class="salty-note">곡률 0은 직선, 100은 원형 궤도예요. 원이 작으면 유성이 많아지고, 크면 넓은 원을 따라 적게 보여요. 각도로 궤도의 방향을 기울여요. ‘곧게’ 움직임을 고르면 곡률보다 우선해 직선으로 내려요.</p>`:''}
-        </div>` : ''}
-        ${cap('폰')}<div class="salty-group">
-            <div class="bl-inline-preview" data-pv="phone">${phoneMock(s)}</div>
-            ${row('스크롤하면 바 숨기기', toggle('reader.autoHide', !!s.reader?.autoHide), '아래로 읽으면 숨고, 위로 올리거나 누르면 나와요')}
-            ${row('한 손 단추 줄', toggle('onehand.on', !!s.onehand?.on), '입력창 위에 스와이프 · 맨 위 · 맨 아래 · 번호로 가기 · 마지막 메시지 지우기 · 사칭 · 이어 쓰기 · 다시 생성 단추를 한 줄로 둬요')}
-            ${s.onehand?.on ? stack('단추', chips([['onehand.swipe', '스와이프'], ['onehand.top', '맨 위로'], ['onehand.bottom', '맨 아래로'], ['onehand.jump', '번호로 가기'], ['onehand.delLast', '마지막 지우기'], ['onehand.imp', '사칭'], ['onehand.cont', '이어 쓰기'], ['onehand.regen', '다시 생성']], 'bl-seg-2col')) : ''}
-            ${stack('백그라운드에서도 계속 (실험)', segMulti('bgWindow.on', [['off', '끔', { 'bgWindow.on': false }], ['audio', '소리 없이', { 'bgWindow.on': true, 'bgWindow.mode': 'audio' }], ['pip', '작은 창', { 'bgWindow.on': true, 'bgWindow.mode': 'pip' }]], !s.bgWindow?.on ? 'off' : s.bgWindow.mode === 'pip' ? 'pip' : 'audio'), '답을 기다리는 동안 다른 앱을 봐도 생성 · 번역이 멈추지 않게 해요. 보내기 · 스와이프를 누를 때 켜지고 끝나면 꺼져요. 소리 없이: 귀에 안 들리는 아주 작은 소리로 브라우저가 탭을 재우지 못하게 해요(폰에 따라 안 통할 수 있어요). 작은 창: 진행 상황이 보이는 작은 창(PIP)이 떠요 — 가장 확실하지만 창이 화면에 남아요')}
-            ${row('답이 오면 알려 주기', toggle('replyNotify.on', !!s.replyNotify?.on && globalThis.Notification?.permission === 'granted'), '다른 앱을 보고 있을 때 답이 끝나면 알림 · 진동으로 알려요. 처음 켤 때 브라우저가 알림 허용을 물어요. 화면을 보고 있을 땐 알리지 않아요')}
-        </div>`;
+        </div>` : ''}`;
     }
     const hideAvatars = document.getElementById('hideChatAvatarsEnabled')?.checked ?? false;
     return `${chatPreview()}<div class="salty-group bl-control-grid bl-message-controls">
@@ -2002,7 +1662,7 @@ function maskControls(s) {
 /** 지금 실제로 쓰이는 날씨 (3.4.0): 트래커 따라는 데우스 호환이 꺼져 있으면 끔으로 보인다 (값은 남음) */
 function weatherMode(s) {
     const mode = s.chat.weather || 'off';
-    return mode === 'tracker' && !trackerWeatherOn(s) ? 'off' : mode;
+    return mode === 'tracker' ? 'off' : mode;
 }
 
 /** 날씨 자리 (4.2.8): 화면을 줄인 네모 안에서 점을 끌어 옮긴다 — 나무 그림자는 가지마다, 무지개는 꼭대기, 햇살은 빛의 자리. 놓을 때 저장한다 */
@@ -2022,14 +1682,14 @@ const WEATHER_CATS = [
     ['sky', '기본', [['rain', '비'], ['snow', '눈'], ['fog', '안개']]],
     ['light', '빛', [['sun', '햇살'], ['rainbow', '무지개'], ['star', '별'], ['meteor', '유성']]],
     ['nature', '자연', [['petal', '꽃잎'], ['lemon', '레몬'], ['firefly', '반딧불이'], ['breeze', '흩날림'], ['shadow', '나무 그림자']]],
-    ['etc', '그 밖', [['custom', '내 그림'], ['tracker', '트래커 따라']]],
+    ['etc', '그 밖', [['custom', '내 그림']]],
 ];
 const weatherLabel = value => WEATHER_CATS.flatMap(cat => cat[2]).find(item => item[0] === value)?.[1] || '없음';
 const weatherMixing = s => !['off', 'tracker'].includes(weatherMode(s)) && (ui.weatherMix || (s.chat.weather2 && s.chat.weather2 !== 'off'));
 function weatherSeg(s) {
     const first = weatherMode(s), mixing = weatherMixing(s), slot = mixing && ui.weatherSlot === 2 ? 2 : 1;
     const path = slot === 2 ? 'chat.weather2' : 'chat.weather', current = slot === 2 ? (s.chat.weather2 || 'off') : first;
-    const allowed = ([value]) => (value !== 'tracker' || trackerWeatherOn(s)) && (slot === 1 || (!['custom', 'tracker'].includes(value) && value !== first));
+    const allowed = ([value]) => (slot === 1 || (!['custom', 'tracker'].includes(value) && value !== first));
     const cats = WEATHER_CATS.map(([id, label, items]) => [id, label, items.filter(allowed)]).filter(cat => cat[2].length);
     const cat = cats.find(c => c[0] === ui.weatherCat) || cats.find(c => c[2].some(item => item[0] === current)) || cats[0];
     const button = (value, label) => `<button data-act="seg" data-path="${path}" data-value="${value}" class="${current === value ? 'on' : ''}">${label}</button>`;
@@ -2042,69 +1702,6 @@ function weatherSeg(s) {
 // ───────── 프롬프트 (3.4.0) ─────────
 // 프리셋마다 한 칸. 지금은 데우스 엑스 마키나 — 호환을 켜야 카드 표본 · 카드 설정 · 트래커 설정이 보이고 적용된다
 // 7.2.4 확장 탭 안내: 스위치가 꺼진 것과 사용 모드가 「테마만」인 것을 나눠 말한다 (1.0.0 사용 모드 되살림)
-function tabExtensions(s, sub) { if(!addonsEnabled(s))return s.enabled===false ? '<p class="salty-note">「블루레몬에이드 사용」 스위치가 꺼져 있어서 내장 확장도 쉬고 있어요. 위쪽 「설정 선택」(☰) 목록 안의 「블루레몬에이드 사용」을 켜면 저장한 설정 그대로 확장이 다시 켜져요. 사용 모드(테마 → 기타 설정)는 스위치를 켠 다음에 봐요.</p>' : '<p class="salty-note">사용 모드가 「테마만」이라 내장 확장을 실행하지 않아요. 테마 → 기타 설정 → 사용 모드에서 「테마 + 확장」이나 「확장만」을 고르면 저장한 설정으로 다시 사용할 수 있어요.</p>';  return addonMarkup(s,sub) + (['words','capture'].includes(sub) && s.addons[sub] ? wordToolsMarkup(s,sub) : ''); }
-
-function tabPrompt(s,sub) {
-    if(sub==='fruit')return fruitPromptMarkup();
-    // 1.0.x 솔라 4 — 서랍 카드 · 쪽지 글자(상태창 글자와 같은 편집기). 프리셋 본문은 담지 않아요
-    if(sub==='sola')return `${cap('솔라')}${solaQuickShortcutMarkup()}<p class="bl-prompt-source">호환 대상 프롬프트 · <a href="https://pyrxpia.github.io/sola-hub/" target="_blank" rel="noopener noreferrer">솔라 원문 보기 ↗</a></p><p class="salty-note">솔라 프리셋의 서랍 카드와 쪽지에 적용해요. 카드 스타일과 글자 조절을 따로 고를 수 있어요.</p>${fruitTypographyGroup('sola')}`;
-    const on = !!s.deus?.on;
-    const ink = s.deus?.ink || {};
-    const dio = ink.outline || { on: false, color: '#000000', width: 0.6, alpha: 100 };  // 데우스 대사 가독성: 외곽선
-    const dis = ink.shadow || { on: false, color: '#000000', alpha: 60, angle: 135, distance: 1.5, blur: 2 }; // 그림자
-    const fx = s.deus?.fx || { on: true, motion: 'normal', glow: true, flow: false, flowMode: 'text', force: false }; // 4.1.2 감정 대사 효과
-    const head = `${cap('데우스 엑스 마키나')}<p class="bl-prompt-source">호환 대상 프롬프트 · <a href="https://www.reddit.com/r/SillyTavernAI/s/ldSEyIl3Gx" target="_blank" rel="noopener noreferrer">데우스 원문 보기 ↗</a></p>${promptToolsMarkup('deus')}<div class="salty-group">
-            ${row('프롬프트 호환', toggle('deus.on', on), '이 프리셋의 트래커 · 장면 계획 · 상태 카드를 테마에 맞춰요')}
-        </div>`;
-    if (!on) return `${head}<p class="salty-note">데우스 엑스 마키나 프리셋을 쓸 때만 켜 주세요. 끄면 아래 설정이 모두 쉬어요 (고른 값은 남아요).</p>${fruitTypographyGroup('deus')}`;
-    return `${regexPreview()}${head}
-        ${cap('카드')}<div class="salty-group">
-            ${row('카드 스킨', toggle('chat.demSkin', !!s.chat.demSkin), '트래커 · 장면 계획 같은 카드를 테마 모양으로 바꿔요')}
-            ${s.chat.demSkin ? row('폰에서 접어 두기', toggle('chat.demFold', s.chat.demFold !== false), '트래커는 한 줄, 펼쳐져 오는 카드는 제목만 · 누르면 펼쳐요') : ''}
-            ${row('카드 색 통일', toggle('chat.unifyRegex', s.chat.unifyRegex), '카드 모듈별 색을 포인트 색으로 맞춰요')}
-            ${row('카드 이모지', toggle('chat.regexIcons', s.chat.regexIcons), '끄면 제목 앞 그림 없이 글자만 보여요')}
-        </div>
-        ${cap('대사 색상')}<div class="salty-group">
-            ${stack('프롬프트 색 그대로', segMulti('chat.demInk', [['off', '안 씀', { 'chat.demInk': false }], ['text', '글자 색', { 'chat.demInk': true, 'chat.demInkMode': 'text' }], ['marker', '형광펜 색', { 'chat.demInk': true, 'chat.demInkMode': 'marker' }]], !s.chat.demInk ? 'off' : s.chat.demInkMode === 'marker' ? 'marker' : 'text'), '프롬프트가 칠한 대사 색을 테마 대사색 · 형광펜보다 먼저 써요. 형광펜 색: 글자는 테마 색 그대로 두고 띠만 프롬프트 색으로 칠해요')}
-        </div>
-        ${s.chat.demInk && s.chat.demInkMode === 'marker' && !['marker', 'full'].includes(s.dialogue.style) ? '<p class="salty-note">지금 대사 표시가 “' + ({ bold: '굵게', tint: '색', plain: '없음' }[s.dialogue.style] || s.dialogue.style) + '” 라 칠할 띠가 없어요. 글자 › 대사 › 표시를 형광펜이나 전체 칠로 바꾸면 띠에 색이 들어가요.</p>' : ''}
-        ${cap('색 통일', '메시지에 적힌 글자색')}<div class="salty-group">
-            ${stack('적힌 글자색', segMulti('chat.unifyInline', [['keep', '그대로', { 'chat.unifyInline': false, 'chat.toneInline': false }], ['tone', '톤 맞추기', { 'chat.unifyInline': false, 'chat.toneInline': true }], ['theme', '테마 색으로', { 'chat.unifyInline': true }]], s.chat.unifyInline ? 'theme' : s.chat.toneInline ? 'tone' : 'keep'), '톤 맞추기: 색은 그대로 두고 채도 · 밝기만 테마에 맞춰요(글자 색이든 형광펜 색이든). 테마 색으로: 메시지에 적힌 글자색을 무시하고 테마 글자색으로 칠해요')}
-        </div>
-        ${!s.chat.unifyInline && s.chat.toneInline ? `${cap('톤 값', PALETTES[s.palette]?.mode === 'dark' ? '지금은 나이트 값이 보여요' : '지금은 화이트 값이 보여요')}<div class="salty-group">
-            ${s.chat.demInk && s.chat.demInkMode === 'marker' ? `
-            ${slider('chat.markerTone.light.s', '화이트 형광펜 채도', 0, 100, 1)}
-            ${slider('chat.markerTone.light.l', '화이트 형광펜 밝기', 10, 95, 1)}
-            ${slider('chat.markerTone.dark.s', '나이트 형광펜 채도', 0, 100, 1)}
-            ${slider('chat.markerTone.dark.l', '나이트 형광펜 밝기', 10, 95, 1)}` : `
-            ${slider('chat.tone.light.s', '화이트 채도', 0, 100, 1)}
-            ${slider('chat.tone.light.l', '화이트 밝기', 10, 90, 1)}
-            ${slider('chat.tone.dark.s', '나이트 채도', 0, 100, 1)}
-            ${slider('chat.tone.dark.l', '나이트 밝기', 10, 90, 1)}`}
-        </div>` : ''}
-        ${cap('대사 색상 가독성 향상', '프롬프트가 칠한 글자에만')}<div class="salty-group">
-            ${row('외곽선', toggle('deus.ink.outline.on', dio.on), '글자 둘레에 테두리를 둘러요 — 밝은 색이 밝은 배경에 묻힐 때 좋아요')}
-            ${dio.on ? `<div class="salty-row"><span>외곽선 색</span><input type="color" data-color-path="deus.ink.outline.color" value="${esc(dio.color)}" aria-label="외곽선 색"></div>` : ''}
-            ${dio.on ? slider('deus.ink.outline.width', '외곽선 두께', 0.2, 3, 0.1) : ''}
-            ${dio.on ? slider('deus.ink.outline.alpha', '외곽선 진하기', 0, 100, 1) : ''}
-            ${row('그림자', toggle('deus.ink.shadow.on', dis.on), '글자 뒤에 그림자 — 배경 그림 위에서 읽기 좋아져요')}
-            ${dis.on ? `<div class="salty-row"><span>그림자 색</span><input type="color" data-color-path="deus.ink.shadow.color" value="${esc(dis.color)}" aria-label="그림자 색"></div>` : ''}
-            ${dis.on ? slider('deus.ink.shadow.alpha', '그림자 투명도', 0, 100, 1) : ''}
-            ${dis.on ? slider('deus.ink.shadow.angle', '그림자 각도', 0, 360, 1) : ''}
-            ${dis.on ? slider('deus.ink.shadow.distance', '그림자 거리', 0, 12, 0.5) : ''}
-            ${dis.on ? slider('deus.ink.shadow.blur', '그림자 퍼짐', 0, 24, 0.5) : ''}
-        </div>
-        <p class="salty-note">둘 다 켜도 되고 하나만 켜도 돼요. 프롬프트가 색칠하지 않은 보통 글자는 그대로예요.</p>
-        ${cap('감정 대사 효과', 'Expressive Dialogue')}<div class="salty-group">
-            ${stack('효과', segMulti('deus.fx.on', [['off', '끔', { 'deus.fx.on': false }], ...[['soft', '약하게'], ['normal', '보통'], ['big', '크게']].map(([v, l]) => [v, l, { 'deus.fx.on': true, 'deus.fx.motion': v }])], !fx.on ? 'off' : ['soft', 'big'].includes(fx.motion) ? fx.motion : 'normal'), '외침 · 떨림 같은 감정 대사가 눈에 보이게 움직여요 · 약하게 = 프리셋 원래 크기')}
-            ${fx.on ? row('빛', toggle('deus.fx.glow', fx.glow), '외침 · 화남 · 울음 대사가 제 색으로 은은하게 빛나요') : ''}
-            ${fx.on ? row('색 흐름', toggle('deus.fx.flow', fx.flow), '그 대사만 대사색 · 형광펜 대신 흐르는 색 글자로 보여요') : ''}
-            ${fx.on && fx.flow ? stack('색 흐름을 어디에', seg('deus.fx.flowMode', [['text', '글자'], ['marker', '형광펜']], 'text'), '형광펜: 글자는 대사색 그대로 두고 띠에 색이 흘러요 (대사 표시가 형광펜 · 전체 칠일 때)') : ''}
-            ${fx.on ? row('기기 설정 무시', toggle('deus.fx.force', fx.force), '기기가 애니메이션 줄이기 · 절전이어도 움직여요') : ''}
-        </div>
-        ${fx.on && !fx.force && globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? '<p class="salty-note">지금 이 기기는 애니메이션 줄이기 상태라 효과가 멈춰 있어요. 보려면 기기 설정 무시를 켜 주세요.</p>' : ''}
-        ${fruitTypographyGroup('deus')}`;   // 1.0.0 중복 정리: 「트래커 날씨로 날씨 효과」는 채팅 › 화면 › 날씨의 「트래커」(chat.weather)와 같은 값이라 그쪽 하나만
-}
 
 /** 날씨 효과 내 그림 (3.3.1): 저장한 그림 목록 + 고르기 · 저장 · 바꾸기 · 삭제 — 이미지 탭 커스텀 도형과 같은 모양 */
 const WEATHER_IMAGE_SLOTS = 12;
@@ -2349,24 +1946,15 @@ function restorePanelScroll(root) {
 }
 
 // 1.0.1 되살림: 테마 업데이트 상자(판 목록 · 업데이트 · 새로고침)도 업데이트 화면을 열 때만 theme-update.js 를 받아요(시작 그래프 밖)
-function bindUpdateSlot(root) {
-    const slot = root.querySelector('[data-update-slot]');
-    if (!slot) return;
-    import('./theme-update.js').then(m => { if (!slot.isConnected) return; slot.outerHTML = m.updateMarkup(); m.bindThemeUpdate(root); }).catch(error => { console.error('[Blue Lemonade] 테마 업데이트', error); slot.textContent = '테마 업데이트 상자를 불러오지 못했어요. 화면을 다시 열어 주세요.'; });
-}
+
 
 // 1.0.0 되살림: 설치 점검 화면은 열 때만 install-health.js(무결성표 포함)를 받아 칸을 채워요
-function bindHealthSlot(root) {
-    const slot = root.querySelector('[data-health-slot]');
-    if (!slot) return;
-    import('./install-health.js').then(m => { if (!slot.isConnected) return; slot.outerHTML = m.healthMarkup(); m.bindHealth(root, applyAll); }).catch(error => { console.error('[Blue Lemonade] 설치 점검', error); slot.textContent = '설치 점검을 불러오지 못했어요. 화면을 다시 열어 주세요.'; });
-}
+
 
 function render(root) {
-    if (root._mbFit) { renderMbFit(root); return; }   // 1.7.4 레몬 탭 안 「미트볼 맞춤」 묶음만
     // A direct capture opening needs no appearance samples. If the user later
     // navigates to appearance settings, enable the original preview CSS then.
-    if (ui.tab!=='extensions' || !['words','capture'].includes(subOf(ui.tab))) restorePreviewRules();
+    restorePreviewRules();
     const focusSnap = focusSnapshot(root);
     root._mdFolds ??= new Map();
     for (const item of root.querySelectorAll('details[data-md-fold]')) root._mdFolds.set(item.dataset.mdFold,item.open);
@@ -2386,7 +1974,7 @@ function render(root) {
     const s = getSettings();
     const issues = getIssues();
     root._issues = issues;
-    const body = { theme: tabTheme, text: tabText, chat: tabChat, image: tabImage, prompt: tabPrompt, extensions: tabExtensions };
+    const body = { theme: tabTheme, text: tabText, chat: tabChat, image: tabImage };
     if (!body[ui.tab]) ui.tab = 'theme';
     const sub = subOf(ui.tab);
     let section;
@@ -2402,7 +1990,7 @@ function render(root) {
     const head = root.classList.contains('in-popup')
         ? `<div class="salty-head">
             <div class="salty-mark">${MARK}</div>
-            <div><div class="salty-title">Blue Lemonade${titleBadgesHtml()}</div><div class="salty-sub">읽기 편한 테마</div></div>
+            <div><div class="salty-title">Blue Lemonade${currentVersion() ? ` <small>v${currentVersion()}</small>` : ''}</div><div class="salty-sub">읽기 편한 테마</div></div>
             <label class="salty-switch"><input type="checkbox" id="bl-enabled-popup" data-toggle="enabled" aria-label="테마 켜기" ${s.enabled ? 'checked' : ''}><span></span></label>${s.enabled ? '' : '<label class="bl-off-hint" for="bl-enabled-popup">꺼짐 · 눌러서 켜기</label>'}
         </div>`
         : `<div class="salty-head salty-head-slim"><span>블루레몬에이드 사용</span>${s.enabled ? toggle('enabled', true) : `${toggle('enabled', false).replace('<input type="checkbox"', '<input type="checkbox" id="bl-enabled-drawer"')}<label class="bl-off-hint" for="bl-enabled-drawer">꺼짐 · 눌러서 켜기</label>`}</div>`;   // 1.1.2 꺼진 동안만 「꺼짐 · 눌러서 켜기」(「블루레몬 끄면 다시 못 켜?」 제보)
@@ -2418,41 +2006,17 @@ function render(root) {
         </div>`;
     arrangeEditor(root, `${ui.tab}/${sub}`, subLabel);
     root.querySelector('.bl-editor-directory-list').insertAdjacentHTML('afterbegin',favoritesMarkup({tab:ui.tab,sub,title:subLabel}));
-    root.querySelector('[data-usage-apply]')?.addEventListener('click',async(event)=>{
-        const button=event.currentTarget, status=root.querySelector('[data-usage-status]');
-        button.disabled=true;status.textContent='설정을 저장하고 있어요…';
-        const previous=s.usageMode,next=root.querySelector('[data-usage-mode]').value;
-        // 5.5.6: 테마가 빠지는 쪽(확장만)으로 바꾸는데 '실리태번 설정 맞추기' 값이 남아 있으면 되돌릴지 먼저 묻는다 — 안 그러면 채팅 바탕이 투명한 채 남는다.
-        // 모드 값은 확인이 끝난 뒤에 넣는다 (확인 창이 떠 있는 동안 다른 저장이 '확장만' 을 새로고침 없이 적어 버리지 않게)
-        if(next==='extensions'&&restoreState()){status.textContent='';try{await offerRestore();}catch(error){toastr.warning(`실리태번 모습은 못 되돌렸어요: ${error.message||error}`,'Blue Lemonade');}}
-        // 되돌리기가 실리태번 칸을 건드리면 설정 창이 다시 그려진다 — 상태 글 · 버튼은 그때마다 새로 찾는다
-        const say=text=>{const node=root.querySelector('[data-usage-status]');if(node)node.textContent=text;};
-        say('설정을 저장하고 있어요…');s.usageMode=next;
-        try{await syncRegexlinkFlag();await saveAddonsNow();location.reload();}catch(error){s.usageMode=previous;await syncRegexlinkFlag({resume:true});refreshPanels();say(error.message);const again=root.querySelector('[data-usage-apply]');if(again)again.disabled=false;}
-    });
     bindCustomBuilder(root);
-    bindUpdateSlot(root);
-    bindHealthSlot(root);
     for (const item of root.querySelectorAll('details[data-md-fold]')) if (root._mdFolds.has(item.dataset.mdFold)) item.open=root._mdFolds.get(item.dataset.mdFold);
     paintSettingsSearch(root);
-    fillSearchAiTokens(root);
-    fillSearchAiConnection(root);
     fillPreviews(root); // 미리보기 무대 다시 꽂기 (만들지 않고 옮겨 담기만)
     // 1.1.5 글자 탭 PC 넓은 표본(readingPreview — data-pv 칸 밖)에도 아바타 · 고정 단추를 꽂고 액자 · 사진 자르기를 맞춰요(예전엔 한 번도 안 불려 사진 · 액자가 빈 채였어요)
     const wideStages = root.querySelectorAll('.salty-preview.bl-preview-wide[data-prev="chat"]');
-    if (wideStages.length) { for (const st of wideStages) { prevFaces(st); prevMarks(st); } const ap = panelAppearanceSettings(); syncDecor(ap); syncProfileClip(ap); }
+    if (wideStages.length) { for (const st of wideStages) { prevFaces(st); } const ap = panelAppearanceSettings(); syncDecor(ap); syncProfileClip(ap); }
     for(const stage of Object.values(root._pv || {}))if(!stage.isConnected)stage._blWeather?.destroy();
     typesetRoot(root);
-    bindAddons(root, refreshPanels);
-    // 1.0.3 확장 충돌 검사: 누를 때만 검사 창 모듈을 받아요(켜고 끄기 없음 · 열기 전에는 받는 모듈 · 리스너 0)
-    for (const button of root.querySelectorAll('[data-extcheck-open]')) button.onclick = async () => { try { (await import('./extcheck/index.js')).openExtCheck(); } catch (error) { console.warn('[Blue Lemonade] 확장 충돌 검사', error); globalThis.toastr?.warning('확장 충돌 검사 창을 열지 못했어요.'); } };
-    root._scriptsCleanup=bindPromptTools(root);
-    bindWordTools(root, refreshPanels);
-    bindSceneSound(root, update, refreshPanels);   // 6.9.8 장면 소리: 들어 보기 · 내 파일 올리기 · 스위치를 켜면 아래 줄 그리기
-    bindAddonLayout(root);
     syncSamples(s); // 미리보기 문단 클래스 맞추기
     installSettingResets(root);
-    markZeroOff(root, s);
     // Finish class and control writes before measuring the preview once.
     bindPreviewViews(root, `${ui.tab}/${sub}`);
     // Preview sizing changes the available scroll height; restore after it is measured.
@@ -2684,10 +2248,9 @@ function bind(root) {
                 case 'setting-reset': {
                     const path = el.dataset.setting, settings = getSettings();
                     if (path === 'usageMode' || !settingChanged(settings,path)) break;
-                    const shown = st => mbOffKey(path) ? switchOn(st, mbOffKey(path)) : getPath(st, path);   // 1.7.6 끈 미트볼 맞춤 스위치는 저장 칸이 따로 없어 켜짐 여부로
+                    const shown = st => getPath(st, path);
                     const before = historyValue(shown(settings),path);
                     update(st => { resetSetting(st,path); if (/^(image|profile|userProfile)\.decor\./.test(path)) refreshPreset(st[path.split('.')[0]].decor); });
-                    await syncChangedAddons([path]);
                     toastr.info(`${esc(historyLabel(path))}: ${esc(before)} → ${esc(historyValue(shown(getSettings()),path))}`, '기본값으로 복원했어요', {escapeHtml:false});
                     break;
                 }
@@ -2699,10 +2262,7 @@ function bind(root) {
                     try { await (await import('./first-run.js')).openFirstRun(); } catch (error) { console.error('[Blue Lemonade] 처음 설정 안내', error); toastr.error('처음 설정 안내를 열지 못했어요', 'Blue Lemonade'); }
                     break;
                 }
-                case 'diag-file': { // 6.6.9 진단 파일 (누를 때만 불러온다)
-                    try { await (await import('./diag-file.js')).openDiagFile(); } catch (error) { console.error('[Blue Lemonade] 진단 파일', error); toastr.error('진단 파일을 만들지 못했어요', 'Blue Lemonade'); }
-                    break;
-                }
+
                 case 'favicon-copy': {
                     try {
                         const { handle, command } = await prepareFaviconCommand(homeIconShape(getSettings().chat?.homeIcon));
@@ -2718,7 +2278,7 @@ function bind(root) {
                 case 'editor-catalog-close': openEditorCatalog(root, false); break;
                 case 'editor-group': selectEditorGroup(root, el.closest('.bl-editor-group'), true); break;
                 case 'editor-route':
-                    ui.tab = el.dataset.tab; ui.subs[ui.tab] = el.dataset.sub; ui.picker = null; ui.mbOnly = false;
+                    ui.tab = el.dataset.tab; ui.subs[ui.tab] = el.dataset.sub; ui.picker = null;
                     root._catalogOpen = false; store('salty_tab', ui.tab); store('salty_subs', JSON.stringify(ui.subs));
                     refreshPanels(); root.querySelector('.salty-sec').scrollTop = 0;
                     (el.hasAttribute('data-keep-scroll') ? root.querySelector('.bl-screen-chips .on') : root.querySelector('[data-act="editor-catalog"]'))?.focus({ preventScroll: true });
@@ -2732,7 +2292,7 @@ function bind(root) {
                     break;
                 case 'tab':
                     ui.tab = el.dataset.tab;
-                    ui.picker = null; ui.mbOnly = false;
+                    ui.picker = null;
 
                     store('salty_tab', ui.tab);
                     refreshPanels();
@@ -2770,9 +2330,6 @@ function bind(root) {
                 case 'frame-upload':
                     root.querySelector(`[data-frame-file="${el.dataset.owner}"]`)?.click();
                     break;
-                case 'mart-import':   // 1.0.1 액자 마트에서 복사 · 받은 JSON → 보관함 (mart-import-ui.js)
-                    import('./mart-import-ui.js').then(m => m.openMartImport({ kind: 'frames', apply: fn => update(fn) })).catch(error => toastr.error(error.message, '마트에서 가져오기'));
-                    break;
                 case 'frame-remove':
                     update(st => { st[el.dataset.owner].decor = { on: false, art: '', mask: '' }; });
                     break;
@@ -2786,15 +2343,7 @@ function bind(root) {
                 case 'palette-auto':
                     update(st => { st.auto.on = !st.auto.on; });
                     break;
-                case 'ade-forget':   // 1.1.1 시제품 — 지금 채팅방의 에이드 기억 지우기
-                    if (adeForgetChat()) refreshPanels();
-                    break;
-                case 'ade-list':   // 기억한 채팅방 목록 펼치기 · 접기
-                    adeListOpen = !adeListOpen; refreshPanels();
-                    break;
-                case 'ade-forget-key':   // 목록에서 고른 채팅방의 에이드 기억 지우기
-                    if (adeForgetKey(el.dataset.key)) refreshPanels();
-                    break;
+
                 // 1.0.0 커스텀 에이드 (custompalette.js) — 8.2.5 와 같은 동작
                 case 'custom-keep':
                     update(st => saveCurrentPalette(st));
@@ -2842,18 +2391,13 @@ function bind(root) {
                 case 'reset-colors':
                     update((st) => { delete st.colorOverrides[st.palette]; delete st.gradients.overrides[st.palette]; });
                     break;
-                case 'mb-deco': if (root._mbFit) { window.Salty?.openPopup?.(false, 'mb-deco'); break; } ui.mbOnly = true; ui.picker = null; refreshPanels(); break;   // 1.7.4 레몬 탭 안에서는 꾸미기 칸만 보이는 설정 창을 열어요
-                case 'mb-prompt-once': {   // 1.6.0 미트볼 문구: 이번 한 번만 채팅 전체로(걸려 있으면 거두기)
-                    if (mbPromptOnceActive()) await mbPromptEndOnce({ force: true });
-                    else if (await askConfirm(mbPromptConfirmText(getSettings()), { ok: '한 번만 싣기', cancel: '취소', title: '다음 생성에 채팅 전체를 실을까요?' })) await mbPromptArmOnce();
-                    refreshPanels(); break;
-                }   // 미트볼 꾸미기 칸(글꼴 · 얼굴 표시 · 색 톤)만 보기
+                   // 1.7.4 레몬 탭 안에서는 꾸미기 칸만 보이는 설정 창을 열어요
+                   // 미트볼 꾸미기 칸(글꼴 · 얼굴 표시 · 색 톤)만 보기
                 case 'seg': {
                     // 테두리와 흐림은 원리상 양립 불가: 흐림 마스크가 box-shadow(테두리)까지 지운다.
                     // 그래서 테두리를 고르면 흐림을 끄고, 흐림을 켜면 테두리를 없앤다 — 고른 것이 바로 보이게.
                     const { path, value } = el.dataset;
                     const current = getPath(getSettings(), path);
-                    if (path === 'chat.mbPrompt' && value === 'all' && String(current) !== 'all' && !(await askConfirm(mbPromptConfirmText(getSettings()), { ok: '계속', cancel: '취소', title: '채팅 전체를 실을까요?' }))) break;   // 1.6.0 토큰이 크게 느는 단계 — 한 번 물어요
                     if (String(current) === value && !(path.startsWith('image.cutEdge.') && getSettings().image.cutEdge.preset !== 'custom')) break; // 7.3.0 프리셋이 보여 준 값과 같아도 「직접」으로
                     update(st => setPath(st, path, typeof current === 'number' ? Number(value) : value));
                     break;
@@ -2873,12 +2417,8 @@ function bind(root) {
                     break;
                 }
                 case 'weather-spot-reset': { const mode = weatherMode(getSettings()); update((st) => { const spots = { ...(st.chat.weatherSpots || {}) }; delete spots[mode]; st.chat.weatherSpots = spots; }); break; }
-                case 'weather-skip-fold': ui.weatherSkipOpen = !ui.weatherSkipOpen; refreshPanels(); break;
-                case 'weather-skip': {
-                    const mode = el.dataset.value;
-                    update((st) => { const list = st.chat.weatherTrackerSkip || []; st.chat.weatherTrackerSkip = list.includes(mode) ? list.filter(item => item !== mode) : [...list, mode]; });
-                    break;
-                }
+
+
                 case 'weather-cat': ui.weatherCat = el.dataset.cat; refreshPanels(); break;
                 case 'weather-slot': ui.weatherSlot = el.dataset.slot === '2' ? 2 : 1; ui.weatherCat = ''; refreshPanels(); break;
                 case 'weather-mix': {
@@ -2904,16 +2444,7 @@ function bind(root) {
                     refreshPanels();
                     break;
                 }
-                case 'mes-pin': {
-                    const { key } = el.dataset;
-                    update((st) => {
-                        const pins = st.chat.mesPins || [];
-                        if (pins.includes(key)) st.chat.mesPins = pins.filter(k => k !== key);
-                        else if (pins.length >= PIN_LIMIT) toastr.warning(`단추는 ${PIN_LIMIT}개까지 꺼내 둘 수 있어요.`, 'Blue Lemonade');
-                        else st.chat.mesPins = [...pins, key];
-                    });
-                    break;
-                }
+
                 case 'chip': {
                     // 테두리를 그릴 면 켜고 끄기 — 마지막 한 면까지 끄는 것도 허용한다 (테두리 자체를 '없음'으로 두는 것과 같음)
                     const { path } = el.dataset;
@@ -3080,9 +2611,9 @@ function bind(root) {
                     refreshPanels();
                     break;
                 }
-                case 'mav-open': (await import('./multi-avatar/dialog.js')).openDialog(el.dataset.avatar); break;   // 7.9.9 프로필 여러 개
-                case 'mav-current': (await import('./multi-avatar/dialog.js')).openForCurrent(); break;
-                case 'mav-cleanup': await (await import('./multi-avatar/dialog.js')).openCleanup(); break;
+                   // 7.9.9 프로필 여러 개
+
+
                 case 'wimg-pick':
                     weatherReplaceId = '';
                     root.querySelector('input[data-file="weather"]')?.click();
@@ -3162,29 +2693,7 @@ function bind(root) {
                     update((st) => { const target = st.styles.find(x => x.id === style.id); if (target) target.name = uniqueName(name, st.styles, style.id); });
                     break;
                 }
-                case 'mb-fit': {   // 1.7.3 미트볼 맞춤 스위치 하나
-                    const key = el.dataset.key, on = !switchOn(getSettings(), key);
-                    update(st => { setSwitch(st.chat, key, on); });
-                    break;
-                }
-                case 'mb-fit-help': {   // 1.7.7 묶음 「?」 — 자세한 설명 창
-                    const help = mbFitHelp(el.dataset.group);
-                    if (help) import('./help-sheet.js').then(m => m.openHelpSheet(help)).catch(error => console.warn('[Blue Lemonade] 미트볼 맞춤 설명', error));
-                    break;
-                }
-                case 'mb-fit-all': {   // 1.7.3 전부 · 화면만 · 데이터만 끄기 · 켜기
-                    const on = el.dataset.on === '1', kind = el.dataset.kind || 'all';
-                    update(st => { mbSetAll(st.chat, on, kind); });
-                    break;
-                }
-                case 'mb-fit-raw': {   // 1.7.3 원작 그대로 보기(이 기기 · 미트볼 설정 칸 머리의 레몬 단추와 같은 기억)
-                    let raw = false; try { raw = localStorage.getItem('bl-ext-view:ss-settings') === 'raw'; } catch { raw = false; }
-                    const next = !raw, root = document.getElementById('ss-settings');
-                    if (root?.dataset?.blOrg) { const org = await import('./ext-organize.js'); org.setView(root, next); }
-                    else { try { localStorage.setItem('bl-ext-view:ss-settings', next ? 'raw' : 'org'); } catch { /* 이 세션만 */ } document.body.toggleAttribute('data-bl-ext-raw', next); }
-                    refreshPanels();
-                    break;
-                }
+
                 case 'ext-color': {
                     const { key } = el.dataset;
                     update((st) => {
@@ -3254,8 +2763,6 @@ function bind(root) {
                         for (const key of Object.keys(st)) delete st[key];
                         Object.assign(st, fresh); SillyTavern.getContext().extensionSettings.salty = st;
                     });
-                    // 정규식 연동이 꺼졌으면 끄는 스위치처럼 원래 켜짐 상태로 되돌림
-                    try { await syncRegexlinkFlag(); } catch (error) { console.warn('[Blue Lemonade] 정규식 연동 맞추기 실패', error); }
                     break;
                 }
             }
@@ -3302,19 +2809,6 @@ function bind(root) {
         event.target.dispatchEvent(new Event('change', { bubbles: true }));
         event.target.blur();
     });
-    // 데우스 「테두리 빛」: 슬라이더를 누른 채 끄는 동안은 설정 창 안 표본에만 새 값(src/dem-glow.js), 채팅의 상태창은 손을 뗄 때(change) 한 번만.
-    // 예전에는 틱마다 :root 변수가 바뀌어 상태창 30개가 든 채팅 전체가 다시 계산됐다(폰 4배 한 틱 0.2초 남짓). 자판(화살표) · 숫자 칸은 누름이 없으니 바로 반영
-    const glowDrag = (event) => { if (event.target.matches?.('input[data-range="chat.demGlow"]')) setDemGlowPreview(true); };
-    root.addEventListener('pointerdown', glowDrag, true);
-    const glowRelease = (event) => {
-        if (!demGlowPreviewing()) return;
-        if (event.type !== 'change' && !event.target.matches?.('input[data-range="chat.demGlow"]')) return;
-        setDemGlowPreview(false);
-        applySoon();   // 다음 프레임에 채팅에도 — 끌던 마지막 값으로
-    };
-    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) root.addEventListener(type, glowRelease, true);
-    root.addEventListener('change', (event) => { if (event.target.matches?.('input[data-range="chat.demGlow"]')) glowRelease(event); }, true);
-
     root.addEventListener('input', (event) => {
         const iconSearch = event.target.closest('input[data-search="role-icon"]');
         if (iconSearch) { rolePick.query = iconSearch.value; if (iconSearch.value.trim()) rolePick.tag = 'all'; filterRoleIcons(root); return; }   // 7.9.3 찾기 시작하면 모든 묶음에서
@@ -3351,7 +2845,6 @@ function bind(root) {
 
     root.addEventListener('change', async (event) => {
         const target = event.target;
-        if (target.matches?.('select[data-ade-base]')) { if (adeSetBase(target.value)) refreshPanels(); return; }   // 1.1.1 에이드 갈아입기 기본 에이드
         const designPath = target.dataset.range || target.dataset.colorPath;
         if (designPath && /^(image|profile|userProfile)\.decor\.(frameWidth|frameHeight|presetColor|presetAccent)$/.test(designPath)) {
             update(st => refreshPreset(st[designPath.split('.')[0]].decor), false);
@@ -3406,27 +2899,9 @@ function bind(root) {
         }
         if (target.matches('input[data-toggle]')) {
             const path = target.dataset.toggle;
-            if (path === 'updateCheck') import('./update-check.js').then(m => { if (target.checked) void m.checkForUpdate({ force: true }); else m.clearUpdate(); }).catch(() => {});   // 5.7.0 · 1.0.0 바탕 되살림
-            if (path === 'replyNotify.on' && target.checked) {
-                // 4.8.7 알림 허용은 누르는 순간(사용자 동작 안)에 물어야 폰 크롬이 제대로 띄운다 — 모듈은 그 뒤에 불러온다
-                // 켬/끔(replyNotify.on)은 서버 설정이라 모든 기기가 같이 쓰지만 알림 허용은 기기마다 따로다. 그래서 스위치는 '켬 + 이 기기에서 허용'일 때만
-                // 켜진 채로 그린다(다른 기기에서 켠 값이면 여기서는 꺼져 보여, 누르면 이 경로로 허용 창이 뜬다). 이 기기에서 거절해도 원래 켜져 있던 값은 끄지 않는다
-                const wasOn = !!getSettings().replyNotify?.on;
-                const ask = !('Notification' in window) ? Promise.resolve('unsupported')
-                    : Notification.permission === 'default' ? Notification.requestPermission().catch(() => Notification.permission)
-                        : Promise.resolve(Notification.permission);
-                ask.then(state => import('./reply-notify.js').then(m => m.afterPermission(state))).then((ok) => {
-                    if (!ok && !wasOn) update(st => { st.replyNotify.on = false; });
-                    else refreshPanels(); // 스위치를 이 기기의 허용 상태로 다시 그린다
-                }).catch(() => {});
-            }
             if (path === 'st.streamFadeIn') {
                 $('#stream_fade_in').prop('checked', target.checked).trigger('input');
                 refreshPanels();
-                return;
-            }
-            if (path === 'deus.weather') { // 3.4.0 프롬프트 › 트래커 날씨 — 끄면 날씨 효과 끔
-                update(st => { st.chat.weather = target.checked ? 'tracker' : 'off'; });
                 return;
             }
             if (path === 'st.hideAvatars') {
@@ -3442,19 +2917,16 @@ function bind(root) {
             }
             // 자동 색은 켜고 끌 때 테두리 설명(edgeHint) 문구가 바뀌니 창을 다시 그린다
             if (path === 'markdown.accentOwn') { update(st => setPath(st, path, target.checked)); return; }
-            if (path === 'chat.emptyGuard' && target.checked) { const dedupe = SillyTavern.getContext().extensionSettings?.save_dedupe; if (dedupe) dedupe.emptyGuard = true; }   // 켜면 저장 정리 쪽 끔도 풀어요 (둘 중 하나라도 끄면 꺼져요)
             // 2.9.2: 본문 색 지정 → '글자색 톤 맞추기' 줄, 톤 맞추기 → 톤 값 슬라이더 넷, 투명 그림도 똑같이 → 설명 문구가 스위치에 따라
             // 보였다 안 보였다 하는데 다시 그리지 않아, 끈 뒤에도 슬라이더가 남아 있었다
             // 폰에서 접어 두기(chat.demFold)는 줄이 늘거나 줄지 않으니 창을 다시 그리지 않는다 — 다시 그리면 데우스 화면 전체(표본 복제 · 상태창 글자 미리보기 iframe)가 다시 만들어져 폰 4배에서 2~3초가 들었다. 모양은 body 속성(apply.js) · CSS 가 바로 바꾼다
             // 감정 대사 효과(움직임 · 빛 · 색 흐름) · 백그라운드 버티는 방식 줄도 스위치를 따라 보였다 안 보였다 한다
             update(st => setPath(st, path, target.checked), ['strike.line', 'strike.own', 'strike.italic', 'deviceLayouts.on', 'chat.weatherReadability', 'chat.weatherIllustrated', 'enabled', 'chat.qrFind', 'chat.qrCtxNames', 'chat.bgImage', 'em.italic', 'image.edgeAuto', 'profile.edgeAuto', 'userProfile.edgeAuto', 'userProfile.nameAuto', 'userProfile.nameShadow', 'userProfile.decor.on', 'userProfile.edgeShadow', 'profile.nameAuto', 'profile.nameShadow', 'profile.decor.on', 'image.decor.on', 'image.edgeShadow', 'profile.edgeShadow', 'shadow.on', 'chat.unifyInline', 'chat.toneInline', 'image.cutoutSame', 'image.cutEdge.outline.on', 'image.cutEdge.shadow.on', 'image.cutEdge.overflow', 'chat.streamFade', 'chat.hiddenFade', 'onehand.on', 'chat.demSkin', 'reader.autoHide', 'deus.on', 'outline.on', 'chat.demInk', 'deus.ink.outline.on', 'deus.ink.shadow.on', 'deus.fx.on', 'deus.fx.flow', 'deus.fx.force', 'bgWindow.on', 'compat.preserveExtensionColors', 'searchAi.on', 'quick.mesDelete', 'chat.weatherArtOutline'].includes(path));
-            await syncChangedAddons([path]);
             // 5.5.6: 테마를 끄는 순간에도 '맞추기' 값이 남아 있으면 되돌릴지 묻는다
             if (path === 'enabled' && !target.checked && restoreState()) {
                 try { if (await offerRestore() === 'restored') toastr.success('실리태번 모습을 되돌렸어요', 'Blue Lemonade'); } catch (error) { toastr.warning(`실리태번 모습은 못 되돌렸어요: ${error.message || error}`, 'Blue Lemonade'); }
                 refreshPanels();
             }
-            if (path === 'enabled') await reloadForMasterSwitch();
             return;
         }
         if (target.matches('input[data-file="font"]') && target.files?.[0]) {
@@ -3534,7 +3006,6 @@ function bind(root) {
                 if (!data?.saltySettings || !incoming || typeof incoming !== 'object' || Array.isArray(incoming)) throw new Error('이 테마의 설정 파일이 아니에요');
                 const ext = SillyTavern.getContext().extensionSettings;
                 const backup = ext.salty;
-                const modeBefore = usageMode(backup || {});   // 아래 history.run 이 backup 객체에 새 값을 그대로 부어서, 그 뒤에 읽으면 늘 새 방식이에요(8.2.1 ~ 1.5.8 새로고침이 한 번도 안 돎)
                 try {
                     ext.salty = structuredClone(incoming);
                     for (const k of Object.keys(ext.salty)) if (ext.salty[k] === null) delete ext.salty[k];
@@ -3547,14 +3018,8 @@ function bind(root) {
                     throw new Error('설정 파일 내용이 이상해서 되돌렸어요: ' + (error.message || error));
                 }
                 history.run(backup, st => { for (const key of Object.keys(st)) delete st[key]; Object.assign(st, ext.salty); ext.salty = st; });
-                // 8.2.1 사용 방식(테마 + 확장 · 테마만 · 확장만)이 바뀌는 파일이면 사용 방식 단추처럼 저장한 뒤 새로고침해요 —
-                //   값만 바뀌고 새로고침이 없으면 켜진 확장 · 테마 그리기가 옛 방식으로 남았어요(부록 F 5.5.6)
-                const modeChanged = modeBefore !== usageMode(ext.salty);
-                if (modeChanged && usageMode(ext.salty) === 'extensions' && restoreState()) { try { await offerRestore(); } catch (error) { toastr.warning(`실리태번 모습은 못 되돌렸어요: ${error.message || error}`, 'Blue Lemonade'); } }
                 saveSettings();
                 refreshPanels();
-                try { await syncRegexlinkFlag(); } catch (error) { console.warn('[Blue Lemonade] 정규식 연동 맞추기 실패', error); }
-                if (modeChanged) { toastr.info('사용 방식이 바뀌어 저장한 뒤 새로고침해요', 'Blue Lemonade'); await saveAddonsNow(); location.reload(); return; }
                 toastr.success('설정을 가져왔어요', 'Blue Lemonade');
             } catch (error) {
                 toastr.error(error.message, 'Blue Lemonade');

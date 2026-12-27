@@ -2,24 +2,6 @@
    입력창(ㄴ자 두 줄) · 보내기 · 메시지 삭제 모드 바.
    ===== */
 /* Natural slash command preview: only appears while typing a local command. */
-body.salty #bl-natural-slash {
-  width: 100%;
-  min-width: 0;
-  padding: .4em .55em;
-  margin: 0 0 4px;
-  border: 0;
-  border-radius: var(--bl-r-sm, 8px);
-  background: var(--salty-surface2, transparent);
-  color: var(--salty-text);
-  font: inherit;
-  text-align: start;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  cursor: pointer;
-}
-body.salty #bl-natural-slash:disabled { cursor: default; opacity: 1; }
-body.salty #bl-natural-slash[hidden], body:not(.salty) #bl-natural-slash { display: none !important; }
-body.salty #bl-natural-slash:focus-visible { outline: 2px solid var(--salty-accent); outline-offset: 2px; }
 body.salty[data-bl-natural-slash] > .autoComplete-wrap:not(.isFloating),
 body.salty[data-bl-natural-slash] > .autoComplete-detailsWrap:not(.isFloating) { display: none !important; }
 /* ---------- 입력창: 선 없이 떠 있는 판 (폰은 ㄴ자 두 줄) ---------- */
@@ -218,7 +200,7 @@ body.salty.salty-icons-line :is(#leftSendForm, #rightSendForm) > :not(#options_b
    ⚠ 아이콘 하나짜리(또는 빈) 것에만 — 확장이 같은 자리에 넣은 '창'(입력칸이 든 패널)까지 34.5px 칸으로 눌러
    버리면 안 된다. 진짜 전개지시(Direction-Manager)의 .dm-compact--popup 이 바로 그런 창이라, 이 규칙에 걸려
    높이 34.5px + overflow:hidden 으로 글상자가 잘려 나가 '눌리긴 하는데 입력하려 하면 닫힘'이 됐다 (2026-09-12). */
-body.salty #nonQRFormItems > :where(:not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button, #jj-popup, textarea, input, select, .autoComplete-wrap, [role="dialog"], [role="menu"], [popover])):where(.fa-solid, .fa-regular, .fa-brands, :empty, :has(> :is(i, svg, img):only-child)) {
+body.salty #nonQRFormItems > :where(:not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button, textarea, input, select, .autoComplete-wrap, [role="dialog"], [role="menu"], [popover])):where(.fa-solid, .fa-regular, .fa-brands, :empty, :has(> :is(i, svg, img):only-child)) {
   align-items: center;
   justify-content: center;
   height: var(--bottomFormBlockSize);
@@ -230,16 +212,16 @@ body.salty #nonQRFormItems > :where(:not(#leftSendForm, #rightSendForm, #send_te
   text-align: center;
   cursor: pointer;
 }
-body.salty.salty-icons-line #nonQRFormItems > :where(:not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button, #jj-popup, textarea, input, select, .autoComplete-wrap, [role="dialog"], [role="menu"], [popover])):where(.fa-solid, .fa-regular, .fa-brands, :empty, :has(> :is(i, svg, img):only-child)) {
+body.salty.salty-icons-line #nonQRFormItems > :where(:not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button, textarea, input, select, .autoComplete-wrap, [role="dialog"], [role="menu"], [popover])):where(.fa-solid, .fa-regular, .fa-brands, :empty, :has(> :is(i, svg, img):only-child)) {
   font-size: 20px;
 }
-body.salty #nonQRFormItems > :where(:not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button, #jj-popup)):where(.fa-solid, .fa-regular, .fa-brands, :empty, :has(> :is(i, svg, img):only-child)) > :where(svg, img) {
+body.salty #nonQRFormItems > :where(:not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button)):where(.fa-solid, .fa-regular, .fa-brands, :empty, :has(> :is(i, svg, img):only-child)) > :where(svg, img) {
   max-width: 1em;
   max-height: 1em;
 }
 /* 아이콘만 있는 버튼은 줄이 넘칠 때 28px까지 좁아짐(평소엔 34.5px) → 버튼이 많아도 보내기가 혼자 다음 줄로 밀리지 않게
    (왼쪽 묶음에 들어온 확장 버튼도 — 실리태번 34.5px 고정 폭 대신. ≡ · ✦ · 깃털은 그대로) */
-body.salty #nonQRFormItems > :where(:not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button, #jj-popup, textarea, input, select, .autoComplete-wrap, [role="dialog"], [role="menu"], [popover])):where(.fa-solid, .fa-regular, .fa-brands, :empty, :has(> :is(i, svg, img):only-child)),
+body.salty #nonQRFormItems > :where(:not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button, textarea, input, select, .autoComplete-wrap, [role="dialog"], [role="menu"], [popover])):where(.fa-solid, .fa-regular, .fa-brands, :empty, :has(> :is(i, svg, img):only-child)),
 body.salty #leftSendForm > :where(div:not(#options_button, #extensionsMenuButton, #jj-button)):where(.fa-solid, .fa-regular, .fa-brands, :empty, :has(> :is(i, svg, img):only-child)) {
   flex: 1 0 28px;
   width: auto;
@@ -250,7 +232,7 @@ body.salty #leftSendForm > :where(div:not(#options_button, #extensionsMenuButton
    (위와 같은 이유로 아이콘 버튼에만 — 확장 '창'의 바탕 · 테두리까지 지우면 글자가 채팅 위에 떠 버린다)
    5.8.4: 부모 칸을 :where(#nonQRFormItems) > 로 밖에 꺼냈다 (뜻 · 특이도 (0,1,1) 그대로) — 전엔 부모 확인까지 :where 안이라 크롬이 문서의 모든 요소에
    :not 열두 개 · :has 를 맞춰 봤다(스트리밍 한 걸음 선택자 비용 1위). 이제 조상 블룸 필터가 #nonQRFormItems 밖의 요소를 바로 걸러 낸다 */
-body.salty :where(#nonQRFormItems) > :where(:not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button, #jj-popup, textarea, input, select, .autoComplete-wrap, [role="dialog"], [role="menu"], [popover]):is(.fa-solid, .fa-regular, .fa-brands, :empty, :has(> :is(i, svg, img):only-child))) {
+body.salty :where(#nonQRFormItems) > :where(:not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button, textarea, input, select, .autoComplete-wrap, [role="dialog"], [role="menu"], [popover]):is(.fa-solid, .fa-regular, .fa-brands, :empty, :has(> :is(i, svg, img):only-child))) {
   color: var(--salty-muted);
   background-color: transparent;
   border: 0;
@@ -268,7 +250,7 @@ body.salty :is(#leftSendForm, #rightSendForm) > div:hover {
   filter: none;
 }
 @media (hover: hover) {
-  body.salty #nonQRFormItems > :where(:not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button, #jj-popup, textarea, input, select, .autoComplete-wrap, [role="dialog"], [role="menu"], [popover], .active, .toggleEnabled, .toggled, .is-on, [aria-pressed="true"])):where(.fa-solid, .fa-regular, .fa-brands, :empty, :has(> :is(i, svg, img):only-child)):hover {
+  body.salty #nonQRFormItems > :where(:not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button, textarea, input, select, .autoComplete-wrap, [role="dialog"], [role="menu"], [popover], .active, .toggleEnabled, .toggled, .is-on, [aria-pressed="true"])):where(.fa-solid, .fa-regular, .fa-brands, :empty, :has(> :is(i, svg, img):only-child)):hover {
     color: var(--salty-text);
     background-color: var(--bl-hover);
   }
@@ -276,12 +258,12 @@ body.salty :is(#leftSendForm, #rightSendForm) > div:hover {
 /* 흔한 켜짐 표시(.active 등)는 깃털 켜짐과 같게: 포인트색 + 같은 색 옅은 바탕 — 확장이 켜짐 색을 안 정했을 때만
    전부 :where 라 (0,1,1) → 확장이 클래스 둘이나 id 로 정한 켜짐 색 · 바탕이 이김.
    실리태번 .menu_button.active 회색 바탕(0,4,0)은 이 무게로 못 이겨서, 그 규칙이 쓰는 --white30a 를 글자색 14% 로 바꿔 둠 */
-body.salty :where(#nonQRFormItems > :not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button, #jj-popup), #leftSendForm > :not(#options_button, #extensionsMenuButton, #jj-button)):where(.active, .toggleEnabled, .toggled, .is-on, [aria-pressed="true"]):where(:not(.disabled, [disabled])) {
+body.salty :where(#nonQRFormItems > :not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button), #leftSendForm > :not(#options_button, #extensionsMenuButton, #jj-button)):where(.active, .toggleEnabled, .toggled, .is-on, [aria-pressed="true"]):where(:not(.disabled, [disabled])) {
   --white30a: color-mix(in srgb, currentColor 14%, transparent);
   color: var(--salty-accent);
   background-color: var(--white30a);
 }
-body.salty :where(#nonQRFormItems > :not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button, #jj-popup), #leftSendForm > :not(#options_button, #extensionsMenuButton, #jj-button)).toggleEnabled {
+body.salty :where(#nonQRFormItems > :not(#leftSendForm, #rightSendForm, #send_textarea, #jj-button), #leftSendForm > :not(#options_button, #extensionsMenuButton, #jj-button)).toggleEnabled {
   color: var(--salty-accent) !important; /* 실리태번 .toggleEnabled 초록은 !important 라서 */
 }
 
@@ -357,9 +339,6 @@ body.salty :is(#jj-button:is([data-jj-level="2"], [data-jj-level="3"]) > i, #jj-
 body.salty :is(#jj-button[data-jj-level="3"] > i, #jj-popup[data-jj-level="3"] .jj-popup-title > i) {
   filter: drop-shadow(0 0 4px color-mix(in srgb, var(--jj-on) 65%, transparent));
 }
-body.salty #jj-popup[data-jj-level="3"] .jj-popup-title > i {
-  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--jj-on) 65%, transparent));
-}
 /* 선 아이콘(기본)에서도 깃털은 모든 단계가 같은 글리프 (선 아이콘 마스크 대신) */
 body.salty.salty-icons-line :is(#jj-button[data-jj-level] > i, #jj-popup[data-jj-level] .jj-popup-title > i)::before {
   content: "\f56b" !important;
@@ -400,188 +379,18 @@ body.salty #mes_stop i {
   display: flex;
 }
 /* 켜짐은 기존 빛으로만 표시. 확장의 내용 유무/상태 안내와 클릭 동작은 그대로 둔다. */
-body.salty #jj-button .jj-dot {
-  display: none !important;
-}
 /* 깃털 창: 입력판 폭에 맞추고 살짝 띄움. 글자는 아이콘 크기(28.5px)를 물려받지 않게 */
-body.salty #jj-popup {
-  left: -6px !important;
-  right: -6px !important;
-  width: auto !important;
-  max-width: none !important;
-  margin-bottom: 16px !important; /* 판 윗면과 10px 틈 */
-  font-size: var(--bl-fs-body);
-  white-space: normal;
-  /* 뜬 층: 확장의 검은 그림자 · 흐림 · 테두리 대신. 그림자는 위 · 옆으로만 — 아래 끝(y + 퍼짐 + 흐림)이 창 밑 6px 을 안 넘게 해서 입력판 윗면이 얼룩지지 않게 */
-  border: 0 !important;
-  border-radius: var(--bl-r-lg) !important;
-  background: var(--bl-fill-overlay, var(--bl-overlay)) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  /* 1.9.8 위끝 가림을 채팅 위 상태 띠와 같은 꼴로(사용자 11-21 「패널 열었을 때 흐려지는 건 다 상태창 쪽에 맞춰 줘」):
-     띠는 칩 막대에 얕은 그림자 둘(1/2 · 4/10/−2) + 막대 밖 16px 를 바탕색 → 투명으로 옅게 해 굴린 본문이 사라져요(흐림(backdrop) 없음).
-     창은 위로 떠서 그 거울 꼴 — 얕은 그림자 둘은 위로, 마지막 바탕색 그림자(위 8 · 흐림 8)가 창 윗면 바로 위 16px 를 바탕색 → 투명으로 덮어요.
-     창이 overflow: hidden 이라 가상 요소 대신 그림자로 · 요소 · 층을 더하지 않아요.
-     예전 값은 실리태번 --salty-shadow(글자 그림자 꼴 「x y 흐림 색」)를 색 자리에 넣어 선언 전체가 무효 → 그림자 없음(none)이었어요. 색은 띠와 같은 식(--salty-shadow-50 의 투명도 × 2 의 55% · 50%) */
-  box-shadow: 0 -1px 2px var(--bl-fb-rgb-15-34-56-0p14), 0 -4px 10px -2px var(--bl-fb-rgb-15-34-56-0p14), 0 -8px 8px 0 var(--bl-page) !important;
-  box-shadow: 0 -1px 2px rgb(from var(--salty-shadow-50, rgba(35, 62, 92, 0.06)) r g b / calc(alpha * 1.1)), 0 -4px 10px -2px rgb(from var(--salty-shadow-50, rgba(35, 62, 92, 0.06)) r g b / calc(alpha * 1)), 0 -8px 8px 0 var(--bl-page) !important;
-  color: var(--salty-text) !important;
-}
-body.salty.salty-dark #jj-popup {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 -1px 2px var(--bl-fb-rgb-1-8-16-0p72), 0 -4px 10px -2px var(--bl-fb-rgb-1-8-16-0p72), 0 -8px 8px 0 var(--bl-page) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 -1px 2px rgb(from var(--salty-shadow-50, rgba(0, 0, 0, 0.3)) r g b / calc(alpha * 1.1)), 0 -4px 10px -2px rgb(from var(--salty-shadow-50, rgba(0, 0, 0, 0.3)) r g b / calc(alpha * 1)), 0 -8px 8px 0 var(--bl-page) !important;
-}
-body.salty #jj-popup .jj-popup-head {
-  border: 0 !important;
-}
-body.salty #jj-popup .jj-popup-foot {
-  color: var(--salty-muted);
-}
 /* 지우기 · 닫기: 조용한 34px 아이콘 */
-body.salty #jj-popup .jj-icon-btn {
-  border: 0;
-  border-radius: 50%;
-  color: var(--salty-muted);
-  opacity: 1;
-}
-@media (hover: hover) {
-  body.salty #jj-popup .jj-icon-btn:hover {
-    background: var(--bl-fill-hover, var(--bl-hover));
-    color: var(--salty-text);
-  }
-}
-body.salty #jj-popup .jj-icon-btn:active {
-  background: var(--bl-fill-press-bg, var(--bl-press-bg));
-}
 /* 4.1.2 깃털 창 다듬기 (단추가 크고 켜짐 표시가 무겁던 것) — 스위치는 작고 얇게, 상태는 알약 대신 조용한 글자,
    제목은 한 단 가볍게, 입력칸의 두꺼운 3px 고리는 얇은 포인트색 선으로 */
-body.salty #jj-popup .jj-popup-head {
-  gap: 10px;
-  padding: 10px 8px 8px 12px;
-  align-items: center;
-}
-body.salty #jj-popup .jj-popup-title {
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-}
 /* 6.3.6 폰 폭: 보내기 단추가 들어온 뒤 제목 칸이 모자라 「비어 있음」이 두 줄로 접혔다 → 칸 사이를 조금 좁힌다 (상태 글은 확장 쪽 nowrap) */
-@media (max-width: 440px) {
-  body.salty #jj-popup .jj-popup-head { gap: 6px; }
-  body.salty #jj-popup .jj-popup-title { gap: 4px; }
-}
 /* 켜기 스위치: 36×20 — 손잡이는 늘 흰색 */
-body.salty #jj-popup .jj-switch {
-  flex: 0 0 auto;
-  width: 36px;
-  height: 20px;
-  border-radius: 999px;
-  background: var(--bl-fill-check-off, var(--bl-check-off));
-  box-shadow: var(--bl-track);
-}
-body.salty #jj-popup .jj-switch span {
-  top: 3px;
-  left: 3px;
-  width: 14px;
-  height: 14px;
-  box-shadow: var(--bl-knob);
-}
-body.salty #jj-popup .jj-switch[aria-checked="true"] {
-  background: var(--jj-on);
-  box-shadow: none;
-}
-body.salty #jj-popup .jj-switch[aria-checked="true"] span {
-  transform: translateX(16px);
-  background: var(--bl-knob-face); /* 5.5.6 손잡이는 켜져도 흰색 (검은 손잡이가 어색하던 것) — 설정 창의 스위치와 같은 모양 */
-  box-shadow: var(--bl-knob);
-}
 /* 지시 입력칸 — 7.8.6 시안 C: 입력칸 I2 와 같게 한 단계 밝은 면 + 1px 선, 누르면 선만 포인트색 1px
    (예전: 오목한 칸 + 번진 1.5px 파란 고리 — 두껍고 흐려 보였음). 꺼지면 확장이 흐리게 — 그대로 */
-body.salty #jj-popup .jj-textarea {
-  resize: none; /* 글 양에 맞춰 늘어남 */
-  border: 0 !important;
-  border-radius: 12px;
-  background-color: var(--bl-field-face, var(--bl-control)) !important;
-  box-shadow: inset 0 0 0 1px var(--salty-line) !important;
-  color: var(--salty-text) !important;
-}
-body.salty #jj-popup .jj-textarea:focus {
-  box-shadow: inset 0 0 0 1px var(--salty-accent) !important;
-}
 /* 창 제목 깃털: 제목 글자보다 튀지 않게 같은 크기 */
-body.salty.salty-icons-line #jj-popup .jj-popup-title i {
-  display: flex;
-  font-size: 1.05em;
-}
-body.salty #jj-popup .jj-popup-title i {
-  color: var(--bl-jj-fg);
-}
 /* 상태: 색 알약 대신 작은 글자 — 켜짐은 포인트색, 꺼짐은 흐린 글자 (스위치가 이미 상태를 보여 준다) */
-body.salty #jj-popup .jj-state {
-  padding: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--salty-faint);
-  font-size: var(--bl-fs-micro); /* 확장의 .74em 은 폰에서 10.5px */
-  font-weight: 500;
-  letter-spacing: 0;
-}
-body.salty #jj-popup.is-on .jj-state {
-  background: none;
-  color: var(--bl-jj-fg);
-}
 /* 지우기 · 닫기는 한 단 작게 */
-body.salty #jj-popup .jj-icon-btn {
-  width: 34px;
-  height: 34px;
-  font-size: 14px;
-}
 /* 두 쪽 점 · 저장/최근 목록: 테마의 알약 · 오목한 칸 모양 */
-body.salty #jj-popup .jj-dots b {
-  background: var(--salty-text-20);
-}
-body.salty #jj-popup .jj-dots b.is-current {
-  background: var(--jj-on); /* 7.4.2 켜짐 색 하나 */
-}
-body.salty #jj-popup .jj-icon-btn.is-active {
-  color: var(--bl-jj-fg);
-}
-body.salty #jj-popup .jj-seg {
-  border-radius: 10px;
-  background: var(--salty-shade);
-}
-body.salty #jj-popup .jj-seg button {
-  border-radius: 8px;
-  color: var(--salty-muted);
-}
-body.salty #jj-popup .jj-seg button[aria-selected="true"] {
-  background: var(--salty-control, var(--salty-surface));
-  color: var(--salty-text);
-  box-shadow: var(--salty-e2);
-}
-body.salty.salty-dark #jj-popup .jj-seg button[aria-selected="true"] {
-  background: var(--salty-control-hover, var(--salty-surface));
-}
-body.salty #jj-popup .jj-save-preset {
-  border: 1px dashed var(--salty-text-20);
-  border-radius: 12px;
-  color: var(--salty-muted);
-}
-body.salty #jj-popup .jj-item {
-  border-radius: 12px;
-  background: var(--bl-well);
-  box-shadow: var(--bl-well-in);
-}
-body.salty #jj-popup .jj-item.is-current {
-  box-shadow: var(--bl-well-in), inset 0 0 0 1.5px var(--salty-accent-40);
-}
-body.salty #jj-popup .jj-item-text {
-  color: var(--salty-text);
-}
-body.salty #jj-popup .jj-empty {
-  color: var(--salty-faint);
-}
 
 /* 생성 멈춤은 기존 포인트색 동그라미를 유지해요.
    양옆 여백: 34px 동그라미를 보내기와 같은 폭(--bottomFormBlockSize)의 칸 가운데에 놓아요 → 보내기가 멈춤으로 바뀌어도 중심이 그대로예요
@@ -726,12 +535,4 @@ body.salty #dialogue_del_mes .menu_button:hover {
 html body.salty #send_form #jj-button:focus-visible {
   outline:2px solid var(--salty-accent)!important;
   outline-offset:2px;
-}
-@media (pointer:coarse) {
-  /* 켜기 스위치(깃털 창 · 전개 지시 설정)는 보이는 크기 그대로 두고, 누르는 자리만 세로 44px (8.1.x 36 → 44) */
-  body.salty #jj-popup .jj-switch::after,
-  body.salty .jj-settings-body .jj-switch::after {
-    content:''; position:absolute; inset:min(0px, 50% - 22px) 0;
-  }
-  body.salty #jj-popup .jj-icon-btn { min-width:32px; min-height:32px; }
 }

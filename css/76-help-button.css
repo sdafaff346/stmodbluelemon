@@ -54,18 +54,7 @@ html body.salty:not(#bl-h1):not(#bl-h2) :is(.bl-help-btn, .lv-help-btn, .bwr_set
 html body.salty:not(#bl-h1):not(#bl-h2) :is(.bl-help-btn, .lv-help-btn, .bwr_settings .bwr_help, .bl-word-help, .pt-qhelp:not(.pt-act), .blzi .blzi-help, .bl-wi-help, #bl-deus-popover .dq-help-button):is([aria-expanded="true"], :active) { background: var(--bl-control-hover) !important; color: var(--salty-text) !important; }
 html body.salty:not(#bl-h1):not(#bl-h2) :is(.bl-help-btn, .lv-help-btn, .bwr_settings .bwr_help, .bl-word-help, .pt-qhelp:not(.pt-act), .blzi .blzi-help, .bl-wi-help, #bl-deus-popover .dq-help-button):focus-visible { outline: 2px solid var(--salty-accent) !important; outline-offset: 2px !important; }
 /* 제목 요소 안 inline ? : 제목 글자와 같은 줄, 글자 끝 0.35em */
-html body.salty :is(.lv-card-head > span, .bwr_card_title > span, .bl-tool-label > b, .lv-ed-head > span) > :is(.bl-help-btn, .lv-help-btn, .bwr_help, .bl-word-help) { margin-left: var(--bl-help-gap) !important; }
 /* 2열 격자의 라벨 줄: 아이콘 단추(? · 되돌리기) 유무와 무관하게 줄 높이를 같게 — 옆 칸 입력칸 윗선이 어긋나지 않게 */
-html body.salty #lv_settings .lv-grid > .lv-field > .lv-label { min-height: 24px; align-items: center; }
 /* 정보 ⓘ 도 H3 와 같은 규격(1.0.0 사용자 승인 「? · ⓘ 를 H3 하나로」): 마크업 <span class="bl-info"><i class="fa-solid fa-info"></i></span> — 옆 글자의 1.3em 원 · --bl-control 면 · 글리프 0.75em · 보조 글자색.
    에셋 창 안내 줄(.eh-guide-note)도 이 마크업으로 바꿨어요(예전엔 아이콘 자신을 원으로 키우는 계산이라 크기가 달랐어요). 실리태번 원본 ⓘ 는 56-control-consistency 맨 끝 규칙이 같은 값으로 덮어요. */
-html body.salty:not(#bl-h1):not(#bl-h2) .bl-info {
-  box-sizing: border-box !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; flex: 0 0 auto !important;
-  width: var(--bl-help-d) !important; height: var(--bl-help-d) !important; min-width: var(--bl-help-d) !important; min-height: var(--bl-help-d) !important; margin: 0 var(--bl-help-gap) 0 0 !important; padding: 0 !important;
-  border: 0 !important; border-radius: 50% !important; background: var(--bl-control) !important; color: var(--salty-muted) !important; box-shadow: none !important;
-  font-size: inherit !important; line-height: 1 !important; vertical-align: middle !important; align-self: center; transform: translateY(var(--bl-help-y));
-}
-html body.salty:not(#bl-h1):not(#bl-h2) .bl-info > i { font-size: 0.62em !important; line-height: 1 !important; display: block !important; margin: 0 !important; color: inherit !important; }
 /* 7.8.3 머리 · 제목 아이콘 → 글자 8 (layout-audit ICONGAP): ZIP 설치 절 제목 · 모델 전환 「잠금」 */
-html body.salty .blzi :is(h2, h3, h4) > i:first-child { margin-inline-end: 8px !important; }
-html body.salty .ms-lock b > i:first-child { margin-inline-end: 6px !important; }

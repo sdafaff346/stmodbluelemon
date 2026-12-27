@@ -97,13 +97,6 @@
 .bl-first-run .bl-fr-read-sample q.is-tint { color: var(--salty-accent-dlg, var(--salty-accent-ink, var(--fr-accent))); }
 
 /* 7.2.6 쓰던 테마가 있어요: 설명 한 줄 · 켜진 다른 CSS 목록 · 큰 단추 둘(셋). 단추는 제목 + 한 줄 설명을 세로로, 폰에서도 한 손가락 크기 */
-.bl-first-run .bl-fr-css { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
-.bl-first-run .bl-fr-css-lead { margin: 0; color: var(--salty-text, inherit); font-size: var(--bl-fs-body, 15px); line-height: 1.55; overflow-wrap: anywhere; word-break: keep-all; }
-.bl-first-run .bl-fr-css-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.bl-first-run .bl-fr-css-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 8px 12px; border: 1px solid var(--fr-line); border-radius: var(--bl-r-sm, 8px); background: var(--fr-card); font-size: var(--bl-fs-sub, 13px); line-height: 1.4; }
-.bl-first-run .bl-fr-css-list li b { font-weight: 650; color: var(--salty-text, inherit); }
-.bl-first-run .bl-fr-css-list li small { font-size: inherit; color: var(--fr-muted); }
-.bl-first-run .bl-fr-css-choices { display: flex; flex-direction: column; gap: 8px; }
 .bl-first-run .bl-fr-choice {
   display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
   width: 100%; min-height: 44px; margin: 0; padding: 12px 12px;

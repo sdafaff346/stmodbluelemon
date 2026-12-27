@@ -85,8 +85,7 @@ body.salty #completion_prompt_manager #completion_prompt_manager_list li.complet
   width: 30px !important;
 }
 /* 1.0.1 프롬프트 폴더 머리 줄의 「폴더 모두 켜기」(.bl-pf-all, src/prompt-folders.js)도 같은 동그라미 — 모양은 이 규칙 하나, 켜짐은 .bl-pf-lit */
-body.salty #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action::before,
-body.salty #completion_prompt_manager #completion_prompt_manager_list li.bl-pf-head .bl-pf-all::before {
+body.salty #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action::before {
   left: 4px;
   width: var(--bl-deco-pm-toggle);
   height: var(--bl-deco-pm-toggle);
@@ -96,14 +95,12 @@ body.salty #completion_prompt_manager #completion_prompt_manager_list li.bl-pf-h
   box-shadow: inset 0 0 0 1px var(--salty-faint);
   transition: background-color 0.18s ease, box-shadow 0.18s ease;
 }
-body.salty:not(.salty-dark) #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action::before,
-body.salty:not(.salty-dark) #completion_prompt_manager #completion_prompt_manager_list li.bl-pf-head .bl-pf-all::before {
+body.salty:not(.salty-dark) #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action::before {
   background: transparent;
 }
 /* 체크: 공용 꺾쇠(10-foundation --bl-check-mask, A3 모양)를 동그라미와 같은 상자에 — 면 크기(--bl-deco-pm-toggle)가 바뀌어도 가운데.
    (10-31 사용자 제보) 옛 체크는 고정 px(5×9 · left 11 · margin-top −8 · 가상 요소라 content-box)라 무게 중심이 원 중심보다 왼쪽 0.5 · 위 0.5px 였어요 */
-body.salty #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action::after,
-body.salty #completion_prompt_manager #completion_prompt_manager_list li.bl-pf-head .bl-pf-all::after {
+body.salty #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action::after {
   left: 4px;
   box-sizing: border-box;
   font-size: var(--bl-deco-pm-toggle);
@@ -120,13 +117,11 @@ body.salty #completion_prompt_manager #completion_prompt_manager_list li.bl-pf-h
   opacity: 0;
   transition: opacity 0.15s ease;
 }
-body.salty #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action.fa-toggle-on::before,
-body.salty #completion_prompt_manager #completion_prompt_manager_list li.bl-pf-head .bl-pf-all.bl-pf-lit::before {
+body.salty #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action.fa-toggle-on::before {
   background: var(--salty-fill-accent, var(--salty-accent));
   box-shadow: none;
 }
-body.salty #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action.fa-toggle-on::after,
-body.salty #completion_prompt_manager #completion_prompt_manager_list li.bl-pf-head .bl-pf-all.bl-pf-lit::after {
+body.salty #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt .prompt-manager-toggle-action.fa-toggle-on::after {
   opacity: 1;
 }
 

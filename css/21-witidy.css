@@ -311,4 +311,3 @@ body.salty:not(#salty-none) #WorldInfo .world_entry .WIEnteryHeaderControls inpu
 body.salty:not(#salty-none) #WorldInfo .world_entry .WIEnteryHeaderControls > .probabilityContainer { gap:2px!important; }
 body.salty:not(#salty-none) #WorldInfo .world_entry .WIEnteryHeaderControls .probabilityContainer > label { order:1; font-size:0!important; }
 body.salty:not(#salty-none) #WorldInfo .world_entry .WIEnteryHeaderControls .probabilityContainer > label::before { content:'%'; font-size:var(--bl-fs-body); }
-body.salty:not(#salty-none) #WorldInfo .world_entry .WIEnteryHeaderControls .probabilityContainer > .bl-wi-help { order:2; margin-left:4px; }

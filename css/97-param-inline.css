@@ -96,7 +96,7 @@ html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group > .s
   }
   /* 슬라이더 · 크기 고르기 칸만 반 칸, 나머지 줄(스위치 · 색 · 고르기 · 설명)은 한 줄 전체 */
   /* 오른쪽 끝은 구체적인 줄 종류로(check-has: :has() 왼쪽 + 아무 요소 금지) */
-  html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > :is(.salty-row, .salty-stack, .bl-color-field, .salty-note, .salty-btns, .bl-gradient-control, .salty-label, .salty-chips, .salty-hint) {
+  html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > :is(.salty-row, .salty-stack, .bl-color-field, .salty-note, .salty-btns, .bl-gradient-control, .salty-label, .salty-hint) {
     grid-column: 1 / -1;
     min-width: 0;
   }
@@ -120,7 +120,7 @@ html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group > .s
   }
   /* 11-03(사용자 제보): 슬라이더가 든 묶음이 2열이 될 때 슬라이더 · 크기 고르기가 아닌 칸(접힘 묶음 details · 설명 단락 · 단추 · 세로 묶음)은 늘 전체 폭 —
      날씨 묶음의 「내 소리 파일」 접힘 표와 「제외할 날씨」 단추가 반 칸(160px)에 갇혀 「합성」이 잘리고 단추가 반 폭이던 것(8.2.5 는 설명 줄 small 이 있어 99-lazy-panel 의 조건으로 우연히 전체 폭) */
-  html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:not(.bl-control-grid, .bl-setting-locks) > :where(details, p, .salty-note, .bl-ss-files, .bl-weather-skip-fold) {   /* :has 없이(has-guard 기준 93) — 격자가 아닌 묶음에선 grid-column 이 아무 일도 안 해요 */
+  html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:not(.bl-control-grid, .bl-setting-locks) > :where(details, p, .salty-note) {   /* :has 없이(has-guard 기준 93) — 격자가 아닌 묶음에선 grid-column 이 아무 일도 안 해요 */
     grid-column: 1 / -1;
   }
 }
@@ -146,19 +146,10 @@ html body .salty-panel.bl-editor .bl-setting-reset:not(#bl-reset-gap-off) { vert
   html body .salty-panel.bl-editor .bl-setting-reset:not(#bl-reset-gap-off) { margin-top: calc((var(--bl-name-lh) - 32px) / 2) !important; margin-bottom: calc((var(--bl-name-lh) - 32px) / 2) !important; }
 }
 html body .salty-panel.bl-editor .salty-row:has(> span > small):has(> .salty-switch, > .bl-ft-row-ctl > .salty-switch) { align-items: flex-start; }
-html body .salty-panel.bl-editor .salty-row:has(> span > small):has(> .salty-switch, > .bl-ft-row-ctl > .salty-switch) > :is(.salty-switch, .bl-ft-row-ctl) { align-self: flex-start; translate: 0 calc(var(--bl-name-lh) / 2 - 50%); } /* 스위치 줄만(꺾이지 않는 줄) — 고르기 칸 · 색 칸처럼 좁으면 아래로 꺾이는 줄에 옮김을 주면 이름과 겹친다 */
+html body .salty-panel.bl-editor .salty-row:has(> span > small):has(> .salty-switch, > .bl-ft-row-ctl > .salty-switch) > :is(.salty-switch) { align-self: flex-start; translate: 0 calc(var(--bl-name-lh) / 2 - 50%); } /* 스위치 줄만(꺾이지 않는 줄) — 고르기 칸 · 색 칸처럼 좁으면 아래로 꺾이는 줄에 옮김을 주면 이름과 겹친다 */
 /* 같은 규칙을 애드온 창의 「이름 + 설명 · 스위치」 줄에도 — 캐릭터 에셋(.eh-setting) · 전개 지시(.jj-status · .jj-row).
    이 줄들은 이름 글자 크기 · 줄 높이가 줄(row)과 달라 1lh 를 못 쓰므로, 이름 줄 높이를 값으로 정해 이름과 컨트롤이 같은 값을 쓴다 */
-html body.salty .eh-setting:has(> .eh-setting-text > small) { --bl-name-lh: 22px; align-items: flex-start; }
-html body.salty .eh-setting:has(> .eh-setting-text > small) > .eh-setting-text > b { display: block; line-height: var(--bl-name-lh); }
-html body.salty :is(.jj-status:has(.jj-status-text), .jj-row:has(> .jj-row-label > small):has(> .jj-switch)) { --bl-name-lh: 20px; align-items: flex-start; }
-html body.salty .jj-status:has(.jj-status-text) .jj-status-title,
-html body.salty .jj-row:has(> .jj-row-label > small):has(> .jj-switch) > .jj-row-label > b { display: block; line-height: var(--bl-name-lh); }
-html body.salty :is(.eh-setting:has(> .eh-setting-text > small) > .eh-switch, .jj-status:has(.jj-status-text) > :is(.jj-switch, .jj-status-dot), .jj-row:has(> .jj-row-label > small):has(> .jj-switch) > .jj-switch) { align-self: flex-start; translate: 0 calc(var(--bl-name-lh) / 2 - 50%); }
 /* 채팅 캡처 · 단어 치환의 메시지 고르기 줄(체크 + 「#번호 이름」 + 미리보기 글): 체크를 「#번호 이름」 줄 가운데에 */
-html body.salty .bl-message-choice { --bl-name-lh: 20px; align-items: flex-start; }
-html body.salty .bl-message-choice b { line-height: var(--bl-name-lh); }
-html body.salty .bl-message-choice > input { align-self: flex-start; margin-block: 0 !important; translate: 0 calc(var(--bl-name-lh) / 2 - 50%); }
 /* 캐릭터 에셋 「프롬프트 배치」: 실리태번 select 의 아래 바깥 여백(5px)이 줄 높이에만 들어가 이름 글자가 칸보다 2px 아래였다 */
 html body.salty .eh-prompt-placement > select { margin-block: 0 !important; align-self: center; }
 /* 빠른 답장 세트 설정(실리태번 · 확장 서랍) 「이름 + 작은 설명」 체크 줄도 체크를 이름 첫 줄 가운데에 */

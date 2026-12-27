@@ -1,4 +1,5 @@
-/* src/panel.gen.css — tools/build-css.cjs 가 tools/css-gates.cjs 기준으로 첫 장 · 전체 장에서 뗀 규칙 179개(테마 설정 창(.salty-panel — src/panel.js mountPanel 만 만들어요) 안에서만 맞는 규칙. index.js loadPanel · first-run.js 가 창을 만들기 전에 이 시트를 받아요) — 고치지 말 것. src/lite.js 가 테마 설정 창을 만들기 전에(index.js loadPanel · first-run.js) 테마 시트 뒤에 붙여요 (build 393269cd292b) */
+/* src/panel.gen.css — tools/build-css.cjs 가 tools/css-gates.cjs 기준으로 첫 장 · 전체 장에서 뗀 규칙 182개(테마 설정 창(.salty-panel — src/panel.js mountPanel 만 만들어요) 안에서만 맞는 규칙. index.js loadPanel · first-run.js 가 창을 만들기 전에 이 시트를 받아요) — 고치지 말 것. src/lite.js 가 테마 설정 창을 만들기 전에(index.js loadPanel · first-run.js) 테마 시트 뒤에 붙여요 (build 3f78112d80d6) */
+.salty-panel small:where(:not(.mes_text small)) { opacity:1; }
 body.salty-dark .salty-panel {
   --danger: var(--salty-danger);
 }
@@ -8,20 +9,28 @@ body.salty-dark .salty-panel {
   box-sizing: border-box;
 }
 .salty-panel .salty-stack > .salty-seg.bl-seg-2col > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.salty-panel .bl-addon-inline-content .text_pole:is(bl-s, *):not(textarea, .neo-range-input),
-.salty-panel .bl-addon-inline-content select:is(.bl-s, *):not(textarea, .neo-range-input),
-.salty-panel .bl-addon-inline-content input:is([type="text"], [type="number"], [type="search"], [type="password"], [type="url"], [type="email"]):not(textarea, .neo-range-input) { min-height: var(--bl-h-ctl, 36px); }
+.salty-panel toolcool-color-picker {
+  --tool-cool-color-picker-btn-bg: transparent;
+  --tool-cool-color-picker-btn-border-color: transparent;
+  --tool-cool-color-picker-btn-border-radius: 9px;
+  --tool-cool-color-picker-btn-border-radius-inner: 7px;
+  flex: none;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--shade-2);
+}
 @media (max-width: 1000px) {
 .salty-panel .salty-group:not(.bl-control-grid, .salty-sizes, .bl-setting-locks)[data-bl-row~="sl2"]:is(.bl-s, *) > :where(.salty-slider):is(:not(.salty-slider) + .salty-slider, .salty-slider:first-child) + .salty-slider + .salty-slider:where(.salty-panel .salty-group:not(.bl-control-grid, .salty-sizes, .bl-setting-locks)[data-bl-row~="sl2"]:is(.bl-s, *) > :where(.salty-slider):is(:not(.salty-slider) + .salty-slider, .salty-slider:first-child) + .salty-slider + .salty-slider):not(:has(+ .salty-slider)), .salty-panel .salty-group:not(.bl-control-grid, .salty-sizes, .bl-setting-locks)[data-bl-row~="sl2"]:is(.bl-s, *) > :where(.salty-slider):is(:not(.salty-slider) + .salty-slider, .salty-slider:first-child) + .salty-slider + .salty-slider + .salty-slider + .salty-slider:where(.salty-panel .salty-group:not(.bl-control-grid, .salty-sizes, .bl-setting-locks)[data-bl-row~="sl2"]:is(.bl-s, *) > :where(.salty-slider):is(:not(.salty-slider) + .salty-slider, .salty-slider:first-child) + .salty-slider + .salty-slider + .salty-slider + .salty-slider):not(:has(+ .salty-slider)) {
     grid-column: 1 / -1;
   }
 }
-.salty-panel .bl-zero-off { opacity: .55; }
 body.salty .salty-panel:not(.bl-editor) .salty-sec[data-tab="image"] .salty-group { padding-inline: 10px; }
+body.salty .salty-panel .salty-switch span::after { width: 14px; height: 14px; box-shadow: none; }
 @container bl-editor (min-width:800px) {
 body.salty .salty-panel .bl-image-reading .mes_text > p.bl-pc-detail { margin-block:16px !important; }
+body.salty.salty-header-none .salty-panel .bl-image-reading .ch_name.bl-pc-detail { display:none !important; }
 }
 .salty-panel .salty-pal-create small { color: var(--salty-muted) !important; }
+.salty-panel .salty-draft-toggle::before { content: ''; position: absolute; right: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--bl-knob-face); }
 .salty-panel .salty-custom-color input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 .salty-panel .salty-custom-color input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 5px; }
 .salty-panel .salty-mask-item.on .salty-mask-thumb {
@@ -126,6 +135,19 @@ html body .salty-panel.bl-editor .salty-sec .salty-group.bl-pairs { display: blo
 .salty-panel .bl-qr-sample.bl-qr-cut-left .bl-qr-find-sample::after {
   opacity: 1;
 }
+.salty-panel .bl-qr-sample::after {
+  content: '';
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  flex: 0 0 28px;
+  align-self: stretch;
+  margin-left: -32px;
+  background: linear-gradient(to left, var(--salty-surface), transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
 .salty-panel .bl-qr-sample.bl-qr-more-right::after {
   opacity: 1;
 }
@@ -135,12 +157,24 @@ html body .salty-panel.bl-editor .salty-sec .salty-group.bl-pairs { display: blo
 body.salty.salty-qr-top .salty-panel .bl-qr-inputmock {
   order: 1;
 }
-.salty-panel .bl-search-ai > .salty-btns > .salty-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .salty-panel { --bl-settings-cover: var(--salty-panel-surface, var(--salty-surface)); }
 .salty-panel.in-popup { --bl-settings-cover: var(--salty-panel-card, var(--bl-card, var(--salty-surface))); }
 @container bl-editor (max-width:480px) {
 html body .salty-panel.bl-editor .bl-settings-toprow .bl-editor-actions .bl-settings-expand,
 html body .salty-panel.bl-editor .bl-settings-toprow .bl-editor-actions .bl-settings-close { width:32px; min-width:0; }
+}
+.salty-panel .bl-search-result-row .bl-favorite-toggle { align-items: center; }
+.salty-panel .bl-roleicon-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: var(--bl-ri-glyph) center / contain no-repeat;
+  mask: var(--bl-ri-glyph) center / contain no-repeat;
+  pointer-events: none;
 }
 .salty-panel .bl-icontile[hidden] {
   display: none !important;
@@ -148,11 +182,15 @@ html body .salty-panel.bl-editor .bl-settings-toprow .bl-editor-actions .bl-sett
 .salty-panel .bl-iconempty[hidden] {
   display: none !important;
 }
+.salty-panel .bl-roleicon-preview:where(.salty-panel .bl-roleicon-preview):has(> i)::before {
+  content: none;
+}
 html body .salty-panel.bl-editor .salty-sec .salty-seg.bl-screen-chips > button { flex:1 0 auto !important; min-width:max-content !important; white-space:nowrap; }
 @container bl-editor (min-width:340px) {
 html body .salty-panel.bl-editor .bl-editor-group-body > .salty-group.salty-sizes { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:4px 16px; }
 html body .salty-panel.bl-editor .bl-editor-group-body > .salty-group.salty-sizes > * { grid-column:auto; min-width:0; margin:0; }
 }
+html body .salty-panel .bl-editor-directory .bl-editor-category h4 { grid-column:1 / -1; margin:16px 0 4px; padding:0 4px; border:0; border-radius:0; background:none; color:var(--salty-muted); font-size:calc(13 * var(--sp)); font-weight:650; line-height:1.4; }
 html body.salty .salty-panel .bl-editor-directory .bl-editor-category button:hover { background:var(--salty-fill-shade, var(--salty-shade)); }
 html body.salty .salty-panel .bl-editor-directory .bl-editor-category button[hidden] { display:none; }
 html body.salty .salty-panel .bl-editor-directory .bl-editor-category button[aria-current="page"] { background:var(--salty-fill-accent-10, var(--salty-accent-10)); color:var(--salty-accent-ink, var(--salty-accent)); font-weight:650; box-shadow:inset 3px 0 0 var(--salty-accent); }
@@ -162,19 +200,61 @@ html body .salty-panel.bl-editor .bl-advanced .bl-advanced-body > .bl-editor-gro
 html body .salty-panel.bl-editor .bl-advanced-body > .salty-group.salty-sizes { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:4px 16px; }
 html body .salty-panel.bl-editor .bl-advanced-body > .salty-group.salty-sizes > * { grid-column:auto; min-width:0; margin:0; }
 }
+.salty-panel .bl-extension-page input[type="checkbox"]:where(:not(.bl-capture-options *)) { width:18px !important; height:18px !important; border:0 !important; border-radius:var(--bl-r-xs, 5px) !important; outline:none !important; background-color:var(--bl-check-off, var(--salty-shade-2)) !important; box-shadow:var(--bl-track, inset 0 0 0 1.5px var(--salty-faint)) !important; transform:none !important; filter:none !important; }
 .salty-panel .bl-extension-page input[type="checkbox"]:where(:not(.bl-capture-options *)):checked { background-color:var(--salty-accent) !important; box-shadow:none !important; }
 .salty-panel .bl-extension-page input[type="checkbox"]:where(:not(.bl-capture-options *))::before { box-shadow:inset 1em 1em var(--salty-on-accent, var(--bl-fb-fff)) !important; }
-.salty-panel .bl-script-actions>[hidden] { display:none!important; }
+.salty-panel .bl-weather-cats>button.open:not(.on){box-shadow:none;color:var(--salty-text);background:color-mix(in srgb,var(--salty-text) 8%,transparent);}
 .salty-panel .bl-mespins button > i {
   text-align: center;
+}
+.salty-panel .bl-mespins button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.salty-panel .bl-mespins button::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  margin: 0 4px 4px;
+  border: solid transparent;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 html body .salty-panel .bl-mespins[data-bl-cols="1"] { grid-template-columns: minmax(0, 1fr); }
 .salty-panel .bl-mespins button.on::after {
   border-color: var(--salty-accent);
 }
+.salty-panel {
+  --bl-settings-control: 34px;
+  --bl-settings-chip: 32px;
+  --bl-settings-radius: var(--bl-r-sm, 8px);
+  --bl-settings-gap: max(6px, .4em);
+  --bl-settings-label-gap: max(10px, .6em);
+  --num-h: max(34px, calc(1.5em + 12px));
+  --row-h: 40px;
+  letter-spacing: var(--salty-ui-ls, normal);
+}
+html body .salty-panel :is(.salty-seg button).on,
+html body .salty-panel :is(.salty-fonttags button).on,
+html body .salty-panel :is(.salty-fontempty button).on {
+  background: var(--salty-fill-accent-10, var(--salty-accent-10));
+  color: var(--salty-accent-ink, var(--salty-accent));
+  box-shadow: inset 0 0 0 1px var(--salty-accent);
+  font-weight: 650;
+}
+html body .salty-panel.bl-editor .bl-settings-toprow button {
+  min-height: 40px;
+  border-radius: var(--bl-settings-radius);
+}
+html body .salty-panel.bl-editor .bl-editor-actions button { display:inline-flex; align-items:center; justify-content:center; }
 .salty-panel .bl-editor-directory .bl-editor-category.bl-editor-category button[aria-current="page"]:disabled { color: var(--salty-text); }
 @media (max-width: 760px), (pointer: coarse) {
 .salty-panel { --bl-settings-control: 36px; --bl-settings-chip: 34px; }
+html body .salty-panel.bl-editor .bl-settings-toprow button { min-height:var(--bl-settings-control, 36px); }
+.salty-panel .bl-editor-directory-head button { width: 34px; height: 34px; }
 }
 .salty-panel.bl-editor .salty-row > .salty-switch,
 .salty-panel.bl-editor .salty-row > .salty-seg,
@@ -182,8 +262,9 @@ html body .salty-panel .bl-mespins[data-bl-cols="1"] { grid-template-columns: mi
 .salty-panel.bl-editor .salty-row > .salty-btns,
 .salty-panel.bl-editor .salty-row > .salty-sizeopt-ctl,
 .salty-panel.bl-editor .salty-slider > header > .salty-num { margin-inline-start:auto; }
-.salty-panel .bl-install-health > [data-health-result]:empty { display:none; }
-.salty-panel .bl-usage-mode [role="status"]:empty { display:none; }
+.salty-panel .salty-num i { white-space:nowrap; }
+.salty-panel .bl-setting-locks > :not(.salty-row) { grid-column:1 / -1; }
+:is(.salty-panel) .bl-view-resize > button:not(.bl-view-toggle) { --bl-glyph-size:16px; }
 .salty-panel .bl-settings-close, .salty-panel .bl-editor-directory-head > [data-act="editor-catalog-close"] { --bl-glyph-size:16px; }
 .salty-panel .bl-search-field > [data-settings-clear] { --bl-glyph-size:18px; }
 body.salty .salty-panel .bl-preview-samples > button {
@@ -193,8 +274,10 @@ body.salty .salty-panel .bl-preview-samples > button {
 body.salty .salty-panel .bl-preview-samples > button[data-step="1"] {
   --bl-glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 5l5 5-5 5'/%3E%3C/svg%3E");
 }
+html body .salty-panel.bl-editor .bl-editor-group-head:where(html body .salty-panel.bl-editor .bl-editor-group-head):has(> .bl-help-btn) { column-gap:0!important; display:block; }
 html body .salty-panel.bl-editor :is(.bl-editor-group-head, .bl-help-head) > .bl-help-btn { --bl-help-y: 0em; top: var(--bl-help-y-line); }
 html body .salty-panel.bl-editor .bl-editor-group-head:where(html body .salty-panel.bl-editor .bl-editor-group-head):has(> .bl-help-btn), html body .salty-panel.bl-editor .bl-help-head:where(html body .salty-panel.bl-editor .bl-help-head):has(> .bl-help-btn) { contain: paint; overflow-clip-margin: 8px; }
+.salty-panel .bl-mix .bl-mix-heading > span { flex:0 1 auto; width:auto; }
 .salty-panel .bl-mix .bl-mix-heading > .salty-btn {
   flex:none; width:auto; margin:0; align-self:center; min-height:var(--bl-settings-control, 34px); padding:8px 10px 4px; font-size:inherit; line-height:1.4;
 }
@@ -204,113 +287,21 @@ html body .salty-panel.bl-editor .salty-sec { padding-inline:var(--bl-editor-gut
 .salty-panel .bl-md-group > summary::-webkit-details-marker { display:none; }
 .salty-panel .bl-md-group > summary::after { content:''; width:.4em; height:.4em; flex:none; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); margin:0 .2em .2em .1em; }
 .salty-panel .bl-md-group[open] > summary::after { transform:rotate(225deg); margin-block:.2em 0; }
+.salty-panel .bl-md-group > summary > span { font-weight:650; }
+.salty-panel .bl-md-group > summary > small { margin-inline-start:auto; color:var(--salty-muted); font-size:.8em; }
+@container bl-controls (width >= 21em) {
+.salty-panel .bl-md-tuning > .bl-control-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--bl-s3,12px); align-items:start; }
+.salty-panel .bl-md-tuning > .bl-control-grid > .salty-stack, .salty-panel .bl-md-tuning > .bl-control-grid > .salty-slider:not(.salty-slider + .salty-slider):where(.salty-panel .bl-md-tuning > .bl-control-grid > .salty-slider):not(:has(+ .salty-slider)) { grid-column:1 / -1; }
+}
 .salty-panel .bl-md-tuning > .bl-control-grid > .salty-slider { display:flex; flex-direction:column; align-self:stretch; min-width:0; }
 .salty-panel .bl-md-tuning > .bl-control-grid > .salty-slider > header { flex:1 0 auto; flex-wrap:wrap; align-content:flex-start; row-gap:2px; }
 .salty-panel .bl-md-tuning > .bl-control-grid > .salty-slider > header > .salty-num { margin-inline-start:auto; }
+.salty-panel .bl-md-groups > .bl-md-group[open] { grid-column:1 / -1; }
+.salty-panel .bl-md-groups > .bl-md-group > summary > span { flex:1 1 0; align-self:flex-start; min-width:0; word-break:keep-all; overflow-wrap:anywhere; }
+.salty-panel .bl-md-groups > .bl-md-group > summary > small { flex:none; align-self:flex-start; white-space:nowrap; line-height:1.75; }
 html:not(#bl-ui-parts-off) body:not(#bl-md-chev) .salty-panel .bl-md-groups > .bl-md-group > summary::after { top:22px !important; }
-.salty-panel .bl-installed-versions > div.is-off dt { color: var(--salty-muted); }
-.salty-panel .bl-mav-list .bl-mav-list-name b { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.salty-panel .bl-mav-list .bl-mav-list-name small { color:var(--salty-muted); font-size:11px; }
-html:not(#bl-pill-off) body.salty .salty-panel .salty-title > .salty-ver.is-new { color: var(--salty-accent) !important; border-color: var(--salty-accent) !important; }
 html:not(#bl-pill-off) body.salty .salty-panel .salty-title[data-bl-row~="copy"] { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-html:not(#bl-pill-off) body.salty .salty-panel .salty-title[data-bl-row~="copy"] > .salty-ver { margin: 0 !important; }
 html:not(#bl-pill-off) body.salty .salty-panel .salty-title[data-bl-row~="copy"] > .bl-copyright { margin: 0 0 0 calc((18px - var(--bl-h-icon, 34px)) / 2) !important; padding-block: 0 !important; }
-html:not(#bl-pill-off):not(#bl-pill-gap-off) body.salty .salty-panel .salty-title[data-bl-row~="copy"] > .salty-ver { margin: 0 !important; top: 0 !important; }
-.salty-panel .bl-prompt-link .bl-link-head > b { min-width: 0; font-weight: 650; overflow-wrap: anywhere; }
-.salty-panel .bl-prompt-link .bl-link-field > input { width: 100%; min-width: 0; height: auto; min-height: var(--bl-h-ctl, 36px); margin: 0; padding: 4px 12px; line-height: 1.5; border: 1px solid var(--salty-line); border-radius: var(--bl-r-sm, 8px); background: var(--bl-field, var(--salty-field)); color: var(--salty-text); font: inherit; }
-.salty-panel .bl-prompt-link .bl-link-field > input:focus { background: var(--bl-field, var(--salty-field)); color: var(--salty-text); border-color: var(--salty-accent); outline: none; }
-.salty-panel .bl-prompt-link .bl-link-hint[hidden] { display: none; }
-.salty-panel .bl-ss-files {
-  margin: 2px 0 6px;
-}
-.salty-panel .bl-ss-files > summary::-webkit-details-marker {
-  display: none;
-}
-.salty-panel .bl-ss-files > summary small {
-  font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--salty-muted);
-}
-.salty-panel .bl-ss-files > summary::after {
-  content: "";
-  width: 0.4em;
-  height: 0.4em;
-  flex: none;
-  margin: 0 0.2em 0.2em 0.1em;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg);
-}
-.salty-panel .bl-ss-files[open] > summary::after {
-  transform: rotate(225deg);
-  margin-block: 0.2em 0;
-}
-.salty-panel .bl-ss-file {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: var(--row-h);
-  padding: 4px 0;
-}
-.salty-panel .bl-ss-kind {
-  flex: none;
-  min-width: 4.5em;
-}
-.salty-panel .bl-ss-name {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: var(--fs-small);
-  color: var(--salty-muted);
-}
-.salty-panel .bl-ss-btn {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  min-height: 36px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-sm);
-  background: var(--salty-fill-shade, var(--shade));
-  color: var(--salty-text);
-  font-size: 14px;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-.salty-panel .bl-ss-btn:active {
-  background: var(--shade-2);
-}
-@media (hover: hover) {
-.salty-panel .bl-ss-btn:hover {
-    background: var(--shade-2);
-  }
-}
-.salty-panel .bl-ss-btn[aria-pressed="true"] {
-  background: var(--salty-fill-accent, var(--salty-accent));
-  color: var(--salty-on-accent, var(--bl-fb-fff));
-}
-.salty-panel .bl-ss-btn:focus-visible {
-  outline: 2px solid var(--salty-accent);
-  outline-offset: 2px;
-}
-.salty-panel .salty-stack .salty-seg.bl-sm-moods {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: 100%;
-}
-.salty-panel .salty-stack .salty-seg.bl-sm-moods > button {
-  min-width: 0;
-  white-space: nowrap;
-}
-.salty-panel .bl-sm-now {
-  font-weight: 650;
-  color: var(--salty-accent);
-}
 html body:not(.salty) .salty-panel button,
 html body:not(.salty) .salty-panel small { color: inherit; }
 html body:not(.salty) .salty-panel {
@@ -322,17 +313,15 @@ html body:not(.salty) .salty-panel {
   --SmartThemeBlurTintColor: var(--salty-surface);
   --SmartThemeChatTintColor: var(--salty-surface);
 }
+html body:not(.salty) .salty-panel .bl-preview-tools button { min-height: var(--bl-settings-chip, 32px); padding: 4px 8px; border: 0; border-radius: 8px; background: var(--salty-field, color-mix(in srgb, currentColor 10%, transparent)); color: var(--salty-text); font: inherit; }
 html body:not(.salty) .salty-panel .bl-preview-tools button[aria-pressed="true"] { background: var(--salty-accent-13, color-mix(in srgb, var(--salty-accent) 13%, transparent)); color: var(--salty-accent); }
-html body:not(.salty):not(#bl-h1):not(#bl-h2) .salty-panel :is(.bl-help-btn, .bl-word-help) > i::before { content: "\f128" !important; }
-html body:not(.salty):not(#bl-h1):not(#bl-h2) .salty-panel .bl-help-btn:focus-visible,
-html body:not(.salty):not(#bl-h1):not(#bl-h2) .salty-panel .bl-word-help:focus-visible { outline: 2px solid var(--salty-accent) !important; outline-offset: 2px !important; }
-html:not(#bl-groups-off) body.salty .salty-panel :is(.salty-group, .bl-editor-group-body, .bl-tool-body, .bl-addon-config, .salty-sec) > .salty-btns:where(html:not(#bl-groups-off) body.salty .salty-panel :is(.salty-group, .bl-editor-group-body, .bl-tool-body, .bl-addon-config, .salty-sec) > .salty-btns):has(> .salty-btn:nth-child(2)):not(:has(> .salty-btn-icon, > .bl-icon-btn, > .salty-icon-btn)) > .salty-btn {
+html body:not(.salty):not(#bl-h1):not(#bl-h2) .salty-panel :is(.bl-help-btn) > i::before { content: "\f128" !important; }
+html body:not(.salty):not(#bl-h1):not(#bl-h2) .salty-panel :is(.bl-help-btn):focus-visible { outline: 2px solid var(--salty-accent) !important; outline-offset: 2px !important; }
+html:not(#bl-groups-off) body.salty .salty-panel :is(.salty-group, .bl-editor-group-body, .bl-tool-body, .bl-addon-config, .salty-sec) > .salty-btns:where(html:not(#bl-groups-off) body.salty .salty-panel :is(.salty-group, .bl-editor-group-body, .bl-tool-body, .bl-addon-config, .salty-sec) > .salty-btns):has(> .salty-btn:nth-child(2)):not(:has(> .salty-btn-icon)) > .salty-btn {
   width: 100% !important; min-width: 0 !important; margin: 0 !important; flex: none !important; justify-content: center !important; white-space: nowrap !important; word-break: keep-all !important;
 }
 html:not(#bl-groups-off) body.salty .salty-panel :is(.salty-group, .bl-editor-group-body, .bl-tool-body, .bl-addon-config, .salty-sec) > .salty-btns[data-bl-cols="1"] { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: var(--bl-s2, 8px) !important; }
 html:not(#bl-groups-off) body.salty .salty-panel :is(.salty-group, .bl-editor-group-body, .bl-tool-body, .bl-addon-config, .salty-sec) > .salty-btns[data-bl-cols="1"] > .salty-btn { white-space: normal !important; }
-html:not(#bl-groups-off) body.salty .salty-panel .bl-tool-grid.bl-word-options:not([data-bl-cols="1"]) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: var(--bl-s2, 8px) var(--bl-s3, 12px) !important; }
-html:not(#bl-groups-off) body.salty .salty-panel .bl-tool-grid.bl-word-options[data-bl-cols="1"] { grid-template-columns: minmax(0, 1fr) !important; }
 @media (pointer: coarse) {
 html body .salty-panel .bl-settings-toprow .bl-editor-actions > button::after { width: calc(100% + 2px); }
 html body .salty-panel label.salty-switch::before {
@@ -354,6 +343,17 @@ html body .salty-panel .salty-slider > input[type="range"] {
   }
 html body .salty-panel, html body .salty-panel.bl-editor { --num-h: max(var(--bl-ui-ctl, 36px), calc(1.5em + 12px)); }
 }
+html:not(#bl-ui-parts-off) body .salty-panel :is(.salty-seg:not(.bl-screen-chips) button).on::after,
+html:not(#bl-ui-parts-off) body .salty-panel :is(.salty-fonttags button):is(.bl-s, *).on::after,
+html:not(#bl-ui-parts-off) body .salty-panel :is(.salty-fontempty button):is(.bl-s, *).on::after,
+html:not(#bl-ui-parts-off) body .salty-panel .bl-pick-card:is(.bl-s, *):is(bl-s, *).on::after,
+html:not(#bl-ui-parts-off) body .salty-panel :is(.bl-mix-swatches button):is(.bl-s, *).on::after {
+  content: "" !important; position: var(--bl-ui-pick-check-position, static) !important; display: inline-block !important; flex: none !important; order: 99;
+  box-sizing: border-box; width: 9px !important; height: 5px !important; margin: var(--bl-ui-pick-check-margin, 0 1px 3px 6px) !important; padding: 0 !important; inset: var(--bl-ui-pick-check-inset, auto) !important;
+  border: 0 !important; border-left: 2px solid currentColor !important; border-bottom: 2px solid currentColor !important; border-radius: 0 !important;
+  background: none !important; box-shadow: none !important; transform: rotate(-45deg) !important; -webkit-mask: none !important; mask: none !important;
+  font-size: 0 !important; vertical-align: middle;
+}
 .salty-panel .bl-pick-card {
   position: relative;
   --bl-ui-pick-direction: column;
@@ -361,13 +361,11 @@ html body .salty-panel, html body .salty-panel.bl-editor { --num-h: max(var(--bl
   --bl-ui-pick-check-inset: 8px 8px auto auto;
   --bl-ui-pick-check-margin: 0;
 }
-html body .salty-panel .bl-prompt-tools .bl-prompt-name-row {
-  padding-inline:0;
-  margin-block:0;
-}
-html body .salty-panel .bl-prompt-name-row > input,
-html body .salty-panel .bl-prompt-name-row > select {
-  margin:0;
+html:not(#bl-ui-parts-off) body :where(button):is(.salty-panel .salty-seg button):not(.on, .active, .is-active, .is-on, [aria-pressed="true"]) { font-weight: 400 !important; }
+@media (max-width:760px), (pointer:coarse) {
+html body .salty-panel :is(.salty-fontrow) {
+    min-height:44px !important;
+  }
 }
 @media (max-width: 760px), (pointer: coarse) {
 html body.salty .salty-panel .bl-editor-category button { min-height: 36px; padding-block: calc(7px + var(--bl-text-nudge, 0px)) calc(7px - var(--bl-text-nudge, 0px)); }
@@ -380,7 +378,6 @@ html:not(#bl-checkrow-off) body.salty .salty-panel label[data-bl-row-check]:is(b
 html:root body .salty-panel :is(.salty-seg button).on:not(:disabled),
 html:root body .salty-panel :is(.salty-fonttags button).on:not(:disabled),
 html:root body .salty-panel :is(.salty-fontempty button).on:not(:disabled) { box-shadow:none!important; }
-html:not(#bl-density-off):not(#bl-density-off2) body .salty-panel .salty-btn.bl-tool-primary { border: 1px solid color-mix(in srgb, var(--salty-accent) 50%, transparent) !important; }
 html:not(#bl-density-off):not(#bl-density-off2) body .salty-panel :where(button):is(.salty-seg button),
 html:not(#bl-density-off):not(#bl-density-off2) body .salty-panel :where(button):is(.salty-fonttags button),
 html:not(#bl-density-off):not(#bl-density-off2) body .salty-panel :where(button):is(.salty-fontempty button) { box-shadow: none !important; }
@@ -429,7 +426,20 @@ html:not(#bl-i2-off):not(#bl-i2-search-off) body.salty .salty-panel .bl-search-f
   max-width: none !important;
   box-sizing: border-box;
 }
+.salty-panel .salty-sec .salty-seg:not(.salty-shapes):not(.salty-mini) > button,
+.salty-panel .salty-sizeopt-ctl > .salty-seg > button {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+}
 .salty-panel .salty-sec .salty-seg:not(.salty-shapes):not(.salty-mini):where(.salty-panel .salty-sec .salty-seg):has(> button:nth-child(5)) > button { flex: 1 1 auto !important; }
+.salty-panel :is(.salty-row, .salty-stack) > .salty-seg.salty-mini:not([hidden]):not([style*="display: none"]):not([style*="display:none"]) {
+  width: 100% !important;
+  max-width: none !important;
+}
+.salty-panel :is(.salty-row, .salty-stack) > .salty-seg.salty-mini > button {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+}
 html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group > .salty-slider > header {
   display: flex !important;
   flex-wrap: wrap;
@@ -504,7 +514,7 @@ html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:wher
     row-gap: 0;
     align-items: start;
   }
-html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .salty-row, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .salty-stack, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .bl-color-field, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .salty-note, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .salty-btns, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .bl-gradient-control, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .salty-label, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .salty-chips, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .salty-hint {
+html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .salty-row, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .salty-stack, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .bl-color-field, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .salty-note, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .salty-btns, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .bl-gradient-control, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .salty-label, html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:where(html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group):is(.salty-sizes, :has(> .salty-slider), :has(> .salty-sizeopt)):not(.bl-control-grid, .bl-setting-locks) > .salty-hint {
     grid-column: 1 / -1;
     min-width: 0;
   }
@@ -524,9 +534,7 @@ html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group.salt
   }
 html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:not(.bl-control-grid, .bl-setting-locks) > :where(details),
 html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:not(.bl-control-grid, .bl-setting-locks) > :where(p),
-html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:not(.bl-control-grid, .bl-setting-locks) > :where(.salty-note),
-html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:not(.bl-control-grid, .bl-setting-locks) > :where(.bl-ss-files),
-html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:not(.bl-control-grid, .bl-setting-locks) > :where(.bl-weather-skip-fold) {
+html body .salty-panel.bl-editor:not(#bl-param-off) .salty-sec .salty-group:not(.bl-control-grid, .bl-setting-locks) > :where(.salty-note) {
     grid-column: 1 / -1;
   }
 }
@@ -535,9 +543,12 @@ html body .salty-panel.bl-editor .bl-setting-reset:not(#bl-reset-gap-off) { --bl
 @media (max-width: 760px), (pointer: coarse) {
 html body .salty-panel.bl-editor .bl-setting-reset:not(#bl-reset-gap-off) { --bl-reset-optical-b: calc(6px - 10.36px - 0.7px); margin: 0 0 0 var(--bl-reset-optical-b) !important; }
 }
+html body .salty-panel.bl-editor .salty-row:is(bl-s, *),
+html body .salty-panel.bl-editor .salty-stack:is(bl-s, *),
+html body .salty-panel.bl-editor :where(header):is(.salty-slider > header) { --bl-name-lh: 1lh; }
 html body .salty-panel.bl-editor .bl-setting-reset:not(#bl-reset-gap-off) { vertical-align: top; margin-top: calc((var(--bl-name-lh) - 28px) / 2) !important; margin-bottom: calc((var(--bl-name-lh) - 28px) / 2) !important; }
 @media (max-width: 760px), (pointer: coarse) {
 html body .salty-panel.bl-editor .bl-setting-reset:not(#bl-reset-gap-off) { margin-top: calc((var(--bl-name-lh) - 32px) / 2) !important; margin-bottom: calc((var(--bl-name-lh) - 32px) / 2) !important; }
 }
 html body .salty-panel.bl-editor .salty-row:where(html body .salty-panel.bl-editor .salty-row):has(> span > small):has(> .salty-switch, > .bl-ft-row-ctl > .salty-switch) { align-items: flex-start; }
-html body .salty-panel.bl-editor .salty-row:where(html body .salty-panel.bl-editor .salty-row):has(> span > small):has(> .salty-switch, > .bl-ft-row-ctl > .salty-switch) > .salty-switch, html body .salty-panel.bl-editor .salty-row:where(html body .salty-panel.bl-editor .salty-row):has(> span > small):has(> .salty-switch, > .bl-ft-row-ctl > .salty-switch) > .bl-ft-row-ctl { align-self: flex-start; translate: 0 calc(var(--bl-name-lh) / 2 - 50%); }
+html body .salty-panel.bl-editor .salty-row:where(html body .salty-panel.bl-editor .salty-row):has(> span > small):has(> .salty-switch, > .bl-ft-row-ctl > .salty-switch) > :is(.salty-switch) { align-self: flex-start; translate: 0 calc(var(--bl-name-lh) / 2 - 50%); }

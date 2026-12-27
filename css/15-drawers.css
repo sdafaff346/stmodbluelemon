@@ -1387,8 +1387,7 @@ body.salty :is(.TH-custom-tailwind, #rm_extensions_block .jj-settings-body) {
 body.salty.salty-dark :is(.TH-custom-tailwind, #rm_extensions_block .jj-settings-body) {
   --sw-field: var(--bl-well);
 }
-body.salty:not(.salty-dark) #tavern_helper :is(div.rounded-md.p-1.border-\(--grey5050a\), fieldset.TH-fieldset) :is(input.text_pole, select, textarea):where(:not(:focus)),
-body.salty:not(.salty-dark) #rm_extensions_block .jj-settings-body :is(input.text_pole, textarea.text_pole):where(:not(:focus)) {
+body.salty:not(.salty-dark) #tavern_helper :is(div.rounded-md.p-1.border-\(--grey5050a\), fieldset.TH-fieldset) :is(input.text_pole, select, textarea):where(:not(:focus)) {
   background-color: var(--sw-field) !important;
 }
 /* 밝은 테마: 헬퍼 속 꺼진 체크박스(변경 감지 허용 · 일치하는 항목만 표시)가 옅은 칸에 묻힘 → 한 톤 진하게 */
@@ -1585,15 +1584,7 @@ body.salty .TH-custom-tailwind [data-type="script"] > .grow {
   cursor: pointer;
 }
 /* 흐르는 동안: 말줄임 끄기 */
-body.salty .TH-custom-tailwind [data-type="script"] > .grow.salty-marquee {
-  text-overflow: clip;
-}
 /* 기기의 움직임 줄이기 설정이면 흘리지 않고, 누를 때마다 이름 전체를 줄 바꿈해서 펼침 · 접음 */
-@media (prefers-reduced-motion: reduce) {
-  body.salty .TH-custom-tailwind [data-type="script"] > .grow.salty-marquee {
-    white-space: normal;
-  }
-}
 /* 폴더의 색상 값은 확장이 그린 canvas 그대로 두고 누르는 견본 모양만 원형으로 맞춘다. */
 body.salty .TH-popup .color-picker > canvas.color-item {
   width: 32px !important;
@@ -1612,40 +1603,8 @@ body.salty .TH-popup .popup > .flex:has(> .popup-button-ok) {
 }
 
 /* ---------- 확장: 전개지시 · 캐릭터 에셋 확장 — 1px 테 대신 톤 (헬퍼 묶음 칸과 같은 오목한 페이지 톤 칸) ---------- */
-body.salty #rm_extensions_block .jj-settings-body :is(.jj-status, .jj-card) {
-  border: 0;
-  border-radius: var(--bl-r-md);
-  background: var(--bl-fill-page, var(--bl-page));
-  box-shadow: var(--bl-well-in);
-}
-body.salty #rm_extensions_block .jj-settings-body .jj-status {
-  padding: 10px 12px;
-}
 /* 켜짐: 테 대신 켜짐 색을 옅게 섞은 칸 (점 · 제목 글자도 켜짐을 알림) */
-body.salty #rm_extensions_block .jj-settings-body .jj-status.is-on {
-  background: color-mix(in srgb, var(--jj-on) 12%, var(--bl-page));
-}
-body.salty #rm_extensions_block .jj-settings-body .jj-row {
-  padding: 6px 12px;
-}
-body.salty #rm_extensions_block .jj-settings-body :is(.jj-row + .jj-row, .jj-prompt-body) {
-  border-top: 0;
-}
 /* 깊이 − 숫자 + : 테 없는 파인 칸 하나, 숫자칸은 칸에 녹임 */
-body.salty #rm_extensions_block .jj-settings-body .jj-stepper {
-  border: 0;
-  border-radius: var(--bl-r-sm);
-  background: var(--sw-field);
-  box-shadow: var(--bl-well-in);
-}
-body.salty #rm_extensions_block .jj-settings-body .jj-stepper input {
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-body.salty #rm_extensions_block .jj-settings-body .jj-swatch {
-  box-shadow: var(--bl-e2);
-}
 
 /* ---------- 확장: 그 밖의 서랍 자잘한 것 ---------- */
 /* 체크 줄 이름 뒤 작은 설명(무료 모드 프롬프트 확장 (interactive/commands)): 설명은 이름 밑 줄로 — 이름이 두 줄로 꺾여 두 항목처럼 보이지 않게 */
@@ -1742,8 +1701,6 @@ body.salty #rm_extensions_block .regex-script-label label.menu_button.regex_scri
   body.salty:not(#salty-none) [data-bl-row~="max"] { --bl-ink-cap: 1cap; --bl-ink-row: 1; }
   body.salty:not(#salty-none) [data-bl-row~="smax"]:is(bl-s, *) { --bl-ink-cap: calc(1cap * 5 / 6); }   /* 표식 smax = 「<small> 이름표 + 크게 보기」 줄(src/icon-text.js 가 붙여요) */
   body.salty:not(#salty-none) [data-bl-max-prev]:not(#salty-none) { align-self: baseline !important; }
-  body.salty:not(#salty-none) .editor_maximize:not(#salty-none) { align-self: baseline !important; font-size: calc(var(--bl-ink-cap) / .75) !important; line-height: 1 !important; }
-  body.salty:not(#salty-none) :is(#right-nav-panel, #character_popup) .editor_maximize ~ .jj-tr-btn.bl-kt-btn { margin-block: -4px; }
-  body.salty:not(#salty-none) #PersonaManagement .editor_maximize ~ .jj-tr-btn.bl-kt-btn { margin-block: -8px; margin-left: -4px; }   /* 1.5.7: 줄 간격 6 − 4 = 아이콘 누를 칸(32) 끝에서 2px — 캐릭터 편집 칸 짝과 같은 틈 · 창 폭에 따라 JS 가 적는 --kt-ml 에 안 흔들려요 */
+  body.salty:not(#salty-none) .editor_maximize:not(#salty-none) { align-self: baseline !important; font-size: calc(var(--bl-ink-cap) / .75) !important; line-height: 1 !important; }   /* 1.5.7: 줄 간격 6 − 4 = 아이콘 누를 칸(32) 끝에서 2px — 캐릭터 편집 칸 짝과 같은 틈 · 창 폭에 따라 JS 가 적는 --kt-ml 에 안 흔들려요 */
   /* 프리셋 편집 창의 「프롬프트」 이름표 줄은 css/59-prompt-ux.css 끝(둘째 장 · 그 창이 있는 서랍을 열 때 받아요)으로 — 첫 장 :has( 상한 149 를 넘지 않게(1.5.2 통합) */
 }

@@ -40,44 +40,7 @@ body.salty #completion_prompt_manager_popup #completion_prompt_manager_popup_ent
   overflow-wrap: anywhere;
 }
 /* 테마 자체에서 구조를 나눈 줄만 한 줄로. 알아보지 못한 원문은 줄바꿈해 숫자를 보존한다. */
-body.salty #completion_prompt_manager_popup #completion_prompt_manager_popup_entry_form_inspect_list .inline-drawer-header > .bl-prow {
-  align-items: baseline;
-}
-body.salty #completion_prompt_manager_popup #completion_prompt_manager_popup_entry_form_inspect_list .bl-prow-role {
-  flex: 0 0 3em;
-  color: var(--salty-muted);
-  font-weight: 500;
-  white-space: nowrap;
-}
-body.salty #completion_prompt_manager_popup #completion_prompt_manager_popup_entry_form_inspect_list .bl-prow-role[data-role="assistant"] {
-  color: var(--salty-accent);
-}
 /* 시스템은 경고색 대신 팔레트의 청회색. 밝은 테마에서도 읽히는 보조 글자색을 쓴다. */
-body.salty #completion_prompt_manager_popup #completion_prompt_manager_popup_entry_form_inspect_list .bl-prow-role[data-role="system"] {
-  color: var(--salty-muted);
-}
-body.salty #completion_prompt_manager_popup #completion_prompt_manager_popup_entry_form_inspect_list .bl-prow-name {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  color: var(--salty-text);
-  font-weight: 500;
-}
-body.salty #completion_prompt_manager_popup #completion_prompt_manager_popup_entry_form_inspect_list .bl-prow-tok {
-  flex: 0 0 auto;
-  margin-left: auto;
-  color: var(--bl-pop-ink);
-  text-align: right;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-}
-body.salty #completion_prompt_manager_popup #completion_prompt_manager_popup_entry_form_inspect_list .bl-prow-t {
-  margin-left: 2px;
-  color: var(--bl-pop-ink) !important;
-  font-size: 0.75em;
-  font-weight: 500;
-}
 /* 원 안의 화살표 대신 가는 꺾쇠만 남긴다. 펼침 상태는 실리태번의 up/down 클래스를 따른다. */
 body.salty #completion_prompt_manager_popup #completion_prompt_manager_popup_entry_form_inspect_list .inline-drawer-icon {
   flex: 0 0 12px;

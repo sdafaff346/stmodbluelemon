@@ -1,19 +1,9 @@
-/* src/gate-type.gen.css — tools/build-css.cjs 가 tools/css-gates.cjs 기준으로 첫 장 · 전체 장에서 뗀 규칙 19개(첫 줄 들여쓰기 · 정보 정렬(가운데 · 오른쪽)) — 고치지 말 것. src/lite.js 가 body 에 salty-indent · salty-namerow-center · salty-namerow-right · salty-user-namerow-center · salty-user-namerow-right 가 붙기 전에 테마 시트 뒤에 붙여요 (build 393269cd292b) */
+/* src/gate-type.gen.css — tools/build-css.cjs 가 tools/css-gates.cjs 기준으로 첫 장 · 전체 장에서 뗀 규칙 16개(첫 줄 들여쓰기 · 정보 정렬(가운데 · 오른쪽)) — 고치지 말 것. src/lite.js 가 body 에 salty-indent · salty-namerow-center · salty-namerow-right · salty-user-namerow-center · salty-user-namerow-right 가 붙기 전에 테마 시트 뒤에 붙여요 (build 3f78112d80d6) */
 body.salty.salty-indent :is(#chat,.bl-chat-like) .mes :where(details):is(details.custom-llm-translator-details, details.llm-translator-details):is(.mes_text > details, .mes_text blockquote > details, .mes_text li > p + details, .mes_text > details:not([class]) > details):not(br:not(.bl-img-br) + details) > summary,
 body.salty.salty-indent :is(#chat,.bl-chat-like) .mes details.custom-llm-translator-details:is(.mes_text > details, .mes_text blockquote > details, .mes_text li > p + details, .mes_text > details:not([class]) > details):not(br:not(.bl-img-br) + details):is(.custom-mode-original-first, .mode-original-first),
 body.salty.salty-indent :is(#chat,.bl-chat-like) .mes details.llm-translator-details:is(.mes_text > details, .mes_text blockquote > details, .mes_text li > p + details, .mes_text > details:not([class]) > details):not(br:not(.bl-img-br) + details):is(.custom-mode-original-first, .mode-original-first),
 body.salty.salty-indent :is(#chat,.bl-chat-like) .mes :where(details):is(details.custom-llm-translator-details, details.llm-translator-details):is(.mes_text > details, .mes_text blockquote > details, .mes_text li > p + details, .mes_text > details:not([class]) > details):not(br:not(.bl-img-br) + details):is(.custom-mode-folded, .mode-folded) > .custom-original_text,
 body.salty.salty-indent :is(#chat,.bl-chat-like) .mes :where(details):is(details.custom-llm-translator-details, details.llm-translator-details):is(.mes_text > details, .mes_text blockquote > details, .mes_text li > p + details, .mes_text > details:not([class]) > details):not(br:not(.bl-img-br) + details):is(.custom-mode-folded, .mode-folded) > .original_text {
-  text-indent: 1em;
-}
-body.salty.salty-indent :is(.cg-mes.mes_text, .cg-bubble-text.mes_text) p {
-  text-indent: 1em;
-}
-body.salty.salty-indent :is(.cg-mes.mes_text, .cg-bubble-text.mes_text) :where(details):is(details.custom-llm-translator-details, details.llm-translator-details):is(.mes_text > details, .mes_text blockquote > details, .mes_text li > p + details, .mes_text > details:not([class]) > details):not(br:not(.bl-img-br) + details) > summary,
-body.salty.salty-indent :is(.cg-mes.mes_text, .cg-bubble-text.mes_text) details.custom-llm-translator-details:is(.mes_text > details, .mes_text blockquote > details, .mes_text li > p + details, .mes_text > details:not([class]) > details):not(br:not(.bl-img-br) + details):is(.custom-mode-original-first, .mode-original-first),
-body.salty.salty-indent :is(.cg-mes.mes_text, .cg-bubble-text.mes_text) details.llm-translator-details:is(.mes_text > details, .mes_text blockquote > details, .mes_text li > p + details, .mes_text > details:not([class]) > details):not(br:not(.bl-img-br) + details):is(.custom-mode-original-first, .mode-original-first),
-body.salty.salty-indent :is(.cg-mes.mes_text, .cg-bubble-text.mes_text) :where(details):is(details.custom-llm-translator-details, details.llm-translator-details):is(.mes_text > details, .mes_text blockquote > details, .mes_text li > p + details, .mes_text > details:not([class]) > details):not(br:not(.bl-img-br) + details):is(.custom-mode-folded, .mode-folded) > .custom-original_text,
-body.salty.salty-indent :is(.cg-mes.mes_text, .cg-bubble-text.mes_text) :where(details):is(details.custom-llm-translator-details, details.llm-translator-details):is(.mes_text > details, .mes_text blockquote > details, .mes_text li > p + details, .mes_text > details:not([class]) > details):not(br:not(.bl-img-br) + details):is(.custom-mode-folded, .mode-folded) > .original_text {
   text-indent: 1em;
 }
 body.salty.salty-indent:not(#bl-other-ext-weight) .mes .mes_text p:where(body.salty.salty-indent:not(#bl-other-ext-weight) .mes .mes_text p):has(> .image-embed-expression:first-child) {
@@ -22,13 +12,9 @@ body.salty.salty-indent:not(#bl-other-ext-weight) .mes .mes_text p:where(body.sa
 body.salty.salty-indent .mes_text .image-embed-expression {
   text-indent: 0;
 }
-body.salty.salty-indent :is(:is(#chat,.bl-chat-like), .cg-root, .salty-preview) .custom-dem-expressive.bl-fx-lead {
+body.salty.salty-indent :is(:is(#chat,.bl-chat-like), .salty-preview) .custom-dem-expressive.bl-fx-lead {
   margin-left: -1em;
   text-indent: 1em;
-}
-body.salty.salty-indent :is(:is(#chat,.bl-chat-like), .cg-root) .custom-dem-expressive.bl-fx-lead.bl-fx-long {
-  margin-left: 0;
-  text-indent: inherit;
 }
 body.salty.salty-namerow-right :is(:is(#chat,.bl-chat-like), #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])) .ch_name > .flex1,
 body.salty.salty-namerow-right :is(:is(#chat,.bl-chat-like), #salty-nochat, .salty-preview[data-prev="chat"]) .mes:not([is_user="true"]):not(.smallSysMes, [type="narrator"], [is_system="true"]:not([type=""])) .ch_name > .flex1 > .alignItemsBaseline,

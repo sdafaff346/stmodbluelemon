@@ -33,20 +33,6 @@
       ]
     },
     {
-      "class": "salty-demink-outline",
-      "setting": "deus.on + deus.ink.outline.on (데우스 대사 외곽선)",
-      "proof": [
-        [
-          "src/settings.js",
-          "deus: \\{\\s+on: false,\\s+ink: \\{\\s+outline: \\{ on: false"
-        ],
-        [
-          "src/apply.js",
-          "if \\(deus && s\\.deus\\?\\.ink\\?\\.outline\\?\\.on\\) want\\.add\\('salty-demink-outline'\\);"
-        ]
-      ]
-    },
-    {
       "class": "salty-indent",
       "setting": "type.indent (첫 줄 들여쓰기)",
       "proof": [
@@ -113,20 +99,6 @@
         [
           "src/apply.js",
           "if \\(userRow !== 'left'\\) want\\.add\\(`salty-user-namerow-\\$\\{userRow\\}`\\);"
-        ]
-      ]
-    },
-    {
-      "class": "salty-demink-shadow",
-      "setting": "deus.on + deus.ink.shadow.on (데우스 대사 그림자)",
-      "proof": [
-        [
-          "src/settings.js",
-          "shadow: \\{ on: false, color: '#000000', alpha: 60, angle: 135, distance: 1\\.5, blur: 2 \\}"
-        ],
-        [
-          "src/apply.js",
-          "if \\(deus && s\\.deus\\?\\.ink\\?\\.shadow\\?\\.on\\) want\\.add\\('salty-demink-shadow'\\);"
         ]
       ]
     },
@@ -271,8 +243,7 @@
       "out": "src/gate-outline.gen.css",
       "prefixes": [],
       "classes": [
-        "salty-outline",
-        "salty-demink-outline"
+        "salty-outline"
       ],
       "what": "글자 외곽선 · 데우스 대사 외곽선"
     },
@@ -298,8 +269,7 @@
         "salty-shadow-dialogue",
         "salty-shadow-em",
         "salty-shadow-strong",
-        "salty-shadow-code",
-        "salty-demink-shadow"
+        "salty-shadow-code"
       ],
       "what": "글자 그림자(본문 · 대사 · 강조 · 굵게 · 코드) · 데우스 대사 그림자 — 기본 끔이라 켠 사람만 받아요"
     },

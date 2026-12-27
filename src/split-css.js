@@ -2,7 +2,7 @@
 // <style> 에 원문(1.36MB)을 글로 넣던 것을 <link> 로 — 받기 · 해석을 브라우저 몫으로 넘기고(외부 시트는 선언 해석을 처음 쓸 때로 미뤄요),
 //   원문 글이 자바스크립트 힙과 DOM 글 노드에 두 벌 남지 않아요. 꺼진 채(media="not all") 받아 꼬리를 떼고 데우스 규칙을 준비한 뒤,
 //   켜기 · 첫 장 끄기 · 서랍 전용 칸 연결을 한 작업에서 해요 — 다시 계산이 한 번이에요. 붙는 자리(첫 장 바로 뒤 — 본문 → 미리보기 → 뗀 규칙 → 서랍 전용)는 그대로예요.
-import { syncThemeSheet, prepareDemThemeSheet, demStylesEnabled } from './theme-sheet.js';
+import { syncThemeSheet } from './theme-sheet.js';
 import { guardSheet } from './cheap-guards.js';
 const URL = new globalThis.URL('./style-lazy.gen.css', import.meta.url).href;
 const TAIL_URL = new globalThis.URL('./lazy-panel.gen.css', import.meta.url).href;   // 빌드가 같은 꼬리를 따로 써 둔 것(src/lite.js deferPanelHasRules 와 같은 파일)
@@ -56,8 +56,6 @@ export function loadFullCss(sheet, readyPanel, themeOn) {
         if (!panel && !text) throw Error('서랍 전용 규칙을 준비하지 못했어요');
         // 꼬리(경계 표시 포함)는 서랍 전용 칸이 따로 켜고 꺼요 — 꺼진 시트라 떼어도 다시 계산이 없어요
         for (let i = rules.length - 1; i >= at; i--) full.deleteRule(i);
-        if (!await prepareDemThemeSheet(full, { enabled: () => themeOn() && demStylesEnabled(), signal: controller.signal })) throw Error('전체 시트의 데우스 규칙을 준비하지 못했어요');
-        if (!live()) return finish(false);
         panel = document.getElementById('salty-panel-css');
         if (!panel) {
             panel = document.createElement('style'); panel.id = 'salty-panel-css'; panel.media = 'not all';

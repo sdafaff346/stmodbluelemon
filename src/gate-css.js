@@ -14,7 +14,7 @@ import { holdSheet, setSheetMedia, sheetMedia } from './boot-gate.js';   // 1.2.
 const OWN_SHEET = new URL('../style.css', import.meta.url).href;
 const PANEL_ORDER = 99;
 const links = new Map();   // 시트 id → <link>
-let want = new Set(), held = new Set(), panelPromise = null, cool = null;
+let want = new Set(), held = new Set(), panelPromise = null;
 
 const inRun = n => n && (n.id === 'salty-lazy-css' || n.id === 'salty-ext-css' || n.dataset?.blGate != null);
 function themeNode() {
@@ -30,7 +30,6 @@ const blocked = name => GATE_SHEETS.some(s => needs(s, name) && !ready(links.get
 function addClasses(list) {
     const missing = list.filter(c => !document.body.classList.contains(c));
     if (!missing.length) return;
-    try { cool?.(); } catch { /* 식히기는 덤이에요 — 못 해도 클래스는 달아요 */ }
     document.body.classList.add(...missing);
 }
 /** 받기가 끝나면(실패 포함) 미뤄 둔 클래스 가운데 아직 원하는 것을 body 에 달아요 */
@@ -75,11 +74,9 @@ function attach(id, file, order) {
 /**
  * want = applyAll 이 달 클래스 전부. 필요한 켜짐 시트는 붙여 켜고 필요 없는 것은 꺼요(media). 아직 못 받은 시트가 필요한 클래스 모음을 돌려줘요.
  * late = lite.js 가 이 모듈을 받는 사이 이미 미뤄 둔 적이 있어요 — 시트가 이미 와 있으면 그 클래스를 지금 달아요.
- * coolAhead = 미룬 클래스를 달기 직전에 부를 「긴 채팅 식히기」(apply.js 가 넘겨요 · features.js coolChatForRestyle).
  */
-export function syncGateCss(list, late = false, coolAhead = null) {
+export function syncGateCss(list, late = false) {
     want = new Set(list);
-    if (coolAhead) cool = coolAhead;
     for (const [i, s] of GATE_SHEETS.entries()) {
         const on = [...want].some(c => needs(s, c));
         const link = on ? attach(s.id, s.file, i) : links.get(s.id);

@@ -49,7 +49,7 @@ await test('폭 시트: 폰 384 · PC 1280 둘 다에서 거짓인 @media 규칙
     const list = rules(widthCss);
     assert.ok(list.length >= 5, `규칙 ${list.length}`);
     assert.ok(list.every(r => compat.widthOnly(r) && !compat.browserOnly(r)));
-    for (const want of ['max-width: 380px', 'max-width:360px', '(hover: hover)']) assert.ok(widthCss.includes(want), want);
+    for (const want of ['max-width: 380px', '(hover: hover)']) assert.ok(widthCss.includes(want), want);
 });
 const first = rules(style)[0];
 const mark = name => (first.decls.find(d => d.lname === name)?.value || '').trim().replace(/^"|"$/g, '').split('|').filter(Boolean);

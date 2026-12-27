@@ -77,7 +77,7 @@ body.salty:not(.salty-dark) #right-nav-panel #avatar_div:has(#favorite_button.fa
 
 /* ---------- 프리셋 카드 펼침 삼각형 (2.1.2 삼각형이 점처럼 작던 것) ----------
    데우스 카드는 .dem-card__caret 을 .78em 으로 두어 폰에서 점처럼 보임 → 글자 크기만큼 키우고 세로 가운데 */
-body.salty :is(#chat, .cg-root) .mes_text .custom-dem-card__caret:not(#salty-none),
+body.salty :is(#chat) .mes_text .custom-dem-card__caret:not(#salty-none),
 body.salty :is(#salty-nochat, .salty-preview) .mes_text .custom-dem-card__caret:not(#salty-none) {
   /* 글자(▸)는 글꼴마다 점만 하게 나와서 글자 대신 테두리로 삼각형을 그린다 (2.2.2) — 카드가 열리면 프리셋이 span 을 90° 돌리므로 그대로 돈다.
      :not(#salty-none) 은 '카드 안 테두리 전부 투명' 규칙(details[class*=custom-dem-card] *)보다 무겁게 하려는 것 */
@@ -165,28 +165,28 @@ body.salty :is(#salty-nochat, .salty-preview) .mes_text .custom-dem-card__caret:
 /* ---------- 글자 그림자 (2.3.0 대사만 → 2.4.0 대상 고르기: 본문 · 대사 · 속마음 · 강조 · 코드) ----------
    body.salty * { text-shadow: none !important } (폰 번짐 막기)가 모든 요소에 none 을 직접 박아 두므로 상속으로는 못 내려간다 →
    대상마다 그 요소와 그 안 모든 요소를 :not(#salty-none) 무게로 잡는다. 본문(text)이 켜져 있어도 꺼 둔 대상(대사 등)은 다시 none. 값은 apply.js textShadow */
-body.salty.salty-shadow-text :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes .mes_text:not(#salty-none),
-body.salty.salty-shadow-text :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes .mes_text :not(#salty-none),
+body.salty.salty-shadow-text :is(#chat, #salty-nochat, .salty-preview) .mes .mes_text:not(#salty-none),
+body.salty.salty-shadow-text :is(#chat, #salty-nochat, .salty-preview) .mes .mes_text :not(#salty-none),
 body.salty .salty-sample.salty-shadow-text:not(#salty-none),
 body.salty .salty-sample.salty-shadow-text :not(#salty-none),
-body.salty.salty-shadow-dialogue :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes .mes_text :is(q, q *):not(#salty-none),
+body.salty.salty-shadow-dialogue :is(#chat, #salty-nochat, .salty-preview) .mes .mes_text :is(q, q *):not(#salty-none),
 body.salty .salty-sample.salty-shadow-dialogue :is(q, q *):not(#salty-none),
-body.salty.salty-shadow-em :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes .mes_text :is(em, i, em *, i *):not(.fa-solid, .fa-regular, .fa-brands):not(#salty-none),
+body.salty.salty-shadow-em :is(#chat, #salty-nochat, .salty-preview) .mes .mes_text :is(em, i, em *, i *):not(.fa-solid, .fa-regular, .fa-brands):not(#salty-none),
 body.salty .salty-sample.salty-shadow-em :is(em, i, em *, i *):not(#salty-none),
-body.salty.salty-shadow-strong :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes .mes_text :is(strong, b, strong *, b *):not(#salty-none),
+body.salty.salty-shadow-strong :is(#chat, #salty-nochat, .salty-preview) .mes .mes_text :is(strong, b, strong *, b *):not(#salty-none),
 body.salty .salty-sample.salty-shadow-strong :is(strong, b, strong *, b *):not(#salty-none),
-body.salty.salty-shadow-code :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes .mes_text :is(code, pre, code *, pre *):not(#salty-none),
+body.salty.salty-shadow-code :is(#chat, #salty-nochat, .salty-preview) .mes .mes_text :is(code, pre, code *, pre *):not(#salty-none),
 body.salty .salty-sample.salty-shadow-code :is(code, pre, code *, pre *):not(#salty-none) {
   text-shadow: var(--salty-shadow, none) !important;
 }
 /* 본문이 켜져 있을 때 꺼 둔 대상은 다시 없앰 (앞 규칙과 같은 무게 · 뒤에 있어 이김) */
-body.salty.salty-shadow-text:not(.salty-shadow-dialogue) :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes .mes_text :is(q, q *):not(#salty-none),
+body.salty.salty-shadow-text:not(.salty-shadow-dialogue) :is(#chat, #salty-nochat, .salty-preview) .mes .mes_text :is(q, q *):not(#salty-none),
 body.salty .salty-sample.salty-shadow-text:not(.salty-shadow-dialogue) :is(q, q *):not(#salty-none),
-body.salty.salty-shadow-text:not(.salty-shadow-em) :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes .mes_text :is(em, i, em *, i *):not(#salty-none),
+body.salty.salty-shadow-text:not(.salty-shadow-em) :is(#chat, #salty-nochat, .salty-preview) .mes .mes_text :is(em, i, em *, i *):not(#salty-none),
 body.salty .salty-sample.salty-shadow-text:not(.salty-shadow-em) :is(em, i, em *, i *):not(#salty-none),
-body.salty.salty-shadow-text:not(.salty-shadow-strong) :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes .mes_text :is(strong, b, strong *, b *):not(#salty-none),
+body.salty.salty-shadow-text:not(.salty-shadow-strong) :is(#chat, #salty-nochat, .salty-preview) .mes .mes_text :is(strong, b, strong *, b *):not(#salty-none),
 body.salty .salty-sample.salty-shadow-text:not(.salty-shadow-strong) :is(strong, b, strong *, b *):not(#salty-none),
-body.salty.salty-shadow-text:not(.salty-shadow-code) :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes .mes_text :is(code, pre, code *, pre *):not(#salty-none),
+body.salty.salty-shadow-text:not(.salty-shadow-code) :is(#chat, #salty-nochat, .salty-preview) .mes .mes_text :is(code, pre, code *, pre *):not(#salty-none),
 body.salty .salty-sample.salty-shadow-text:not(.salty-shadow-code) :is(code, pre, code *, pre *):not(#salty-none) {
   text-shadow: none !important;
 }
@@ -201,12 +201,7 @@ body.salty .salty-sample :is(code, pre) {
    실리태번 전역 글자색(--white70a)이 1.8 : 1 로 거의 안 보였다 → 글자색만 테마 글자색 (바탕 칩 · 어두운 팔레트는 그대로) */
 body.salty:not(.salty-dark) :is(dialog, .salty-panel, #rm_extensions_block) code:not(.mes_text code) { color: var(--salty-text); }
 /* 7.0.3 다시 쓰기 리롤 「마지막 요청: 아직 없음」 — 실리태번 --warning(순수 빨강 90%)이라 나이트에서 대비 2.5 → 테마 경고 빨강 */
-body.salty .bwr_settings .bwr_no { color: var(--bl-danger, var(--warning)); }
 /* 7.0.3 안내 글이 낱말 가운데서 꺾여 마지막 줄에 「요.」 한 글자만 남던 곳(폰 360 · 390) — 낱말 단위로 */
-body.salty #bl-deus-popover .dq-note,
-body.salty .bl-mermaid-dialog .salty-note,
-body.salty dialog.lvs-dialog :is(.lvs-description, p),
-body.salty #cg-panel .cg-setting small { word-break: keep-all; overflow-wrap: anywhere; }
 /* 설정 창의 그림자 색 칸: 네이티브 color 입력을 스와치처럼 */
 .salty-panel input[type="color"][data-color-path] {
   width: 46px;
@@ -296,11 +291,11 @@ body.salty #WorldInfo .world_entry_edit [name="perEntryOverridesBlock"] > .world
    나이트는 남색 위에서 떠 보이게 밝게. 회색끼 색(bl-tone-grey)은 색상이 없으니 테마 글자색.
    본문 색 지정(salty-unify-inline)이 켜지면 apply.js 가 salty-tone 을 안 붙이므로 겹치지 않는다 */
 /* --bl-tone-s · --bl-tone-l 는 apply.js 가 설정(채팅 › 기타 슬라이더)에서 뿌리에 내보냄 — 여기서 body 에 다시 적으면 그걸 덮어 버리니 적지 않는다 */
-body.salty.salty-tone :is(#chat .mes, .cg-root, :is(#salty-nochat, .salty-preview) .mes) .mes_text :is(font[color], [style*="color"])[style*="--bl-hue"] {
+body.salty.salty-tone :is(#chat .mes, :is(#salty-nochat, .salty-preview) .mes) .mes_text :is(font[color], [style*="color"])[style*="--bl-hue"] {
   color: hsl(var(--bl-hue) var(--bl-tone-s) var(--bl-tone-l)) !important;
   -webkit-text-fill-color: hsl(var(--bl-hue) var(--bl-tone-s) var(--bl-tone-l));
 }
-body.salty.salty-tone :is(#chat .mes, .cg-root, :is(#salty-nochat, .salty-preview) .mes) .mes_text :is(font[color], [style*="color"]).bl-tone-grey {
+body.salty.salty-tone :is(#chat .mes, :is(#salty-nochat, .salty-preview) .mes) .mes_text :is(font[color], [style*="color"]).bl-tone-grey {
   color: inherit !important;
   -webkit-text-fill-color: inherit;
 }
@@ -309,20 +304,20 @@ body.salty.salty-tone :is(#chat .mes, .cg-root, :is(#salty-nochat, .salty-previe
    변수는 apply.js 가 뿌리에 내보냄. 없음(null) 이면 inherit 이라 둘레 글자 값 그대로.
    크기는 둘레 글자 대비 배율(--salty-*-scale) — 대사 안의 속마음처럼 겹쳐도 상대적으로 맞고, 줄 높이는 대사와 같은 식으로 둘레 줄에 맞춤.
    채팅 · 설정창 미리보기 · 북마크 창을 한 번에 */
-:is(body.salty #chat .mes .mes_text, body.salty :is(#salty-nochat, .salty-preview) .mes .mes_text, .salty-sample, body.salty :is(.cg-mes, .cg-bubble-text)) q {
+:is(body.salty #chat .mes .mes_text, body.salty :is(#salty-nochat, .salty-preview) .mes .mes_text, .salty-sample) q {
   letter-spacing: var(--salty-dialogue-ls, inherit);
 }
-:is(body.salty #chat .mes .mes_text, body.salty :is(#salty-nochat, .salty-preview) .mes .mes_text, .salty-sample, body.salty :is(.cg-mes, .cg-bubble-text)) em {
+:is(body.salty #chat .mes .mes_text, body.salty :is(#salty-nochat, .salty-preview) .mes .mes_text, .salty-sample) em {
   font-size: calc(1em * var(--salty-em-scale, 1));
   line-height: max(1.28em, calc(var(--salty-lh) * 1em / var(--salty-em-scale, 1)));
   letter-spacing: var(--salty-em-ls, inherit);
 }
-:is(body.salty #chat .mes .mes_text, body.salty :is(#salty-nochat, .salty-preview) .mes .mes_text, .salty-sample, body.salty :is(.cg-mes, .cg-bubble-text)) strong {
+:is(body.salty #chat .mes .mes_text, body.salty :is(#salty-nochat, .salty-preview) .mes .mes_text, .salty-sample) strong {
   font-size: calc(1em * var(--salty-strong-scale, 1));
   line-height: max(1.28em, calc(var(--salty-lh) * 1em / var(--salty-strong-scale, 1)));
   letter-spacing: var(--salty-strong-ls, inherit);
 }
-:is(body.salty #chat .mes .mes_text, body.salty :is(#salty-nochat, .salty-preview) .mes .mes_text, .salty-sample, body.salty :is(.cg-mes, .cg-bubble-text)) code {
+:is(body.salty #chat .mes .mes_text, body.salty :is(#salty-nochat, .salty-preview) .mes .mes_text, .salty-sample) code {
   font-weight: var(--salty-code-weight, inherit);
   letter-spacing: var(--salty-code-ls, inherit);
 }
@@ -333,23 +328,23 @@ body.salty, body.salty .salty-uisample {
 }
 
 /* ---------- 데우스 트래커 칸 순서 (2.7.4 기압 칸이 자꾸 두 줄로 가던 것 — 날짜 오른쪽으로) ----------
-   시간 · 날짜 · 날씨(+온도) 를 첫 줄에, 장소는 폰에서 한 줄을 통째로. DEM 의 <style> 은 .mes_text .custom-dem-track__item--… (0,2,0) 라
+   시간 · 날짜 · 날씨(+온도) 를 첫 줄에, 장소는 폰에서 한 줄을 통째로. DEM 의 \3c style> 은 .mes_text .custom-dem-track__item--… (0,2,0) 라
    여기(아이디 갈고리)가 이긴다. 복구용 트래커(custom-dem-track-recovery)도 같이 */
-body.salty :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--time { order: 1; }
-body.salty :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--date { order: 2; }
-body.salty :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--weather { order: 3; }
-body.salty :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--location { order: 4; }
+body.salty :is(#chat, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--time { order: 1; }
+body.salty :is(#chat, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--date { order: 2; }
+body.salty :is(#chat, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--weather { order: 3; }
+body.salty :is(#chat, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--location { order: 4; }
 @media (max-width: 1000px) {
-  body.salty :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--location { flex: 1 1 100% !important; }
+  body.salty :is(#chat, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--location { flex: 1 1 100% !important; }
   /* 2.7.5: 날씨는 늘 첫 줄 오른쪽 — 날짜가 길면 날씨가 둘째 줄로 밀리던 것(같은 정규식, 글자 수 차이). 날짜 칸이 남는 폭을 먹고 안에서 줄바꿈 */
-  body.salty :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--time { flex: 0 0 auto !important; }
+  body.salty :is(#chat, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--time { flex: 0 0 auto !important; }
   /* 2.9.2: 영어 원문에서 날짜가 글자 단위로 쪼개졌다 (영어 원문에서 정규식 표시가 깨지던 것) — 날씨 "Controlled Atmospheric Pressure" 가
      줄어들지 않는 칸이라 날짜 칸이 한 줌만 남았고, DEM 값의 overflow-wrap:anywhere 가 단어 한가운데서 끊었다.
      이제 두 칸 모두 가장 긴 낱말보다는 안 좁아지고(min-content), 낱말 사이에서만 줄을 바꾼다. 한국어처럼 짧으면 예전처럼 한 줄,
      다 안 들어가면 날씨가 둘째 줄로 내려간다. */
-  body.salty :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--date { flex: 1 1 0 !important; min-width: min-content !important; }
-  body.salty :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--weather { flex: 0 1 auto !important; min-width: min-content !important; }
-  body.salty :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > :is(.custom-dem-track__item--date, .custom-dem-track__item--weather) :is(.custom-dem-bond-field__value,.custom-dem-scene-plan__value,.custom-dem-status-row__value,.custom-dem-track-recovery__value,.custom-dem-track__value,.custom-dem-undercurrents__value) { overflow-wrap: break-word !important; word-break: keep-all !important; }
+  body.salty :is(#chat, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--date { flex: 1 1 0 !important; min-width: min-content !important; }
+  body.salty :is(#chat, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > .custom-dem-track__item--weather { flex: 0 1 auto !important; min-width: min-content !important; }
+  body.salty :is(#chat, #salty-nochat, .salty-preview) .mes_text :is(.custom-dem-track, .custom-dem-track-recovery) > :is(.custom-dem-track__item--date, .custom-dem-track__item--weather) :is(.custom-dem-bond-field__value,.custom-dem-scene-plan__value,.custom-dem-status-row__value,.custom-dem-track-recovery__value,.custom-dem-track__value,.custom-dem-undercurrents__value) { overflow-wrap: break-word !important; word-break: keep-all !important; }
 }
 
 /* ---------- 데우스 카드 안은 본문 조판을 따르지 않음 (2.9.3, 폰 점검에서 찾음) ----------
@@ -428,24 +423,24 @@ body.salty.salty-fade-off :is(#chat, #salty-nochat, .salty-preview) .mes_text :i
 /* ---------- 7.7.9 과일 상태창(.fate-status-wrapper) 위 4칸(날짜 · 시간 · 장소 · 날씨) ----------
    정규식 CSS 가 값에 word-break:break-all 을 주어 영어가 글자 한가운데서 끊겼다("Wednesda / y", "Headquart / ers").
    낱말 단위로만 줄을 바꾸고(break-word · keep-all · hyphens 없음), 폰 폭에선 4칸이 낱말 하나도 못 담을 만큼 좁아 2×2 격자로. */
-body.salty :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes_text .fate-top-grid .fate-grid-value {
+body.salty :is(#chat, #salty-nochat, .salty-preview) .mes_text .fate-top-grid .fate-grid-value {
   overflow-wrap: break-word !important;
   word-break: keep-all !important;
   hyphens: none !important;
   min-width: 0;
 }
 @media (max-width: 600px) {
-  body.salty :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes_text .fate-top-grid {
+  body.salty :is(#chat, #salty-nochat, .salty-preview) .mes_text .fate-top-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 12px 10px !important;
   }
-  body.salty :is(#chat, .cg-root, #salty-nochat, .salty-preview) .mes_text .fate-top-grid > .fate-grid-item { min-width: 0; }
+  body.salty :is(#chat, #salty-nochat, .salty-preview) .mes_text .fate-top-grid > .fate-grid-item { min-width: 0; }
 }
 
 /* 1.6.6 애드온 창 뒤 막을 한 꼴로(디자인 2차 · 1차 조사 M): 창마다 따로 적은 막이 여덟 가지였어요 — 검정 53%(캐릭터 에셋 · 전개 지시) ·
    푸른 60%(커스텀 CSS) · 65% + 흐림 5px(ZIP 설치 · 프롬프트 템플릿) · 바탕 70%(저장 공간 · 점검 도구) · 브라우저 기본 10%(Mermaid — 뒤가 거의 그대로 밝음).
    실리태번 팝업에 뜨는 창(TTS · 다시 쓰기 · 모델 …)과 같은 --bl-scrim 한 값 · 흐림 없음으로 맞춰요. 일부러 투명한 층(고르기 목록 · 에셋 보기 · 한글화 고르기)은 빼요.
    03-menus 가 아니라 여기 둔 까닭: UI 모듈(03 등)의 색 줄에는 빌드가 「확장 원래 색」 지킴(data-bl-native-ext-colors)을 붙여서, 그 표식을 단 저장 공간 · 점검 도구 창의 막만 남았어요 — 막은 창 바깥이라 표식과 상관없이 같아야 해요 */
-body.salty :is(dialog.bl-translator-dialog, dialog.bls-panel, dialog.blzi-dialog, dialog.bl-notes-dialog, dialog.bl-notes-help, dialog.bl-assets-dialog, dialog.bl-ctsi-dialog, dialog.bl-direction-dialog, dialog.bl-mermaid-dialog, dialog.blpt-dialog, dialog.pt-help-dialog, dialog.lvs-dialog, dialog.bl-credits-dialog)::backdrop {
+body.salty :is( dialog.bl-credits-dialog)::backdrop {
   background: var(--bl-scrim, rgba(0, 6, 14, 0.6)) !important;   /* 흐림 끄기는 03-menus 의 .popup 막 규칙에 함께 실었어요(첫 장 글자 수 상한) */
 }

@@ -68,7 +68,6 @@ const movedKeys = out.gates.moved;
 test('② 뗀 규칙: 켜짐 시트는 모든 갈래가 gates 클래스를 요구 · 설정 창 시트는 .salty-panel 안에서만', () => {
     const md = groups.find(g => g.id === 'md'), outline = groups.find(g => g.id === 'outline'), panel = groups.find(g => g.kind === 'panel');
     assert.ok(md.rules.length >= 60, `마크다운 ${md.rules.length}`);
-    assert.ok(outline.rules.length >= 2 && outline.rules.some(r => r.selector.length > 50000), '글자 외곽선의 긴 선택자 규칙');
     assert.ok(panel.rules.length >= 100, `설정 창 ${panel.rules.length}`);
     for (const g of groups) {
         const text = readOr(g.out);
@@ -177,7 +176,7 @@ test('③ 뗀 규칙이 낀 모든 겨루기 짝의 앞뒤가 원래와 같아�
 
 test('④ 붙이는 코드: 클래스보다 시트가 먼저 · 설정 창은 시트를 받은 뒤 · 자리는 테마 시트 뒤 줄 안', () => {
     const apply = read('src/apply.js'), lite = read('src/lite.js'), gate = read('src/gate-css.js'), index = read('index.js'), sheet = read('src/theme-sheet.js'), compat = read('src/compat-css.js'), split = read('src/split-css.js'), first = read('src/first-run.js');
-    assert.match(apply, /const held = syncGateCss\(want, coolChatForRestyle\);(?:\s*\/\/[^\n]*)*\s*const cls = document\.body\.classList;/, 'body 클래스를 바꾸기 전에 시트 · 미룬 클래스를 달 때 쓸 식히기 함수를 넘겨요');
+    assert.match(apply, /const held = syncGateCss\(want\);(?:\s*\/\/[^\n]*)*\s*const cls = document\.body\.classList;/, 'body 클래스를 바꾸기 전에 시트 · 미룬 클래스를 달 때 쓸 식히기 함수를 넘겨요');
     assert.match(apply, /const missing = \[\.\.\.want\]\.filter\(c => !cls\.contains\(c\) && !held\.has\(c\)\);/, '못 받은 시트의 클래스는 미뤄요');
     assert.match(gate, /own\.addEventListener\('load', \(\) => \{ own\.dataset\.blGateReady = '1'; settle\(\); \}/, '받은 뒤에 미룬 클래스를 달아요');
     assert.match(gate, /if \(n\.dataset\?\.blGate != null && Number\(n\.dataset\.blGate\) > order\) break;/, '테마 시트 뒤 줄 안 차례 자리');

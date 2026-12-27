@@ -45,7 +45,7 @@ await test('apply.js: 단추 끔 → salty-qr-fold-off · 접힘 → salty-qr-fo
     assert.ok(run({ chat: { qrFold: true, qrFolded: true } }).has('salty-qr-folded'));
     // want 의 표식은 class 가 아니라 body 속성으로 옮겨 달아요(syncGateCss 앞에서 꺼냄 · 바뀐 때만)
     assert.match(apply, /const qrFolded = want\.delete\('salty-qr-folded'\);[^]*?const held = syncGateCss\(/);
-    assert.match(apply, /if \(document\.body\.hasAttribute\('data-salty-qr-folded'\) !== qrFolded\) \{ restyleAhead\(\); document\.body\.toggleAttribute\('data-salty-qr-folded', qrFolded\); \}/);
+    assert.match(apply, /if \(document\.body\.hasAttribute\('data-salty-qr-folded'\) !== qrFolded\) \{ document\.body\.toggleAttribute\('data-salty-qr-folded', qrFolded\); \}/);
 });
 
 await test('layout.js: 접기 단추를 돋보기 옆에 붙이고, 누르면 설정에 기억 · body 속성 토글', () => {

@@ -25,11 +25,3 @@
 .salty-panel .bl-search-step > button:disabled { opacity: .5; cursor: default; }
 .salty-panel .bl-search-step > button:focus-visible { outline: 1px solid var(--salty-accent); }
 .bl-search-step > output { min-width: 5ch; text-align: center; font-variant-numeric: tabular-nums; }
-.bl-search-ai { margin: 0 0 8px; padding: 8px; border: 1px solid var(--salty-line); border-radius: 8px; }
-.bl-search-ai > p { margin: 0 0 8px; }
-.bl-search-ai > ul { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; }
-.bl-search-ai > ul > li { display: flex; justify-content: space-between; gap: 8px; }
-.bl-search-ai > ul > li > b { font-weight: 650; text-align: right; }
-.salty-panel .bl-search-ai > .salty-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.salty-panel .bl-search-ai > .salty-btns > .salty-btn { min-height: 36px; }
-.salty-panel .bl-search-ai > .salty-btns > .salty-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }

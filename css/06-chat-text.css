@@ -9,11 +9,11 @@ body.salty #chat .mes .mes_text {
 }
 /* 5.2.5 번역 접기 보기의 문단 간격 = 테마 문단 간격 */
 /* 5.6.2: 높이가 아니라 아래 여백으로 — 문단(<p>)의 아래 여백처럼 뒤따르는 인용 · 코드 · 가로줄 · 제목의 위 여백과 겹쳐지게(높이로 두면 그 여백에 더해져 보통 화면보다 벌어졌다) */
-body.salty #chat .mes .mes_text :is(.llmt-para-gap, .custom-llmt-para-gap) { height: 0; margin: 0 0 var(--salty-para); }
+body.salty #chat .mes .mes_text :is( .custom-llmt-para-gap) { height: 0; margin: 0 0 var(--salty-para); }
 /* 5.2.8: 외부 LLM 번역기(llm-translator · llm-translator-custom)의 접기 · 원문 먼저 보기 — 문단마다 <details> 를 빈 줄로 이어 붙이지만
    details 는 블록이라 문단 간격이 안 생긴다 (내장 번역기는 5.2.5 부터 간격 요소를 넣음). 붙어 있는 details 사이에만 테마 문단 간격 */
 /* 마크다운이 details 사이에 빈 <p></p> 를 끼우므로(테마가 숨김) 인접(+)이 아니라 앞선 형제(~)로 본다. 내장 번역기(간격 요소가 앞에 있음)는 제외 — 간격 요소 뒤에도 빈 <p> 가 끼므로 ~ 로 */
-body.salty #chat .mes .mes_text :is(details.custom-llm-translator-details, details.llm-translator-details) ~ :is(details.custom-llm-translator-details, details.llm-translator-details):not(:is(.llmt-para-gap, .custom-llmt-para-gap) ~ details):not(br + details) { margin-top: var(--salty-para) !important; }
+body.salty #chat .mes .mes_text :is(details.custom-llm-translator-details, details.llm-translator-details) ~ :is(details.custom-llm-translator-details, details.llm-translator-details):not(:is( .custom-llmt-para-gap) ~ details):not(br + details) { margin-top: var(--salty-para) !important; }
 /* 5.6.2: 같은 문단의 줄(줄바꿈 하나)은 details 사이에 <br> 이 끼어 빈 줄 하나만큼 — 문단 간격보다 넓게 — 벌어졌다. 블록 뒤의 <br> 은 빈 줄만 만드니 숨기고,
    <br> 바로 뒤의 details(같은 문단의 다음 줄)에는 위 문단 간격을 주지 않는다 (:not(br + details)). 내장 · 외부 번역기 모두 같은 구조 */
 body.salty #chat .mes .mes_text :is(details.custom-llm-translator-details, details.llm-translator-details) + br { display: none; }
@@ -193,13 +193,6 @@ body.salty.salty-indent #chat .mes :is(details.custom-llm-translator-details, de
 }
 /* 2.0.1 누구 것도 아닌 서술 속 인용(서술 줄 가운데의 『…』 · "…" 인데 화자를 못 정함 — src/addons/tts/src/paint-core.js NOBODY · 사용자 11-21 「저건 누구 색이냐」):
    대사 기본 색 · 형광펜은 그대로 두고 색 없는 옅은 점선 밑줄 하나 — 인물 대사가 아니라는 표시. 보낸 사람을 알면 그 인물 색으로 칠해져 이 표시가 안 붙어요 */
-:is(body.salty #chat .mes .mes_text, .salty-sample) q.bl-q-nobody {
-  text-decoration-line: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: var(--salty-faint);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.28em;
-}
 
 /* 속마음 · 강조 · 기타 */
 /* 5.3.2 취소선: 글꼴에 따라 line-through 가 글자 아래에 그어져 거의 안 보였다 → 선을 배경으로 글자 가운데에 직접 긋는다.
@@ -323,7 +316,7 @@ body.salty #chat .mes[is_user="true"] .mes_text p {
 }
 /* 5.6.2: 번역 접기 · 원문 먼저 보기의 줄(<details>)에도 같은 크기 — 문단 자리의 것만 (제목 · 목록 안은 그 블록의 크기를 따른다).
    문단 간격 요소도 같이 (간격이 em 이라 글자 크기를 따라야 문단 간격이 보통 화면과 같다) */
-body.salty #chat .mes[is_user="true"] .mes_text :is(.llmt-para-gap, .custom-llmt-para-gap),
+body.salty #chat .mes[is_user="true"] .mes_text :is( .custom-llmt-para-gap),
 body.salty #chat .mes[is_user="true"] .mes_text :is(details.custom-llm-translator-details, details.llm-translator-details):is(.mes_text > details, .mes_text blockquote > details, .mes_text > details:not([class]) > details) {
   font-size: calc(var(--salty-size) * var(--salty-user-scale, 1)) !important;
 }

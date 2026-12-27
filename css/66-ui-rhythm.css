@@ -17,18 +17,7 @@ body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2)
    상자(24px 칸) · 간격 · 누를 자리는 그대로 두고 그림(::before)만 0.026em(15.5px 글자에서 0.4px) 내려 둘 사이를 반으로 모아요. 레몬은 제 밀기(09 --bl-glyph-y)가 따로 있어 빼요 */
 body.salty #rm_extensions_block .inline-drawer-header > :is(b,strong) > i:not(.fa-lemon)::before { display:inline-block; translate:0 .026em; }
 body.salty #rm_extensions_block .inline-drawer-header > :is(b,strong) > .ext-version { margin-inline:0; }
-body.salty :is(#rm_extensions_block, .bl-assets-dialog, dialog) .bl-hs-row { padding:4px 0 8px; gap:8px; line-height:1.45; }
-body.salty :is(#rm_extensions_block, .bl-assets-dialog, dialog) .bl-hs-row > span { min-width:0; overflow-wrap:anywhere; }
 /* 스위치 모양은 유지하며 실제 누르는 범위만 늘린다. */
-body.salty :is(#rm_extensions_block, .bl-assets-dialog, dialog) .bl-hs-switch::before { content:''; position:absolute; inset:-7px 0; }
-body.salty :is(#rm_extensions_block, .bl-assets-dialog, dialog) .bl-hs-switch:focus-visible { outline:2px solid var(--salty-accent); outline-offset:3px; }
-body.salty .bl-pbind .menu_button { display:inline-flex; align-items:center; justify-content:center; min-height:var(--bl-h-btn, 36px); line-height:1.4; }
-body.salty .bl-pbind-x { position:relative; flex:none; }
-body.salty .bl-pbind-x::before { content:''; position:absolute; inset:-6px; }
-body.salty .bl-pbind-chip { min-width:0; overflow-wrap:anywhere; }
-body.salty .bl-pbind-hint { color:var(--salty-muted); opacity:1; font-size:.9em; }
-body.salty .bl-pbind-dialog { max-height:calc(100dvh - 24px); }
-body.salty .bl-pbind-list { min-height:0; }
 .salty-panel .bl-mix .bl-mix-heading {
   display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:8px;
 }
@@ -47,7 +36,6 @@ body.salty .bl-pbind-list { min-height:0; }
  html body .salty-panel.bl-editor .salty-sec { padding-inline:var(--bl-editor-gutter,10px); }
  .salty-panel.bl-editor .salty-group { margin-block:10px; }
  .salty-panel.bl-editor .bl-editor-group-head { gap:6px; }
- body.salty .bl-pbind-dialog { width:calc(100vw - 20px); padding:10px; gap:8px; }
 }
 /* 디자인 전수 179(11-18 · 사용자 「한 줄 아래만 빈 줄만큼 여백이 생겨 단추가 홀로 떠요」): 비어 있는 안내 · 상태 줄(p · small)이 바깥 여백이나 묶음 틈만 남겨
    그 자리만 틈이 커지던 것(설정 › 업데이트 · 데우스 · 과일 계열 「도구」 아래 빈 상태 줄 10px · 애드온 창 빈 안내 줄 등). 비어 있는 동안만 자리를 걷고, 글이 들어오면 그대로예요.
@@ -57,6 +45,4 @@ body.salty :is(p, small, div):is([role="status"], [aria-live]):empty:where(:not(
 body.salty :is(p, small):is([data-unavailable], [data-hint], [data-note], [data-error], [data-warn]):empty:not([role="status"], [aria-live]):where(:not(.mes_text *, .mes_reasoning *)) { display: none !important; }   /* 클래스 없이 data 표시로 찾는 빈 안내 줄(번역 「의심 번역 모아보기」 등) */
 /* 디자인 전수 179: 번역 창 카드 안 체크 줄 — 공용 체크 줄 최소 높이 36(21-witidy)이 설명 없는 한 줄 체크 줄에만 위아래 8px 빈 자리를 남겨, 체크 줄끼리 틈(22)이 설명 → 체크 줄 틈(16)보다 커 들쭉날쭉했어요.
    카드 묶음 틈(10)으로 모두 같게 — 누를 자리 44 는 줄의 투명 상자(86-touch-targets · dialog 안 체크 줄)가 그대로 맡아요. 미트볼 설정 칸의 같은 고침(1.7.8)과 같은 꼴 */
-body.salty .llmt-card-body > label.checkbox_label.llmt-check { min-height: 0; }
 /* 디자인 전수 179: 프롬프트 템플릿 카드 — 「카드의 <% %> 코드가 …」 안내 줄 바로 아래 「ZIP 설치 도우미 준비」 단추가 2.5px 로 붙던 것 → 설명 → 단추 틈 8(간격 눈금 s2) */
-body.salty .blpt-card-hint + .bl-addon-actions { margin-top: var(--bl-s2, 8px); }

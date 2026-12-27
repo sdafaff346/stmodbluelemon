@@ -4,20 +4,7 @@ html:not(#bl-tab-scroll-off) :is(
   #pt-panel > #pt-tabs,
   #pt-panel .pt-settings-nav,
   .pt-help-dialog > nav,
-  .bl-notes-help > nav,
-  #lv_settings .lv-tabs,
-  .llmt-settings .llmt-tabs,
-  .po-dialog > .po-menu-tabs,
-  .bwr_settings .bwr_tabs,
-  .pa-hub > .pa-hub-tabs,
-  .rl-root .rl-tabs,
-  .lvs-tabs,
-  body.salty .bl-chat-view-tabs,
-  body.salty .ui-tabs .ui-tabs-nav,
-  .ppt-ta-tabs,
-  .jj-seg[role="tablist"],
-  .dq-tabs
-) {
+  body.salty .ui-tabs .ui-tabs-nav) {
   display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important;
   flex-shrink:0; /* 7.7.8: 스크롤 칸은 flex 최소 높이가 0 이라 세로 flex 부모 안에서 눌려 위아래가 잘렸다(배경 서랍 「전역」) */
   min-width:0; max-width:100%; overflow-x:auto !important; overflow-y:hidden !important;
@@ -27,20 +14,7 @@ html:not(#bl-tab-scroll-off) :is(
   #pt-panel > #pt-tabs,
   #pt-panel .pt-settings-nav,
   .pt-help-dialog > nav,
-  .bl-notes-help > nav,
-  #lv_settings .lv-tabs,
-  .llmt-settings .llmt-tabs,
-  .po-dialog > .po-menu-tabs,
-  .bwr_settings .bwr_tabs,
-  .pa-hub > .pa-hub-tabs,
-  .rl-root .rl-tabs,
-  .lvs-tabs,
-  body.salty .bl-chat-view-tabs,
-  body.salty .ui-tabs .ui-tabs-nav,
-  .ppt-ta-tabs,
-  .jj-seg[role="tablist"],
-  .dq-tabs
-) > :is(button,a,li,[role="tab"],[role="button"]) {
+  body.salty .ui-tabs .ui-tabs-nav) > :is(button,a,li,[role="tab"],[role="button"]) {
   flex:1 0 auto !important; width:auto !important; min-width:max-content !important;
   white-space:nowrap !important; overflow-wrap:normal !important;
 }
@@ -48,20 +22,7 @@ html:not(#bl-tab-scroll-off) :is(
   #pt-panel > #pt-tabs,
   #pt-panel .pt-settings-nav,
   .pt-help-dialog > nav,
-  .bl-notes-help > nav,
-  #lv_settings .lv-tabs,
-  .llmt-settings .llmt-tabs,
-  .po-dialog > .po-menu-tabs,
-  .bwr_settings .bwr_tabs,
-  .pa-hub > .pa-hub-tabs,
-  .rl-root .rl-tabs,
-  .lvs-tabs,
-  body.salty .bl-chat-view-tabs,
-  body.salty .ui-tabs .ui-tabs-nav,
-  .ppt-ta-tabs,
-  .jj-seg[role="tablist"],
-  .dq-tabs
-) > :is(button,a,li,[role="tab"],[role="button"]) > :is(span,a) { white-space:nowrap !important; overflow-wrap:normal !important; }
+  body.salty .ui-tabs .ui-tabs-nav) > :is(button,a,li,[role="tab"],[role="button"]) > :is(span,a) { white-space:nowrap !important; overflow-wrap:normal !important; }
 
 /* 7.7.9 넘치는 탭 줄의 가장자리 페이드: src/tab-scroll.js 가 scroll · resize 때 넘친 쪽만 data-bl-fade="left|right|both" 를 붙인다.
    스크롤바(77 에서 숨김) 대신 「더 있음」을 보여 준다. 고른 탭은 revealTab 이 늘 안쪽에 둔다. */

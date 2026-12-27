@@ -345,6 +345,3 @@
 }
 
 /* 3.2.0 표본 안에는 ▲ 접기 스크립트 단추를 숨긴다 — 그 스크립트가 문서의 열린 details 마다 붙이는데, 누를 수도 없는 표본에서 칸만 늘렸다 */
-body.salty .salty-preview .thk-fold {
-  display: none !important;
-}

@@ -52,7 +52,7 @@
 /* ---------- 표본 뿌리 (= #chat 대역) ---------- */
 /* 종이색 · 배경 그림 비치기(--salty-bg-82)는 사본 것을 그대로 쓴다 — 그게 설정을 보여 주는 부분이다.
    긴 스크롤 칸이라서 붙은 성질만 되돌린다 */
-body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view) {
+body.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view) {
   position: relative; /* 자리를 잡는 사본이 생겨도 칸 밖(실제 화면)으로 새지 않게 */
   overflow: hidden;
   max-height: min(46svh, 320px); /* 글자를 크게 키워도 붙어 있는 몫이 화면을 삼키지 않게 하는 마개.
@@ -75,24 +75,24 @@ body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, 
    지금 채팅이 열려 있으면 panel.js 가 실제 아바타 <img> 를 꽂고 그때는 이 색이 그림 뒤로 가려진다.
    모서리는 손대지 않는다 — 사본의 border-radius: 50% !important 가 실제 채팅과 똑같은 값을 이미 주고 있고,
    그게 채팅 밖 아바타를 네모로 두는 규칙(.avatar:not(#chat .avatar) img)보다 무겁다 */
-body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view) .avatar {
+body.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view) .avatar {
   background: linear-gradient(150deg, var(--salty-accent-28), var(--salty-shade-2));
 }
-body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view) .mes[is_user="true"] .avatar {
+body.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view) .mes[is_user="true"] .avatar {
   background: linear-gradient(150deg, var(--salty-shade-2), var(--salty-accent-13));
 }
 
 /* ---------- 채팅 무대 ---------- */
 /* 위아래 여백만 한 단 줄인다 (실제는 14/8 · 폰 12/8 — 표본은 두 줄뿐이라 그만큼 비면 헐렁하다).
    좌우는 손대지 않는다 — 거기가 '좌우 여백' 설정이 보이는 자리다 */
-body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view)[data-prev="chat"] .mes {
+body.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view)[data-prev="chat"] .mes {
   padding-block: 10px 6px !important;
 }
 
 /* ---------- 그림 무대 ---------- */
 /* 높이 붙박이 + 가운데. 슬라이더를 미는 동안 칸 높이가 흔들리면 손가락 밑에서 조작 줄이 밀리므로,
    번짐이 가장 넓은 프리즘까지 안 잘리는 여유를 미리 잡아 두고 높이를 고정한다 */
-body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view)[data-prev="img"] {
+body.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view)[data-prev="img"] {
   display: flex;
   align-items: center;
   height: calc(var(--bl-prev-ih) + var(--bl-prev-pad) * 2);
@@ -105,31 +105,31 @@ body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, 
 }
 /* --salty-meta-inset 은 아바타 · 말풍선 · 카드 · 글자만이 각자 다른 값(12 · 16 · 26 · 14px)을 주고
    그중 가장 무거운 사본이 아이디 1 + 클래스 5 + 타입 1 이라 여기도 :not(#salty-none) 으로 아이디를 하나 얹었다 */
-body.salty:not(#salty-none) :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view)[data-prev="img"] .mes {
+body.salty:not(#salty-none) :is(#salty-nochat, .salty-preview):not( .bl-notes-view)[data-prev="img"] .mes {
   flex: 1;
   padding-block: 0 !important;
   --salty-meta-inset: 0px; /* 메타 격자 3열 들여쓰기 지움 — 안 지우면 가운데가 어긋나 '가로 꽉' 이 한쪽으로 쏠려 보인다 */
 }
-body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view)[data-prev="img"] .mes .mes_text {
+body.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view)[data-prev="img"] .mes .mes_text {
   width: var(--bl-prev-w);
   margin-inline: auto !important; /* 사본의 margin: 0 !important 와 무게가 같아 !important 가 필요하다 */
 }
 /* 그림 틀의 위아래 간격(1.4em · 흐림 · 대각선이 당기는 값)은 미리보기에선 군더더기 — 칸을 키우고 그림을 밀어낸다.
    흐림 · 대각선 쪽 사본이 아이디 1 + 클래스 7 + 타입 2 로 무거워서 :not(#salty-none) 으로 아이디를 하나 더 얹었다
    (이 파일이 이미 쓰는 '없는 아이디' 갈고리 — .menu_button…:not(#salty-none) 과 같은 수법) */
-body.salty:not(#salty-none) :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view)[data-prev="img"] .mes_text :is(.custom-cac-wrap, .custom-cac-frame, .custom-cac-inner) {
+body.salty:not(#salty-none) :is(#salty-nochat, .salty-preview):not( .bl-notes-view)[data-prev="img"] .mes_text :is(.custom-cac-wrap, .custom-cac-frame, .custom-cac-inner) {
   margin-block: 0 !important;
 }
 /* 크기 칸에서만 그림 높이가 설정을 따라간다: 화면 높이 % 를 미리보기 칸 높이 % 로 바꿔 읽는다.
    --bl-cap 은 칸에서 붙잡아 둔 :root 의 --salty-img-cap 이고 덮는 곳은 그 안쪽 뿌리라 순환이 아니다.
    calc(78svh * 0.13) 처럼 svh 를 그대로 곱하므로 폰이 길면 미리보기도 같이 길어진다 (실제 비율 유지).
    min() 은 아주 높은 PC 창에서 그림이 칸을 넘지 않게 하는 마개다 */
-body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view)[data-prev="img"][data-sub="size"] {
+body.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view)[data-prev="img"][data-sub="size"] {
   --salty-img-height: auto;
   --salty-img-maxh: min(var(--bl-prev-ih), calc(var(--bl-cap) * var(--bl-prev-ky)));
   --salty-img-cap: min(var(--bl-prev-ih), calc(var(--bl-cap) * var(--bl-prev-ky)));
 }
-body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view)[data-prev="img"][data-sub="size"][data-fit="fixed"] {
+body.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view)[data-prev="img"][data-sub="size"][data-fit="fixed"] {
   --salty-img-height: min(var(--bl-prev-ih), calc(var(--bl-cap) * var(--bl-prev-ky)));
   --salty-img-maxh: none;
 }
@@ -139,7 +139,7 @@ body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, 
    더 줄이면 모양 넷 · 테두리 넷을 견줄 수가 없다. 채팅 무대의 마개만 내린다:
    360×800 폰에서 288px = 화면의 36% (기본 250px 에 38px 여유 → 18px 글자까지 안 잘림) */
 @media screen and (max-width: 1000px) {
-  body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view) {
+  body.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view) {
     max-height: min(44svh, 288px);
   }
 }
@@ -157,7 +157,7 @@ body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, 
   flex: 1 1 0;
   min-width: 0;
 }
-body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view)[data-prev="img"] .mes .mes_block {
+body.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view)[data-prev="img"] .mes .mes_block {
   padding-left: 0 !important;
 }
 /* 표본 넘기기 화살표 · 이름표(.salty-pvarrow · .salty-pvname) 규칙은 3.0.0 에서 지움 — 설정 창이 더는 그 클래스를 그리지 않는다 (넘기기 단추는 data-act="pvpic") */
@@ -166,7 +166,7 @@ body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, 
    붙어 있는 칸이 폰 화면을 거의 다 덮었다. 채팅 · 카드 표본과 글자 표본은 화면의 약 1/4(최대 230px)로 막고 안에서 굴린다.
    표본 속 요소는 계속 눌리지 않게(pointer-events: none) 두고 굴리는 칸만 손가락을 받는다 — 가짜 메시지가 실리태번의
    문서 위임 처리(메시지 클릭 · 스와이프)에 걸리지 않게. 그림 표본(data-prev="img")은 높이가 붙박이라 그대로 */
-body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view):not([data-prev="img"]) {
+body.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view):not([data-prev="img"]) {
   max-height: min(28svh, 230px) !important; /* 08 의 정규식 표본 max-height: none 과 폰 마개(288px)를 덮는다 */
   overflow-x: hidden;
   overflow-y: auto;
@@ -175,7 +175,7 @@ body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, 
   touch-action: pan-y;
   scrollbar-width: thin;
 }
-body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view):not([data-prev="img"]) > * {
+body.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view):not([data-prev="img"]) > * {
   pointer-events: none;
 }
 .salty-prevbox > :is(.salty-sample, .salty-uisample) {
@@ -185,10 +185,10 @@ body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, 
   scrollbar-width: thin;
 }
 /* 3.4.0 채팅 › 기타의 색 글자 표본(data-prev="color"): 채팅 표본처럼 위아래 여백만 줄이고 마지막 문단은 붙인다 */
-body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view)[data-prev="color"] .mes {
+body.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view)[data-prev="color"] .mes {
   padding-block: 10px 6px !important;
 }
-body.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view)[data-prev="color"] .mes_text > p:last-child {
+body.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view)[data-prev="color"] .mes_text > p:last-child {
   margin-bottom: 0 !important;
 }
 /* ===== /surfaces:previewbox ===== */
@@ -266,7 +266,7 @@ body.salty .salty-panel .salty-preview.bl-image-reading[data-prev="img"] { displ
 
 /* 1.1.5 날씨를 켜면 사본(:where(html.bl-weather-on) … { background:transparent })이 표본 바탕을 비워 설정 창 면 색이 비쳤어요.
    실제는 채팅 칸을 비우고 #sheld 가 종이색(배경 그림이면 82%)을 깔아요(css/32-weather.css) — 표본도 같은 바탕으로. 날씨 캔버스(z-index 0)는 그 위에 그려져요 */
-:where(html.bl-weather-on) body.salty.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view) { background: var(--salty-fill-bg, var(--salty-bg)) !important; }
-:where(html.bl-weather-on) body.salty.salty-bgimg.salty :is(#salty-nochat, .salty-preview):not(.cg-chatlike, .bl-notes-view, .bl-sticky-view, .bl-notes-peek-view) { background: var(--salty-fill-bg-82, var(--salty-bg-82)) !important; }
+:where(html.bl-weather-on) body.salty.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view) { background: var(--salty-fill-bg, var(--salty-bg)) !important; }
+:where(html.bl-weather-on) body.salty.salty-bgimg.salty :is(#salty-nochat, .salty-preview):not( .bl-notes-view) { background: var(--salty-fill-bg-82, var(--salty-bg-82)) !important; }
 /* 1.1.5 PC 넓은 표본의 셋째 메시지는 .bl-pc-detail 로 싸여 있어 사본의 .mes + .mes(8px)가 안 걸렸어요 */
 body.salty :is(#salty-nochat, .salty-preview)[data-prev="chat"] > .bl-pc-detail > .mes:first-child { margin-top: 8px !important; }

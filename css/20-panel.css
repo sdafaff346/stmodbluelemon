@@ -96,129 +96,30 @@ body.salty-dark .salty-panel {
 /* 3.0.0 공지사항 알약: 제목 옆 버전 — 누르면 공지사항(notice.js).
    보통은 다른 확장의 버전 알약과 같은 모양, 안 본 업데이트가 있으면(is-new) 포인트색으로 은은히 빛남.
    빛은 ::after 의 투명도만 움직여서 그리기 비용이 거의 없음 (box-shadow 를 직접 움직이면 매 프레임 다시 칠함) */
-.salty-ver {
-  position: relative;
-  display: inline-block;
-  margin-left: 6px;
-  padding: 1px 8px;
-  border: 1px solid var(--bl-ui-pill-line, var(--salty-line)); /* 1.0.0 이름 없는 혼색 → 팔레트 선(88-ui-parts) */
-  border-radius: 999px;
-  background: var(--salty-fill-shade, var(--shade));
-  color: var(--salty-muted);
-  font: inherit;
-  font-size: var(--fs-small);
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.5;
-  vertical-align: middle;
-  cursor: pointer;
-}
 /* 3.0.2: 설정 창 제목 옆 알약이 제목 글자 크기(16.8px · 굵기 800)로 커졌다 (알약이 크던 것).
    .salty-panel button { font: inherit } 가 .salty-ver 의 글자 크기 · 굵기를 이겼음 → 한 단계 무겁게 다시 */
 /* 7.8.6: 테마를 켠 화면(body.salty)의 제목 알약은 75-version-pill 한 규칙이 정한다(글자 12 · 높이 20 · 세로 중심) — 아래 옛 값은 테마를 끈
    확장만 모드에서만 걸리게 좁혔다. 예전에는 75 가 특이도로 누르기만 해서, ⓒ 없는 제목이면 top:-1px 이 되살아났다(7.8.2 알약 1px 위 사고의 뿌리). :where 라 특이도 그대로 */
-:where(body:not(.salty)) .salty-panel .salty-ver {
-  top: -1px;
-  padding: 1px 8px 0; /* 5.6.6 알약 글자가 1px 위 (390 기본 글꼴 실측 +1.01 · 사용자 글꼴 +1.1) → 고친 뒤 −0.64 */
-  font-size: calc(10.5 * var(--sp));
-  font-weight: 400;
-  line-height: 1.6;
-}
 /* 3.3.1 공지 알약이 빛날 때 위쪽이 잘렸다 — 팝업의 스크롤 칸(.popup-content) 윗변이 알약 위 5px 에 있어
    위로 약 11px 퍼지는 빛(::after box-shadow)이 잘림. 팝업 머리 위에 여유를 둔다 (서랍 속 알약은 잘리지 않음) */
 .salty-panel.in-popup > .salty-head {
   padding-top: 8px;
 }
-.salty-ver:focus-visible {
-  outline: none;
-  box-shadow: var(--ring);
-}
-:is(.salty-ver, body.salty #rm_extensions_block #salty-drawer .bl-version).is-new {
-  position: relative; /* 빛(::after)이 알약 크기로 — 없으면 서랍 전체 크기의 둥근 빛이 됨 */
-  border-color: color-mix(in srgb, var(--salty-accent) 70%, transparent);
-  background: color-mix(in srgb, var(--salty-accent) 16%, transparent);
-  color: var(--salty-accent-ink, var(--salty-accent));
-  font-weight: 650;
-}
-:is(.salty-ver, body.salty #rm_extensions_block #salty-drawer .bl-version).is-new::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--salty-accent) 60%, transparent);
-  pointer-events: none;
-  will-change: opacity;
-  animation: salty-ver-glow 2.4s ease-in-out infinite;
-}
 @keyframes salty-ver-glow {
   0%, 100% { opacity: 0.25; }
   50% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  :is(.salty-ver, body.salty #rm_extensions_block #salty-drawer .bl-version).is-new::after {
-    animation: none;
-    opacity: 0.7;
-  }
 }
 /* 1.0.0 바탕: 9.0.0 정리에서 걷었던 공지 창 · 업데이트 창 · 새 판 빛(src/notice.js · update-check.js · version-pill.js)을 되살림 */
 /* 5.7.0 새 버전이 있으면(has-update, update-check.js) 버전 알약이 노랗게 빛난다 — 공지 빛(is-new)보다 뒤에 둬서 먼저.
    테마를 꺼도(서랍 머리) 보이게 body.salty 없이 한 벌 · 밝은 모습은 글자를 짙은 노랑으로 (흰 바탕에 노란 글자는 안 읽힘) */
 :root { --bl-update-ink: #ffd84a; --bl-update-glow: #ffd84a; }
 body.salty.salty-light { --bl-update-ink: #8a6400; --bl-update-glow: #ffc400; }
-:is(.salty-ver, #rm_extensions_block #salty-drawer .bl-version, body.salty #rm_extensions_block #salty-drawer .bl-version).has-update {
-  position: relative;
-  border-color: color-mix(in srgb, var(--bl-update-glow) 75%, transparent);
-  background: color-mix(in srgb, var(--bl-update-glow) 18%, transparent);
-  color: var(--bl-update-ink);
-  font-weight: 650;
-  text-shadow: 0 0 6px color-mix(in srgb, var(--bl-update-glow) 55%, transparent);
-}
-:is(.salty-ver, #rm_extensions_block #salty-drawer .bl-version, body.salty #rm_extensions_block #salty-drawer .bl-version).has-update::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  box-shadow: 0 0 12px 2px color-mix(in srgb, var(--bl-update-glow) 70%, transparent);
-  pointer-events: none;
-  will-change: opacity;
-  animation: salty-ver-glow 1.8s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  :is(.salty-ver, #rm_extensions_block #salty-drawer .bl-version, body.salty #rm_extensions_block #salty-drawer .bl-version).has-update::after {
-    animation: none;
-    opacity: 0.8;
-  }
-}
 /* 업데이트 창 (공지 창과 같은 판 · .salty-notice) */
-.bl-update .bl-update-ask { margin: 4px 0 10px; font-weight: 650; }
-.bl-update .bl-update-vers { margin-left: 6px; font-weight: 400; color: var(--salty-muted, inherit); font-variant-numeric: tabular-nums; }
-.bl-update .bl-update-vers b { color: var(--bl-update-ink); font-weight: 650; }
-.bl-update .bl-update-status { margin: 0 0 10px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--salty-text, var(--bl-fb-888)) 8%, transparent); line-height: 1.5; }
-.bl-update .bl-update-status[hidden] { display: none; }
-.bl-update .bl-update-status.is-ok { color: var(--salty-accent-ink, var(--salty-accent, inherit)); }
-.bl-update .bl-update-status.is-bad { color: var(--bl-danger, var(--bl-fb-e0665f)); }
-.bl-update .bl-update-status.is-warn { color: var(--bl-update-ink); }
-/* 1.5.3 바뀐 내역을 못 받았을 때의 「다시 시도」 — 실리태번 .menu_button 은 width:min-content 라 한글 두 낱말이 두 줄로 꺾여요 */
-.bl-update .bl-update-retry { width: auto; white-space: nowrap; min-height: var(--bl-form-height, 36px); margin: 8px 4px 0; padding: 0 14px; }
-body.salty .bl-update .bl-update-retry { font-weight: 400; }   /* 1.9.2 화면 빚: 테마 글자 단추 굵기는 400 · 650 둘만 — 실리태번 단추 바탕 규칙(css/02-controls.css body.salty .menu_button 500)을 받아 「다시 시도」 만 500 이었어요 */
+/* 1.5.3 바뀐 내역을 못 받았을 때의 「다시 시도」 — 실리태번 .menu_button 은 width:min-content 라 한글 두 낱말이 두 줄로 꺾여요 */   /* 1.9.2 화면 빚: 테마 글자 단추 굵기는 400 · 650 둘만 — 실리태번 단추 바탕 규칙(css/02-controls.css body.salty .menu_button 500)을 받아 「다시 시도」 만 500 이었어요 */
 /* 공지사항 팝업 (실리태번 팝업 안): 버전마다 한 칸, 맨 위만 펼침. <details> 대신 단추 — ▲ 접기 스크립트가 details 에 단추를 붙임 */
 .salty-notice {
   text-align: left;
   color: var(--salty-text);
-}
-.salty-notice-head {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 2px 2px 12px;
-}
-.salty-notice-head b {
-  font-size: 1.15em;
-  font-weight: 650;
-}
-.salty-notice-head span {
-  color: var(--salty-muted);
-  font-size: 0.85em;
 }
 /* 7.8.0 공지 창(테마 자체 dialog, notice.js): 실리태번 팝업 단추를 안 쓰니 「닫기」 하나뿐.
    여백: 제목 글자 위 · 왼쪽이 같게(창 안쪽 16, 제목 줄 높이 1.2 로 위 반여백을 줄임). 본문만 굴러가고 스크롤바는 77 이 숨김. 단추는 팝업 크기표 40/44 · 포인트 면 */
@@ -229,56 +130,6 @@ body.salty dialog.bl-notice-dialog {
 }
 body.salty dialog.bl-notice-dialog[open] { display: flex; flex-direction: column; }
 body.salty dialog.bl-notice-dialog::backdrop { background: var(--bl-scrim, var(--salty-scrim, var(--bl-fb-0009))); }
-body.salty dialog.bl-notice-dialog .bl-notice-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 16px 16px 4px; }
-body.salty dialog.bl-notice-dialog .salty-notice-head { margin: 0 0 12px; line-height: 1.2; }
-body.salty dialog.bl-notice-dialog .bl-notice-foot { flex: none; display: flex; justify-content: center; padding: 8px 16px 16px; }
-body.salty dialog.bl-notice-dialog .bl-notice-close {
-  min-width: 112px; min-height: 40px; padding: 0 24px; margin: 0; border: 0; border-radius: 12px;
-  background: var(--salty-fill-accent, var(--salty-accent)); color: var(--salty-on-accent); box-shadow: none;
-  font: inherit; font-weight: 650; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent;
-}
-@media (pointer: coarse) { body.salty dialog.bl-notice-dialog .bl-notice-close { min-height: 44px; } }
-body.salty dialog.bl-notice-dialog .bl-notice-close:focus-visible { outline: 2px solid var(--salty-accent); outline-offset: 2px; }
-body.salty dialog.bl-notice-dialog .bl-notice-close:not(:focus-visible) { outline: none; }
-.salty-notice-item {
-  margin-bottom: 8px;
-  border-radius: 12px;
-  background: var(--salty-fill-shade, var(--salty-shade, var(--bl-fb-rgb-127-127-127-0p12))); /* 5.5.6 테마가 빠진 상태(확장만)의 실리태번 팝업 안에서도 칸이 보이게 */
-}
-.salty-notice-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 10px 12px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.salty-notice-ver {
-  font-weight: 650;
-}
-.salty-notice-item.open .salty-notice-ver {
-  color: var(--salty-accent-ink, var(--salty-accent)); /* 650 굵기는 큰 글자 대비 기준(3:1)에 안 들어가 가독성 포인트(4.5:1)로 */
-}
-.salty-notice-date {
-  color: var(--salty-muted);
-  font-size: 0.85em;
-}
-.salty-notice-toggle i {
-  margin-left: auto;
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid var(--salty-muted);
-  border-bottom: 2px solid var(--salty-muted);
-  transform: rotate(45deg) translateY(-2px);
-}
-.salty-notice-item.open .salty-notice-toggle i {
-  transform: rotate(-135deg) translateY(-2px);
-}
 /* 1.5.2 테마가 켜져 있으면 꺾쇠를 테마의 선 그림(마스크 16)으로 그려요 — 테두리 두 변으로 만든 꺾쇠는 잉크가 상자의 아래(위) 반에만 있어서, 상자를 가운데 두면 그림이 뜨고(펼친 머리 −1.1px)
    그림을 가운데 두면 상자가 떠요(디자인 관문 1.41px). 마스크 그림은 상자 가운데 = 그림 가운데라 둘 다 맞아요. 펼치면 반 바퀴 돌리고, 그림이 칸 가운데보다 0.4px 낮게 그려진 몫만 되돌려요.
    잰 값(폰 384 배율 3 · PC 1280): 줄 가운데와 접힘 0.23 · 펼침 −0.16px(전 0.77 · −1.10). 테마가 꺼진 창(확장만)에서는 위의 테두리 꺾쇠 그대로예요 */
@@ -287,23 +138,7 @@ body.salty dialog.bl-notice-dialog .bl-notice-close:not(:focus-visible) { outlin
       i 자신이 그림 색 바탕이면 누름 · 초점 검사가 「제 바탕 = 그림 색」 으로 1:1 이라 잘못 재요(i 는 글자색만 · 바탕 없음).
    ② 접힌 꺾쇠의 그림은 상자 가운데보다 0.69px 낮게 그려져(줄 글자 잉크 기준 0.5px 밖) 그림만 0.65px 올려요 — 상자는 줄 가운데 그대로(줄 가운데 검사).
       펼친 꺾쇠(반 바퀴 · 2.5%)는 예전 그대로 */
-body.salty .salty-notice-toggle i { position: relative; flex: none; width: 16px; height: 16px; border: 0; background: none; color: var(--salty-text); transform: none; }
-body.salty .salty-notice-toggle i::before { content: ''; position: absolute; inset: 0; background: currentColor; -webkit-mask: var(--salty-mi-chevdown) 50% calc(50% - 0.65px) / contain no-repeat; mask: var(--salty-mi-chevdown) 50% calc(50% - 0.65px) / contain no-repeat; }
-body.salty .salty-notice-item.open .salty-notice-toggle i::before { -webkit-mask-position: center; mask-position: center; }
-body.salty .salty-notice-item.open .salty-notice-toggle i { transform: rotate(180deg); translate: 0 2.5%; }
 /* 1.5.2: 5.6.6 의 PC 전용 위아래 여백 밀기(기본 글꼴에 맞춘 0.5px)는 걷었어요 — 글자 칸을 몸통 가운데로 다듬는 88-ui-parts 의 규칙이 어느 글꼴에서도 맞춰요 */
-.salty-notice-item ul {
-  display: none;
-  margin: 0;
-  padding: 0 12px 12px 28px;
-}
-.salty-notice-item.open ul {
-  display: block;
-}
-.salty-notice-item li {
-  margin: 4px 0;
-  line-height: 1.55;
-}
 /* 공지사항 팝업 크기 (3.5.0): PC 는 정사각형 창, 폰은 설정 창 팝업처럼 화면 폭을 거의 다 쓴다
    (폰은 좌우 여백을 줄이고 PC 는 정사각형 창) — 전에는 둘레 여백 50px */
 body.salty .popup[data-bl-popup~="notice"] {
@@ -331,15 +166,6 @@ body.salty .popup[data-bl-popup~="notice"] .popup-content {
   }
 }
 /* 공지 칸의 바로 가기 단추 (notice-actions.js) · 공지 머리줄 누름 영역 44 */
-.bl-notice-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 8px 12px;
-}
-.salty-notice-item:not(.open) .bl-notice-actions { display: none; }
-.bl-notice-actions > .salty-btn,
-.salty-notice-toggle { min-height:44px; min-width:44px; }
 /* 7.7.8 업데이트 · 공지가 실리태번 팝업일 때도 「닫기」 하나 — 「취소」가 같이 보여 둘 다 닫는 단추였다 */
 /* 11-14 감사: 새 판 창(update-check.js)은 공지 글 모양(.salty-notice)을 빌려 「notice」 표시가 붙지만 「업데이트 · 나중에」 두 단추 창이에요 —
    취소(나중에 · 다 받은 뒤 닫기)까지 숨겨 폰에서 「업데이트」 하나만 보였어요 → 그 창은 빼요 */
@@ -1399,18 +1225,9 @@ body.salty-dark .salty-shapes button.on {
 .salty-panel .salty-row > .salty-switch { flex: none; }
 /* 10-28 제보(묶음 머리 오른쪽 화살표 두 개): 글자 ⌄ 는 font-size 0 으로만 숨겨 왔다 — 최소 글꼴 크기 · 사용자 CSS 처럼 0 을 지키지 않는 환경에서는
    글자가 격자 둘째 줄(아이콘 ::before 아래)에 작은 ˅ 로 나타났다. 칸은 14×14 한 칸(아이콘은 그 칸 가운데), 둘째 줄은 칸 밖(한 칸 띄운 0 높이 줄) · 위 맞춤 · 넘침 숨김이라 글자 크기와 상관없이 아이콘 하나만 보인다 */
-.salty-panel .bl-tool-chevron { display: inline-grid; place-items: start center; width: 14px; height: 14px; font-size: 0; line-height: 1; grid-template: 14px / 14px; grid-auto-rows: 0; row-gap: 14px; overflow: hidden; }
-.salty-panel .bl-tool-chevron::before { content: "\f078"; font: 900 11px/1 "Font Awesome 6 Free"; align-self: center; }
 /* PC 설정 창 오른쪽에 끼운 애드온 설정(.bl-addon-inline-content)
    · 테마 칸 규칙(02-controls)이 .salty-panel 안을 빼서 칸이 실리태번 기본 26px 이었다 → 확장 서랍과 같은 36 · 안쪽 12
-   · 「확장 탭에 보이기」 줄(headswitch)은 확장 서랍 · 에셋 창에만 모양이 있어 맨 단추(16×8)로 보였다 → 서랍과 같은 34×20 스위치 */
-.salty-panel .bl-addon-inline-content :is(.text_pole, select, input:is([type="text"], [type="number"], [type="search"], [type="password"], [type="url"], [type="email"])):not(textarea, .neo-range-input) { min-height: var(--bl-h-ctl, 36px); }
-.salty-panel .bl-addon-inline-content :is(.text_pole, input:is([type="text"], [type="search"], [type="password"], [type="url"], [type="email"])):not(textarea, select) { padding-inline: var(--bl-s3, 12px); }
-.salty-panel .bl-addon-inline-content .bl-hs-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 6px 0 2px; font-size: var(--bl-fs-body, 15px); color: var(--salty-muted); } /* 7.9.3: 12.5 → 본문 */
-.salty-panel .bl-addon-inline-content .bl-hs-switch { position: relative; flex: 0 0 auto; width: 34px; height: 20px; margin: 0; padding: 0; border: 0; border-radius: 999px; background: var(--bl-check-off, color-mix(in srgb, var(--salty-text) 24%, transparent)); box-shadow: var(--bl-track, none); cursor: pointer; transition: background-color .18s ease; }
-.salty-panel .bl-addon-inline-content .bl-hs-switch > span { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--bl-knob-face); box-shadow: var(--bl-knob, 0 1px 2px rgba(0, 0, 0, .25)); transition: transform .18s ease; }
-.salty-panel .bl-addon-inline-content .bl-hs-switch[aria-checked="true"] { background: var(--salty-accent); box-shadow: none; }
-.salty-panel .bl-addon-inline-content .bl-hs-switch[aria-checked="true"] > span { transform: translateX(14px); }
+   · 「확장 탭에 보이기」 줄(headswitch)은 확장 서랍 · 에셋 창에만 모양이 있어 맨 단추(16×8)로 보였다 → 서랍과 같은 34×20 스위치 */ /* 7.9.3: 12.5 → 본문 */
 
 /* 2026-10-12 쓸데없는 줄바꿈 (화면 전수조사) — 옆이 비었는데 꺾이는 글을 없앤다. 칸 높이 · 글자 크기는 그대로, 폭만
    · 폰 슬라이더 두 열: 슬라이더가 3 · 5개면 마지막 하나가 반 칸에 혼자 남아 이름과 숫자칸이 두 줄('PC에서 본문 최대 폭')
@@ -1438,27 +1255,12 @@ body.salty-dark .salty-shapes button.on {
 .salty-panel .bl-frame-x.is-armed { border-color: var(--salty-danger, currentColor); color: var(--salty-danger, inherit); font-weight: 650; }
 
 /* Preset tools share the existing script settings; long labels stay inside the panel. */
-.salty-panel .bl-prompt-tools{min-width:0}
-.salty-panel .bl-prompt-tools .bl-prompt-tool-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:4px}
-.salty-panel .bl-prompt-tools .salty-row>span{min-width:0;overflow-wrap:anywhere}
-.salty-panel .bl-prompt-tools .salty-row>small{grid-column:1/-1;display:block;margin:0;color:var(--salty-muted);font-size:var(--fs-small);line-height:1.5;overflow-wrap:anywhere;word-break:normal}
-.salty-panel .bl-prompt-tools .salty-switch{flex-shrink:0}
-.salty-panel .bl-prompt-tools-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.salty-panel .bl-prompt-tools-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 /* 6.5.2: 빠른 설정 이름 — 이름과 입력칸을 한 줄에, 스위치 줄과 같은 안쪽 여백 */
-.salty-panel .bl-prompt-tools .bl-prompt-name-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(8em,12em);align-items:center;column-gap:10px;padding-left:16px}
-.salty-panel .bl-prompt-tools .bl-prompt-name-row[hidden]{display:none}
-.salty-panel .bl-prompt-tools .bl-prompt-name-row>input{width:100%;min-width:0;margin:0;min-height:var(--bl-settings-control);font:inherit}
 /* 7.0.3 큰 글씨(1.5배) · 두 칸 격자에서 입력칸 최소 8em 이 자리를 다 먹어 「빠른 설정 이름」이 한 글자씩 세로로 꺾였다
    → 격자 대신 flex: 96-param-stack 의 「이름 위 · 칸 아래」(이름 칸 글 높이만)를 다른 줄처럼 따른다 */
-.salty-panel .bl-prompt-tools .bl-prompt-name-row:not([hidden]){display:flex;flex-direction:column;align-items:stretch;row-gap:6px}
-.salty-panel .bl-prompt-tools .bl-prompt-name-row>span{flex:0 0 auto;min-width:0}
-.salty-panel .bl-prompt-source{overflow-wrap:anywhere;word-break:normal}
 /* 「가볍게」 줄 안내 (panel.js restNote): 칵테일 · 바이바이가 같은 기능을 켜고 있어 쉬는 동안 — 토글 값은 그대로 */
 .salty-panel .salty-row > span small .bl-rest-note { font-weight: 600; color: var(--salty-accent, inherit); }
 /* 1.0.2 블루레몬에이드 제로 (src/zero-panel.js): 제로가 불러오지 않는 기능 칸은 흐리게 — 값은 그대로 보관 */
-.salty-panel .bl-zero-off { opacity: .55; }
-.salty-panel .bl-zero-banner { border-left: 3px solid var(--salty-accent, currentColor); padding-left: .6em; }
 
 /* 1.1.2 테마를 끈 동안 머리 스위치 옆 「꺼짐 · 눌러서 켜기」(꺼졌을 때만 · 누르면 켜져요) — 테마 변수가 없어도 보이게 색은 물려받기 */
 .bl-off-hint { margin-left: 8px; font-size: 12px; line-height: 1.4; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; white-space: nowrap; }

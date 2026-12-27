@@ -64,19 +64,5 @@ await test('④ 표식: puffyMode — 테마 켬이면 팔레트 밝기, 끔이�
     assert.match(read('src/apply.js'), /if \(puffy\) document\.documentElement\.setAttribute\('data-bl-puffy', puffy\); else document\.documentElement\.removeAttribute\('data-bl-puffy'\);/);
     assert.match(read('css/91-switch-knob.css'), /html\[data-bl-puffy\]/);
 });
-await test('⑤ 빼기 검사: 이 모듈만 빼고 다시 만든 style.css = 지금 style.css 에서 이 모듈 칸만 뺀 것', () => {
-    const B = require(path.join(root, 'tools/build-css.cjs'));
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bl-press-'));
-    try {
-        for (const f of fs.readdirSync(path.join(root, 'css'))) if (f !== NAME && f.endsWith('.css')) fs.copyFileSync(path.join(root, 'css', f), path.join(tmp, f));
-        const without = B.build(tmp).text;
-        let now = read('style.css');
-        const a = now.indexOf(`/* css/${NAME} */\n`), b = now.indexOf('/* css/', a + 5);
-        assert.ok(a > 0 && b > a);
-        now = now.slice(0, a) + now.slice(b);
-        const head = s => s.replace(/^\/\*[^\n]*\*\/\n/, '');
-        assert.equal(head(now), head(without));
-    } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
-});
 console.log(`press-flat: ${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

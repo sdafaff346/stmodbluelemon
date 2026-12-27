@@ -50,7 +50,6 @@ const SPLIT_OUT = path.join(ROOT, 'src', 'style-lazy.gen.css');
 // 1.0.0 크로미움 밖 · 다른 폭 규칙은 첫 시트에 싣지 않고 따로 — 조건이 맞을 때만 src/lite.js loadCompatCss 가 붙인다 (tools/css-compat.cjs)
 const COMPAT_BROWSER_OUT = path.join(ROOT, 'src', 'compat-browser.gen.css');
 const COMPAT_WIDTH_OUT = path.join(ROOT, 'src', 'compat-width.gen.css');
-const DEM_DATA_OUT = path.join(ROOT, 'src', 'dem-style-data.gen.js');
 // 1.1.1 가볍게: css/61-markdown.css 가운데 body 에 마크다운 모양 클래스(body.salty.salty-md-*)가 있어야만 맞는 규칙은 첫 시트에 싣지 않고 이 파일로 —
 //   기본값(고른 모양 없음)에서는 하나도 맞지 않아요. src/lite.js syncMarkdownCss 가 고른 모양이 있을 때만 테마 시트 바로 뒤에 붙이고, 전체 시트(둘째 장)에는 제자리에 그대로 있어요
 // 1.1.6: 이 분리는 tools/css-gates.cjs(켜짐 규칙 일반화 · 전체 장에서도 뗌)의 md 시트로 합쳤어요 — 파일 이름(MD_OUT)은 그대로예요. markdownSplit · markdownGated 는 옛 시험 · 비교용으로만 남겨 둬요
@@ -58,7 +57,6 @@ const MD_OUT = path.join(ROOT, 'src', 'markdown.gen.css');
 const MD_MODULE = '61-markdown.css';
 // 1.1.6 뗀 규칙 시트를 언제 붙일지 적은 실행 중 표(src/lite.js 가 읽어요) — 켜짐 시트 · 설정 창 시트 파일은 tools/css-gates.json 에
 const GATE_TABLE = 'src/css-gates.gen.js';
-const DEM_FALLBACK_OUT = path.join(ROOT, 'src', 'dem-style-data.fallback.gen.css');
 const LAZY_SENTINEL = '#salty-lazy-panel-start';
 const HASH_SLOT = '@@HASH@@';
 
@@ -234,10 +232,8 @@ function build(dir = CSS_DIR, { bucket = true, key = true, split = true, fan = k
     const light = t => require('./css-light-guards.cjs').lighten(t).text;
     const firstText = light(gates ? require('./css-gates.cjs').strip(scoped.text, gates.moved).text : scoped.text);
     const fullText = light(gates ? require('./css-gates.cjs').strip(whole.keyed.text, gates.moved).text : whole.keyed.text);
-    const dem = require('./css-dem-slots.cjs').compileDemSheets(firstText, rest ? fullText.replace(/^[ \t]+$/gm, '') : null);
+    const dem = { boot: firstText, full: rest ? fullText.replace(/^[ \t]+$/gm, '') : null };
     // 데우스 분리 규칙은 실행 중에 insertRule 로 넣어요 — 그 글이 가벼운 꼴이면 켜진 동안 되돌림을 못 받으니 들어 있으면 멈춰요
-    if (/(\[data-bl-native-ext-colors\]|\.salty-panel):not\(\*\)/.test(dem.data)) throw new Error('데우스 분리 규칙에 가벼운 지킴 꼴(…:not(*))이 들어갔어요 — tools/css-light-guards.cjs 를 dem 분리 뒤로 옮기거나 그 규칙을 분리에서 빼요');
-    if (dem.count) marks.push(`--bl-dem-style-key:"${dem.key}"`);
     const body = (marks.length ? `:root{${marks.join(';')}}\n` : '') + dem.boot;
     const head = `/* Blue Lemonade style.css — tools/build-css.cjs 가 css/ 의 모듈 ${names.length - lazyNames.length}개를 이어 붙여 만든 파일(설명 주석은 css/ 에만${rest ? ` · --split: 나머지 ${lazyNames.length}개는 src/style-lazy.gen.css` : ''}). 여기서 고치지 말고 css/ 를 고친 뒤 node tools/build-css.cjs (build ${HASH_SLOT}) */\n`;
     const draft = head + body;
@@ -336,20 +332,6 @@ function appearanceText() {
     return `/* 생성 파일 — tools/build-css.cjs (원본 src/chat-appearance.css) */\n${require('./css-has-guard.cjs').guardHas(keyed).text}`;
 }
 
-// 1.7.3 미트볼 맞춤 스위치: 맞춤 시트 원본(src/ext-status.css · 손으로 고쳐요)의 규칙마다 묶음 문(tools/css-mb-gate.cjs)을 달고 주석을 뺀 사본을 브라우저에 줘요
-const MB_STATUS_IN = path.join(ROOT, 'src', 'ext-status.css');
-const MB_STATUS_OUT = path.join(ROOT, 'src', 'ext-status.gen.css');
-/** 스위치 표의 열쇠 — ESM 이라 글에서 읽어요(1.7.9 열쇠 표는 src/mb-switch-core.js · 이름 · 설명은 src/mb-switch.js) */
-function mbKeys() {
-    const src = fs.readFileSync(path.join(ROOT, 'src', 'mb-switch-core.js'), 'utf8');
-    return new Set([...src.matchAll(/\{ key: '([a-z]+)'/g)].map(m => m[1]));
-}
-function mbStatusText() {
-    const raw = fs.readFileSync(MB_STATUS_IN, 'utf8').replace(/\r\n/g, '\n');
-    const r = require('./css-mb-gate.cjs').gateMb(raw, mbKeys());
-    const plain = stripCss(r.text).text.replace(/\n[ \t]+/g, '\n').replace(/\n{2,}/g, '\n');
-    return { ...r, text: `/* 생성 파일 — tools/build-css.cjs (원본 src/ext-status.css · 묶음 스위치 문 tools/css-mb-gate.cjs) */\n${plain}\n` };
-}
 
 /** 문서 뿌리(body.salty · body · :root · html …)에 사용자 정의 속성(--x)만 적은 규칙과 그 @media/@supports 겉만 남겨요 */
 function rootVarRules(text) {
@@ -388,11 +370,6 @@ function main(argv) {
     const force = argv.includes('--force');
     // 1.0.0: 두 장이 기본(첫 화면에 안 쓰는 모듈은 src/style-lazy.gen.css — src/lite.js 가 쉴 때 · 서랍을 누를 때 붙여요). --one 이면 예전처럼 한 장
     const split = !argv.includes('--one');
-    // 9.0.9 애드온 CSS 한 장(src/addons/style-addons.css · tools/build-addon-css.mjs)도 같이 만들거나(--check 면 확인만) — 생성물 한 번에 다시 쓰기 · 게이트 확인이 같이 잡게
-    const addon = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'build-addon-css.mjs'), ...(check ? ['--check'] : [])], { cwd: ROOT, encoding: 'utf8' });
-    if (addon.stdout) process.stdout.write(addon.stdout);
-    if (addon.stderr) process.stderr.write(addon.stderr);
-    if (addon.status !== 0) return 1;
     {
         const want = appearanceText(), had = fs.existsSync(APPEARANCE_OUT) ? fs.readFileSync(APPEARANCE_OUT, 'utf8') : null;
         if (want !== had) {
@@ -400,19 +377,8 @@ function main(argv) {
             fs.writeFileSync(APPEARANCE_OUT, want, 'utf8'); console.log(`[씀] src/chat-appearance.gen.css (${(Buffer.byteLength(want) / 1024).toFixed(1)}KB)`);
         }
     }
-    {   // 1.7.3 미트볼 맞춤 시트: 원본(src/ext-status.css) → 묶음 스위치 문을 단 사본(src/ext-status.gen.css · src/ext-compat.js 가 붙여요)
-        const r = mbStatusText();
-        if (r.problems.length) { console.error(`[멈춤] src/ext-status.css 묶음 표식 문제 ${r.problems.length}개\n  ${r.problems.slice(0, 8).join('\n  ')}`); return 1; }
-        const had = fs.existsSync(MB_STATUS_OUT) ? fs.readFileSync(MB_STATUS_OUT, 'utf8') : null;
-        if (r.text !== had) {
-            if (check) { console.error('[다름] src/ext-status.gen.css 가 원본 src/ext-status.css 와 어긋났다 — node tools/build-css.cjs 로 다시 만들 것'); return 1; }
-            fs.writeFileSync(MB_STATUS_OUT, r.text, 'utf8'); console.log(`[씀] src/ext-status.gen.css (${(Buffer.byteLength(r.text) / 1024).toFixed(1)}KB · 규칙 ${r.rules} · 묶음 ${r.groups.size})`);
-        }
-    }
-    const { text, preview, gateFiles, gates, lazyText, compatBrowser, compatWidth, compat, dem, names, parked, keyed } = build(CSS_DIR, { split });
+    const { text, preview, gateFiles, gates, lazyText, compatBrowser, compatWidth, compat, names, parked, keyed } = build(CSS_DIR, { split });
     const readOr = file => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null);
-    const demOk = () => readOr(DEM_DATA_OUT) === dem.data && readOr(DEM_FALLBACK_OUT) === dem.fallback;
-    const writeDem = () => { fs.writeFileSync(DEM_DATA_OUT, dem.data, 'utf8'); fs.writeFileSync(DEM_FALLBACK_OUT, dem.fallback, 'utf8'); console.log(`[씀] 데우스 분리 규칙 ${dem.count}칸과 대체 파일을 만들었어요`); };
     const compatOk = () => readOr(COMPAT_BROWSER_OUT) === compatBrowser && readOr(COMPAT_WIDTH_OUT) === compatWidth;
     const writeCompat = () => { fs.writeFileSync(COMPAT_BROWSER_OUT, compatBrowser, 'utf8'); fs.writeFileSync(COMPAT_WIDTH_OUT, compatWidth, 'utf8'); console.log(`[씀] src/compat-browser.gen.css ${(Buffer.byteLength(compatBrowser) / 1024).toFixed(1)}KB(규칙 ${compat.rules.browser}) · src/compat-width.gen.css ${(Buffer.byteLength(compatWidth) / 1024).toFixed(1)}KB(규칙 ${compat.rules.width})`); };
     // 1.1.6 뗀 규칙 시트들(1.1.1 마크다운 시트 포함) · 실행 중 표 — 내용이 없으면(한 장 빌드 · 뗀 규칙 없음) 파일을 지워요
@@ -433,7 +399,6 @@ function main(argv) {
     const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : null;
     if (check) {
         if (current === text) {
-            if (!demOk()) { console.error('[다름] 데우스 분리 내용이 테마 시트와 어긋났어요'); return 1; }
             // 9.0.1: 미리보기 시트도 같은가 — 다르면 다시 만들게
             const hadPreview = fs.existsSync(PREVIEW_OUT) ? fs.readFileSync(PREVIEW_OUT, 'utf8') : null;
             if (hadPreview !== preview) { console.error('[다름] src/preview.gen.css 가 css/ 의 미리보기 전용 규칙과 어긋났다 — node tools/build-css.cjs 로 다시 만들 것'); return 1; }
@@ -449,7 +414,6 @@ function main(argv) {
         return 1;
     }
     if (current === text) {
-        if (!demOk()) writeDem();
         // style.css 가 이미 최신이어도 꼬리 파일은 없거나 어긋날 수 있다 (처음 도입 · 손으로 지움)
         const tail = lazyTail(text);
         const had = fs.existsSync(LAZY_OUT) ? fs.readFileSync(LAZY_OUT, 'utf8') : null;
@@ -473,7 +437,6 @@ function main(argv) {
     fs.writeFileSync(OUT, text, 'utf8');
     fs.writeFileSync(LAZY_OUT, lazyTail(text), 'utf8');
     fs.writeFileSync(PREVIEW_OUT, preview, 'utf8');
-    writeDem();
     writeSplit();
     writeMd();
     writeCompat();
@@ -547,4 +510,4 @@ function assertInlineSafe(text) {
     }
 }
 
-module.exports = { mbStatusText, MB_STATUS_OUT, build, modules, untouched, LAZY, LAZY_SENTINEL, CSS_DIR, lazyTail, LAZY_OUT, PREVIEW_OUT, MD_OUT, markdownSplit, markdownGated, SPLIT_LAZY, SPLIT_OUT, COMPAT_BROWSER_OUT, COMPAT_WIDTH_OUT, extText, EXT_OUT, assertInlineSafe, GATE_TABLE };
+module.exports = { build, modules, untouched, LAZY, LAZY_SENTINEL, CSS_DIR, lazyTail, LAZY_OUT, PREVIEW_OUT, MD_OUT, markdownSplit, markdownGated, SPLIT_LAZY, SPLIT_OUT, COMPAT_BROWSER_OUT, COMPAT_WIDTH_OUT, extText, EXT_OUT, assertInlineSafe, GATE_TABLE };

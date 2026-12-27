@@ -1,4 +1,3 @@
-import { PRIVATE_ADDONS } from './private-addons.js';   // 테마 안으로 들인 단독 확장 화면의 아이콘(확장 카드와 같은 것 · 1.0.0 은 빈 표)
 
 // 1.0.0 설정창 화면 합치기 · 「설정 선택」 목록 — 화면 id(salty_subs · 즐겨찾기 · 검색 이동 · 변경한 설정 바로 가기)는 그대로예요.
 //   같은 틀이 반복되던 화면은 한 화면 + 칩 한 줄로 보여요. 칩은 옛 화면 id 로 가니 옛 id 로 오면 그 칩이 고른 상태예요.
@@ -43,7 +42,7 @@ export function catalogMarkup(tabs, subs, current, counts = {}) {
             if (m && m.subs[0] !== id) { rows.push(`<button type="button" hidden data-act="editor-route" data-tab="${tab}" data-sub="${id}" data-merged>${esc(label)}</button>`); continue; }
             const name = m ? m.label : CATALOG_SHORT[`${tab}/${id}`] || label, here = current.tab === tab && (m ? m.subs.includes(current.sub) : current.sub === id);
             const n = counts[`${tab}/${id}`] || 0;
-            const icon = SCREEN_ICONS[`${tab}/${id}`] || (tab === 'extensions' && PRIVATE_ADDONS[id]?.icon);   // 10-31 사용자: 아이콘 있는 목록(글자에는 안 섞여 자동 검사 · 즐겨찾기의 이름 대조는 그대로)
+            const icon = SCREEN_ICONS[`${tab}/${id}`];   // 10-31 사용자: 아이콘 있는 목록(글자에는 안 섞여 자동 검사 · 즐겨찾기의 이름 대조는 그대로)
             rows.push(`<button type="button" data-act="editor-route" data-tab="${tab}" data-sub="${id}" aria-current="${here ? 'page' : 'false'}"${n ? ` data-count="${n}" aria-label="${esc(name)}, 바꾼 설정 ${n}개"` : ''}>${icon ? `<i class="fa-solid ${icon}" aria-hidden="true"></i>` : ''}${esc(name)}</button>`);
         }
         return `<div class="bl-editor-category"><h4>${title}</h4>${rows.join('')}</div>`;

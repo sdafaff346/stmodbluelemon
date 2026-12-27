@@ -7,33 +7,6 @@ body.salty #sheld {
 }
 /* 설치형 터치 화면에서만 기본 당김과 중복되지 않게 해요. 가로 탐색은 그대로예요. */
 html[data-bl-pull-refresh] { overscroll-behavior-y: contain; }
-body.salty .bl-pull-refresh[hidden] { display: none; }
-body.salty .bl-pull-refresh {
-  position: fixed;
-  z-index: 31000;
-  top: calc(env(safe-area-inset-top, 0px) + 8px);
-  left: 50%;
-  transform: translate(-50%, var(--bl-pull-distance, 0px));
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: max-content;
-  max-width: calc(100vw - 32px);
-  padding: 8px 14px;
-  border: 1px solid var(--salty-line);
-  border-radius: 24px;
-  background: var(--salty-surface);
-  color: var(--salty-text);
-  font: 500 14px/1.4 var(--salty-ui-font, sans-serif);
-  pointer-events: none;
-  transition: transform 90ms ease-out;
-}
-body.salty .bl-pull-refresh.is-ready { border-color: var(--salty-accent); }
-body.salty .bl-pull-refresh-icon { font-size: 22px; line-height: 1; flex: none; }
-@media (prefers-reduced-motion: reduce) {
-  body.salty .bl-pull-refresh { transition: none; }
-  body.salty .bl-pull-refresh-icon { transform: none !important; }
-}
 
 body.salty #chat {
   background: var(--salty-fill-bg, var(--salty-bg)) !important;
@@ -194,18 +167,6 @@ body.salty:not(.no-timer) #chat .mes .mes_timer:not(:empty) ~ .tokenCounterDispl
 }
 /* 7.0.4 토큰 수를 누르면 그 메시지의 생각 · 본문 · 다음 프롬에 들어가는 양 (src/sent-tokens.js, 켜면 html.bl-sent-tokens — 8.2.7 body 대신 html, :where(html.…) body.salty.salty 는 예전 body.salty.bl-sent-tokens 와 특이도가 같아요) —
    머리엔 실리태번 숫자만, 숨긴 메시지만 작게 「· 숨김」. 누를 수 있다는 것만 손가락 모양 · 마우스면 밑줄로 */
-:where(html.bl-sent-tokens) body.salty.salty #chat .mes .tokenCounterDisplay:not(:empty) {
-  cursor: pointer;
-}
-@media (hover: hover) {
-  :where(html.bl-sent-tokens) body.salty.salty #chat .mes .tokenCounterDisplay:not(:empty):hover {
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-}
-:where(html.bl-sent-tokens) body.salty.salty #chat .mes[is_system="true"] .tokenCounterDisplay:not(:empty)::after {
-  content: "\00a0\00a0·\00a0\00a0숨김";   /* 앞 점과 같은 띄움 (nowrap 이라 줄지 않는 빈칸) */
-}
 /* 옅은 바탕(레몬에이드) · 카드 · 말풍선 · 테이블 면 위에선 흐림색 대비가 모자람 → 메타 · 시간은 보조색 */
 body.salty:not(.salty-dark) #chat .mes :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay, .timestamp),
 body.salty:is(.salty-user-table) #chat .mes[is_user="true"] :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay, .timestamp) {
@@ -371,14 +332,7 @@ body.salty #chat .mes .mes_buttons .mes_bookmark {
   color: var(--salty-accent);
 }
 /* 북마크 확장의 별: 번지는 그림자만 빼고, 표시한 별 색은 그 확장 설정(--cg-icon) 그대로 */
-body.salty #chat .mes .mes_buttons .cg-mes-btn {
-  filter: none !important;
-}
 /* 기본 아이콘: 실리태번엔 FA 속 빈(regular) 글꼴이 없어 표시 안 한 별도 속찬 별로 나옴 → 윤곽만 (표시한 별은 그대로) */
-body.salty:not(.salty-icons-line) #chat .mes .mes_buttons > .cg-mes-btn.fa-regular::before {
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1.4px currentColor;
-}
 @media (hover: hover) {
   body.salty #chat .mes:hover > .mes_block > .ch_name .mes_buttons {
     color: var(--salty-muted) !important;
@@ -519,9 +473,6 @@ body.salty #chat .mes.bl-menu-open :is(.swipe_left, .swipe_right) {
    ⋯ 글자(::after)도 줄 안에 두고 음수 여백으로 표시 칸 위에 겹친다 — 예전엔 칸이 order:-1 · 글자가 왼쪽 끝 고정이라
    꺼낸 버튼이 있으면 표시가 그 버튼들 앞으로 뛰어나갔다. 버튼 사이 간격(프로필 배너의 버튼 간격 = --salty-mes-btn-gap,
    css/42-profile-name)이 있으면 그만큼 더 겹쳐 줄 폭을 그대로 둔다 */
-body.salty:not(.expandMessageActions) #chat .mes.bl-menu-open .mes_buttons:is(.bl-s, *) > .bl-pinned {
-  order: -2;
-}
 body.salty:not(.expandMessageActions) #chat .mes.bl-menu-open .mes_buttons:is(.bl-s, *)::before {
   content: "";
   flex: none;
@@ -883,27 +834,3 @@ body.salty #chat #show_more_messages {
    7.0.2: 높이는 reply-top.js 가 잰 #sheld 바닥 ~ #form_sheld 위끝(--bl-reply-foot) — 폰 두 줄 입력판 · 한 손 줄 · 퀵 리플라이 줄도 따라감.
    예전 상수(--bottomFormBlockSize)는 한 줄 단추 크기라 폰에선 입력판 속에 놓였고 z 25 < #form_sheld 30 이라 깔렸다.
    가로는 가운데: 오른쪽 끝은 마지막 답 스와이프 줄의 › 를 가리고, 그 위로 올리면 마지막 줄 글을 가린다 — 스와이프 줄 가운데는 늘 비어 있다 */
-body.salty #sheld > .bl-reply-top {
-  position: absolute;
-  right: 0;
-  left: 0;
-  bottom: calc(var(--bl-reply-foot, var(--bottomFormBlockSize, 64px)) + var(--bl-s3));
-  z-index: 31;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--bl-h-ctl);
-  height: var(--bl-h-ctl);
-  margin: 0 auto;
-  padding: 0;
-  border: 0;
-  border-radius: var(--bl-r-sm);
-  background: var(--bl-fill-card, var(--bl-card));
-  box-shadow: var(--bl-e3);
-  color: var(--salty-text);
-  font-size: var(--bl-fs-body);
-  cursor: pointer;
-}
-body.salty #sheld > .bl-reply-top[hidden] { display: none; }
-body.salty #sheld > .bl-reply-top:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--salty-accent), var(--bl-e3); }
-body.salty #sheld > .bl-reply-top:active { box-shadow: var(--bl-press); }

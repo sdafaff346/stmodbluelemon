@@ -10,9 +10,8 @@ import { iconsCss } from './icons.js';
 import { cutEdgeVars, cutEdgeClasses, syncCutEdge, imageFrameOn, darkBackground } from './cutedge.js';
 import { comparisonView } from './appearance-compare.js';
 import { weatherReadability } from './weather-readability.js';
-import { themeEnabled, addonsEnabled, puffyMode, checkboxTokens, zeroSkips, zeroView } from './usage-mode.js';
-import { syncFeatures, coolChatForRestyle } from './features.js';
-import { restingFor } from './ext-presence.js';
+import { themeEnabled, puffyMode, checkboxTokens, lookView } from './usage-mode.js';
+import { syncFeatures } from './features.js';
 import { markdownClasses, markdownVariables } from './markdown.js';
 import { frameReady, trackLate } from './boot-layers.js';
 import { coverOpaque, holdSheet } from './boot-gate.js';   // 1.2.2 덮개 동안 붙는 시트 모으기 — 덮개가 불투명할 때만(boot-gate.js holdSheet)
@@ -24,13 +23,11 @@ function lateSync(name, load, want, call) {
     if (!slot) late.set(name, slot = { module: null, job: null, call: null });
     slot.call = call;
     if (slot.module) { call(slot.module); return; }
-    if (!want || slot.job || zeroSkips(getSettings(), name)) return;   // 1.0.2 제로: 모양 모듈(usage-mode.js ZERO_LOOK)만
+    if (!want || slot.job) return;   // 1.0.2 제로: 모양 모듈(usage-mode.js ZERO_LOOK)만
     slot.job = trackLate(frameReady.then(load)).then(m => { slot.module = m; slot.call?.(m); }).catch(error => { slot.job = null; console.warn(`[Blue Lemonade] 그리기 모듈을 못 받았어요(${name})`, error); });
 }
 /** 시험 · 진단: 2층 그리기 모듈이 다 붙을 때까지 */
 export const lateApplyReady = () => Promise.allSettled([...late.values()].map(slot => slot.job));
-import { syncDemGlow } from './dem-glow.js';   // 데우스 「테두리 빛」 — :root 가 아니라 상태창 요소에만 (문서 전체 재계산 없이)
-import { offAttrValue, syncOffAttr } from './mb-switch-core.js';   // 1.7.3 미트볼 맞춤 스위치(html 표식 하나 · 다 켜져 있으면 없음) · 1.7.9 시작 묶음에는 열쇠 표만(이름 · 설명은 mb-switch.js)
 
 const gradientFor = (...args) => appearance?.gradientFor(...args);
 const gradientSvg = (...args) => appearance?.gradientSvg(...args) || '';
@@ -420,7 +417,7 @@ function autocompleteVars(pal, mode, ink = {}) {
 }
 
 function appearanceForRender(s) {
-    s = zeroView(comparisonView(s));   // 1.0.2 제로: JS 가 그리는 기능(데우스 카드 · 날씨 …)은 그리는 값에서만 끔
+    s = lookView(comparisonView(s));   // 1.0.2 제로: JS 가 그리는 기능(데우스 카드 · 날씨 …)은 그리는 값에서만 끔
     const protection = weatherReadability(s, paletteMode(s.palette));
     if (protection.active && !s.shadow.on) s = {...s, shadow: {...s.shadow, on:true, targets:{text:true,dialogue:true,em:true,strong:true,code:true}, color: paletteMode(s.palette) === "dark" ? "#000000" : "#ffffff", alpha:85, angle:90, distance:1, blur:2}};
     return s;
@@ -439,7 +436,7 @@ function stReasoningOff() {
 const reasoningOff = s => themeEnabled(s) && s.chat?.reasoningFollow !== false && stReasoningOff();
 export function syncReasoningOff() {
     const on = reasoningOff(getSettings());
-    if (document.body.classList.contains('salty-reasoning-off') !== on) { coolChatForRestyle(); document.body.classList.toggle('salty-reasoning-off', on); }
+    if (document.body.classList.contains('salty-reasoning-off') !== on) document.body.classList.toggle('salty-reasoning-off', on);
 }
 
 // ───────── 전체 적용 ─────────
@@ -447,11 +444,9 @@ export function applyAll() {
     const rendered = appearanceForRender(getSettings());
     const s = themeEnabled(rendered) ? rendered : {...rendered, enabled:false};
     // 1.1.1 restyle: 아래 쓰기(:root 변수 시트 · 규칙 시트 · body class · html 속성)는 문서 전체를 다시 계산해요 — 긴 채팅이면 그 첫 쓰기 전에 화면 밖 미리 그린 메시지를 되돌려
-    //   그 계산이 메시지 안쪽(2,000개면 요소 14만 개)을 건너뛰게 해요(features.js coolChatForRestyle → chat-light.js coolForRestyle · 보이는 메시지는 그대로라 모양은 같아요).
     //   흉내 2,000개(PC): 밝기 바꾸기 스타일 재계산 1,139 → 212ms. 값이 그대로여서 쓰지 않는 적용(슬라이더 틱 사이 · 채팅 바꾸기)은 부르지 않아요
-    let cooled = false; const restyleAhead = () => { if (!cooled) { cooled = true; coolChatForRestyle(); } };
-    // 8.2.1 테마가 꺼진 모드(확장만 · 테마 끔)면 큰 style.css 대신 가벼운 사본 style-ext.css (theme-sheet.js · 1.0.0 되살림: 꺼졌을 때만 받아요)
-    { const on = !!s.enabled; lateSync('themeSheet', () => import('./theme-sheet.js'), !on || s.deus?.on === true || s.deus?.fx?.flow === true, m => m.syncThemeSheet(on)); }
+    // 테마를 끈 동안은 큰 style.css 대신 가벼운 사본 style-ext.css (theme-sheet.js — 꺼졌을 때만 받아요)
+    { const on = !!s.enabled; lateSync('themeSheet', () => import('./theme-sheet.js'), !on, m => m.syncThemeSheet(on)); }
     appearance?.prepareDecor(s);
     const pal = paletteColors(s);
     const mode = paletteMode(s.palette);
@@ -604,9 +599,6 @@ export function applyAll() {
         '--salty-outline-w': `${Number(s.outline?.width) || 0}px`, // 3.7.0 글자 외곽선 두께 (css/38-outline.css)
         '--salty-outline-c': outlineInk(s.outline),
         // 3.7.1 데우스 대사 색상 가독성 향상 — 프롬프트가 칠한 글자에만 (css/37-prompt-ink.css)
-        '--salty-demink-outline-w': `${Number(s.deus?.ink?.outline?.width) || 0}px`,
-        '--salty-demink-outline-c': outlineInk(s.deus?.ink?.outline),
-        '--salty-demink-shadow': textShadow(s.deus?.ink?.shadow),
         '--salty-marker-ink': pal.markerInk || pal.dialogue, // 형광펜 안 글자색 — 어두운 바탕에 밝은 레몬 띠(레몬 블루 나이트)는 어두운 글자
         // 글자색 톤 맞추기(tone.js)의 채도 · 밝기 — 지금 팔레트가 나이트면 dark 값 (2.6.1 슬라이더)
         '--bl-tone-s': `${(s.chat.tone?.[pal.mode === 'dark' ? 'dark' : 'light']?.s ?? (pal.mode === 'dark' ? 70 : 58))}%`,
@@ -696,7 +688,7 @@ export function applyAll() {
         css += `\nbody.salty {\n${declarations(autocompleteVars(pal, mode, { accent: vars['--salty-accent-ink'], pop: vars['--salty-pop-ink'] }), true)}\n}`;
     }
     const variables = styleTag('salty-vars');
-    if (variables.textContent !== css) { restyleAhead(); variables.textContent = css; }
+    if (variables.textContent !== css) { variables.textContent = css; }
     if (s.enabled) syncTone(mode);
     // 액자 · 프로필 변수(채팅 모양 모듈 몫 · 약 3KB)는 따로 한 장(#salty-vars-look) — 그 모듈은 첫 적용 뒤에 와서, 예전엔 그때 #salty-vars 를 통째로
     //   다시 써 시작 덮개 동안 문서 전체를 한 번 더 계산했어요. 이 장은 덮개 동안 꺼 둔 채로 붙여 걷힐 때 다른 시트와 한 번에 켜요(boot-gate.js holdSheet).
@@ -706,17 +698,16 @@ export function applyAll() {
     const lookCss = Object.keys(look).length ? `${s.enabled ? ':root' : '.salty-panel, .bl-capture-dialog, .bl-tool-dialog, .bl-credits-dialog'} {\n${declarations(look)}\n}` : '';
     let lookSheet = document.getElementById('salty-vars-look');
     if (!lookSheet && lookCss) { lookSheet = styleTag('salty-vars-look'); holdSheet(lookSheet); }
-    if (lookSheet && lookSheet.textContent !== lookCss) { restyleAhead(); lookSheet.textContent = lookCss; }
-    syncDemGlow(s.chat.demGlow);   // 상태창 묶음 · 트래커에만 — 값이 그대로면 시트를 건드리지 않는다
+    if (lookSheet && lookSheet.textContent !== lookCss) { lookSheet.textContent = lookCss; }
     // Keep selector rules stable while sliders change only the variable sheet.
     const gradients = styleTag('salty-gradients');
     const gradientRules = gradientTextCss(s, vars['--salty-marker-bg']);
-    if (gradients.textContent !== gradientRules) { restyleAhead(); gradients.textContent = gradientRules; }
+    if (gradients.textContent !== gradientRules) { gradients.textContent = gradientRules; }
 
     // 아이콘 CSS(15KB)도 테마를 끄면 비움 — body.salty 밖에선 쓸 데가 없음
     const icons = s.enabled ? styleTag('salty-icons') : document.getElementById('salty-icons');
     const iconText = s.enabled ? iconsCss() : '';
-    if (icons && icons.textContent !== iconText) { restyleAhead(); icons.textContent = iconText; }
+    if (icons && icons.textContent !== iconText) { icons.textContent = iconText; }
     // 7.9.3 단추 아이콘 바꾸기: 테마를 꺼도(확장만) 테마 창의 단추는 그대로 테마 것이라 켬/끔과 상관없이. 바꾼 역할이 없으면 <style> 도 없다
     {
         const roleIcons = s.roleIcons ?? getSettings().roleIcons, picks = s.pickedIcons ?? getSettings().pickedIcons;
@@ -734,15 +725,13 @@ export function applyAll() {
         if (s.chat.qrFind === false) want.add('salty-qr-find-off');
         if (s.chat.qrFold === false) want.add('salty-qr-fold-off');   // 1.0.1 QR 줄 접기 단추 끔 (layout.js syncQrFold)
         if (s.chat.qrFolded === true) want.add('salty-qr-folded');   // 1.0.1 QR 줄 접힘 — 접기 단추만 남고 버튼은 숨김 (css/35-qr-bar.css)
-        if (s.quick?.qrFold === true && s.usageMode !== 'zero') { want.add('salty-qr-fold-off'); want.delete('salty-qr-folded'); }   // 1.1.2 요술봉 뒤 접기를 쓰는 동안 줄 앞 단추는 쉬어요(저장값은 그대로)
-        if (s.usageMode === 'zero') want.delete('salty-qr-folded');   // 제로는 줄 앞 « 를 넣지 않아요(입력판 배치는 실리태번 그대로) — 접어 둔 채 오면 펼 길 없이 QR 이 다 숨었어요(저장값은 그대로)
+        if (s.quick?.qrFold === true) { want.add('salty-qr-fold-off'); want.delete('salty-qr-folded'); }   // 1.1.2 요술봉 뒤 접기를 쓰는 동안 줄 앞 단추는 쉬어요(저장값은 그대로)
         if (s.chat.qrFold === false) want.delete('salty-qr-folded');   // 접기 단추를 끄면 줄 앞 « 가 없어요 — 접어 둔 채 끄면 펼 길 없이 QR 이 다 숨었어요(저장값은 그대로 · 다시 켜면 접힌 채)
         if (s.chat.qrCtxNames === true) want.add('salty-qr-ctx-names');   // 7.9.7 QR ⋮ 자리에 하위 세트 이름 (layout.js syncQrTitles)
-        if (s.qrShelf?.on === true && s.usageMode !== 'extensions' && !restingFor('qrShelf')) want.add('salty-qr-shelf');   // 1.0.3 QR 책장 (layout.js syncQrShelf)
+        if (s.qrShelf?.on === true) want.add('salty-qr-shelf');   // 1.0.3 QR 책장 (layout.js syncQrShelf)
         if (s.chat.personaTall) want.add('salty-persona-tall');
         if (s.chat.hideSendTextarea) want.add('salty-send-textarea-off'); // 8.2.5 채팅 입력칸 숨기기 — 단추 줄만 남김 (css/04-send-form.css)
         if (s.chat.helpMarks === false) want.add('salty-help-off'); // 6.1.5 설명 ? 단추 숨기기
-        if (s.chat.webSearchMarks === false) want.add('salty-websearch-off'); // 6.2.6 웹 검색 · 출처 표시 끄기 (지구 아이콘 숨김 · 칩은 JS 가 안 띄움)
         want.add(`salty-profile-mode-${s.profile.mode}`);
         if (['small', 'banner'].includes(s.userProfile.mode)) want.add('salty-user-profile-custom');
         want.add(`salty-user-profile-mode-${s.userProfile.mode}`);
@@ -763,25 +752,8 @@ export function applyAll() {
         if (s.chat.qrScroll === 'y') want.add('salty-qr-y'); // 3.5.4 퀵 리플라이 세로 스크롤 (css/35-qr-bar.css)
         if (s.chat.qrPlace === 'top') want.add('salty-qr-top'); // 3.7.0 퀵 리플라이 줄을 입력창 위로 (css/36-qr-place.css)
         if (s.outline?.on) want.add('salty-outline'); // 3.7.0 글자 외곽선 — 메시지 본문 전체 (css/38-outline.css)
-        const deus = !!s.deus?.on; // 3.4.0 프롬프트 › 데우스 엑스 마키나 호환 — 끄면 아래 데우스 카드 클래스가 모두 빠진다
-        if (deus && s.chat.unifyRegex) want.add('salty-unify-regex');   // 정규식 카드 색 통일 (style.css '색 통일' 블록)
         if (s.chat.unifyInline) want.add('salty-unify-inline'); // 본문에 적힌 글자색 무시
         else if (s.chat.toneInline) want.add('salty-tone');     // 글자색의 색상만 두고 채도 · 밝기 맞춤 (tone.js + style.css 끝 규칙)
-        if (deus && !s.chat.regexIcons) want.add('salty-regex-noicons'); // 정규식 카드의 이모티콘 숨김
-        if (deus && s.chat.demInk) want.add('salty-dem-ink');            // 3.7.0 프롬프트가 칠한 대사 색 그대로 (css/37-prompt-ink.css)
-        if (deus && s.chat.demInk && s.chat.demInkMode === 'marker') want.add('salty-dem-ink-marker'); // 3.7.1 그 색을 형광펜 띠에 (글자는 테마 색)
-        if (deus && s.deus?.ink?.outline?.on) want.add('salty-demink-outline'); // 3.7.1 데우스 대사 색상 가독성 향상 — 외곽선
-        if (deus && s.deus?.ink?.shadow?.on) want.add('salty-demink-shadow');   //                                  — 그림자
-        const fx = deus && s.deus?.fx?.on ? s.deus.fx : null; // 4.1.2 감정 대사 효과 (css/55-dem-expressive.css)
-        if (fx && (fx.force || !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches)) {
-            want.add('salty-demfx-go');
-            if (fx.motion !== 'normal') want.add(`salty-demfx-${fx.motion}`);
-            if (fx.glow) want.add('salty-demfx-glow');
-        }
-        if (fx?.flow) want.add(fx.flowMode === 'marker' ? 'salty-demfx-mflow' : 'salty-demfx-flow'); // 색 흐름: 글자에 | 형광펜 띠에
-        if (deus && s.chat.demSkin) want.add('salty-dem-skin');          // 3.1.0 데우스 카드 스킨 (css/30-dem-skin.css)
-        // 폰 접기(트래커 한 줄 · 펼쳐 오는 카드 접기, demskin.js)는 body 클래스가 아니라 아래 data-bl-dem-fold 속성으로 — 클래스를 바꾸면 실리태번 keyboard.js 감시자가
-        // 문서 전체를 훑는다(선택자 27개 × 전체 · 폰 4배 0.3초). 속성은 그 감시자(class 만)와 테마의 class 감시자들이 보지 않는다. 모양은 같다(css/30-dem-skin.css)
         if (s.type.indent) want.add('salty-indent');
         if (reasoningOff(s)) want.add('salty-reasoning-off'); // 5.7.5 추론 요청을 끄면 지난 추론도 숨기기 (위 stReasoningOff)
         if (s.chat.hiddenFade) { // 5.6.8 숨긴 메시지 흐리게 — 흑백은 0 이면 filter 자체를 안 걸고(레이어 비용), 마우스 올리면 원래대로는 따로 (css/05-chat.css)
@@ -808,64 +780,34 @@ export function applyAll() {
     const qrFolded = want.delete('salty-qr-folded');   // class 로는 안 달아요(아래 data-salty-qr-folded) — 옛 판이 단 class 는 아래 stale 이 떼요
     // 1.1.1 가볍게 → 1.1.6: 켠 설정(고른 마크다운 모양 · 글자 외곽선 · 들여쓰기 · 정보 정렬)의 규칙 시트를 클래스보다 먼저 붙여요(첫 장 · 전체 장에는 없어요 · lite.js syncGateCss).
     //   시트가 아직 안 왔으면 그 클래스(held)는 지금 달지 않고, 시트가 오면 lite.js 가 달아요 — 켜는 순간 꾸밈 없는 한 프레임이 없게
-    //   그때는 applyAll 밖이라 아래 restyleAhead 가 못 닿아요 — 식히는 함수를 넘겨 달기 직전에 부르게 해요(긴 채팅을 식히지 않고 다시 계산하던 것)
     // 1.2.2 시작 덮개가 불투명한가 — 테마를 칠하면 css/09 가 #preloader 를 팔레트 바탕(--salty-bg)으로 덮어요. 바탕이 반투명이거나 테마가 꺼져 있으면(실리태번 기본 덮개 = 반투명 + 흐림)
     //   덮개 동안 붙는 시트를 꺼 두지 않아요(boot-gate.js holdSheet — 뒤가 비쳐 「시트 없는 모습」이 보일 수 있어서)
     coverOpaque(want.has('salty') && (parseColor(pal.bg)?.[3] ?? 0) >= 1);
-    const held = syncGateCss(want, coolChatForRestyle);
+    const held = syncGateCss(want);
     // 바뀐 클래스만 만지기 (전부 뗐다 붙이면 매번 화면 전체를 다시 그림)
     const cls = document.body.classList;
     const cutoutBefore = cls.contains('salty-cutout-same');
     // 8.2.7: 떼고 붙일 것을 모아 한 번씩 — 예전엔 클래스마다 add 를 따로 불러 처음 켤 때 body class 변경 기록이 마흔 번 넘게 났고,
     //   기록마다 실리태번 keyboard.js 가 body 아래 전부(시작 때 요소 9천 개 남짓)를 선택자 31개로 다시 훑었어요(폰 리그 감사: 시작 한 번에 이 자리 기록 45번). 끝 상태는 같아요
     const stale = [...cls].filter(c => (c === 'salty' || c.startsWith('salty-')) && !want.has(c));
-    if (stale.length) { restyleAhead(); cls.remove(...stale); }
+    if (stale.length) { cls.remove(...stale); }
     const missing = [...want].filter(c => !cls.contains(c) && !held.has(c));
-    if (missing.length) { restyleAhead(); cls.add(...missing); }
-    const fold = want.has('salty-dem-skin') && s.chat.demFold !== false;
+    if (missing.length) { cls.add(...missing); }
     // QR 줄 접힘은 class 가 아니라 body 속성(data-salty-qr-folded)이에요 — 위 want 계산은 그대로 두고 syncGateCss 앞에서 꺼내 속성으로 옮겨요(layout.js « 단추가 속성만 바꿔
     //   누를 때마다 body class 기록이 나지 않게 — 실리태번 keyboard.js 가 class 기록마다 문서 전체를 다시 훑어요). 무게(특이도)는 class 하나와 같아요
-    if (document.body.hasAttribute('data-salty-qr-folded') !== qrFolded) { restyleAhead(); document.body.toggleAttribute('data-salty-qr-folded', qrFolded); }
-    // 미트볼 「추억 앨범」 메시지 단추: 보이기로 둔 때만 속성 — 숨김(기본)은 맞춤 시트(ext-status.css)가 그 확장이 있을 때만 걸어요
-    const mbAlbum = want.has('salty') && s.chat.mbAlbumBtn === true;
-    if (document.body.hasAttribute('data-bl-mb-album') !== mbAlbum) { restyleAhead(); document.body.toggleAttribute('data-bl-mb-album', mbAlbum); }
-    // 미트볼 상태창 편의 기능(설정 찾기 · 맨 위로): 끈 때만 속성 — 맞춤 시트(ext-status.css)와 맞춤 모듈(ext-compat.js)이 이 표식을 보고 숨기고 멈춰요
-    // 1.5.1 미트볼 얼굴 표시: 「이름 첫 글자」를 고른 때만 속성(값 = 색 톤을 켰으면 tone) — 맞춤 시트 · 맞춤 모듈(ext-compat.js)이 이 표식을 보고 얼굴 자리를 글자로 바꿔요. 기본(아이콘)은 속성 없음
-    const mbFace = want.has('salty') && s.chat.mbFace === 'initial' ? (s.chat.mbFaceTone === true ? 'tone' : 'one') : null;
-    if (document.body.getAttribute('data-bl-mb-face') !== mbFace) { restyleAhead(); if (mbFace) document.body.setAttribute('data-bl-mb-face', mbFace); else document.body.removeAttribute('data-bl-mb-face'); }
-    // 1.5.6 프로필 얼굴 「색만」(기본): 지정색이 있는 동그라미는 글자 없이 색만 — 표식 하나로 시트가 글자만 숨겨요(다시 그리기 없음 · 지정색이 없는 사람은 첫 글자 그대로)
-    const mbColorOnly = !!mbFace && s.chat.mbFaceLook !== 'letter';
-    if (document.body.hasAttribute('data-bl-mb-color-only') !== mbColorOnly) { restyleAhead(); document.body.toggleAttribute('data-bl-mb-color-only', mbColorOnly); }
+    if (document.body.hasAttribute('data-salty-qr-folded') !== qrFolded) { document.body.toggleAttribute('data-salty-qr-folded', qrFolded); }
     // 1.5.9 채팅 이름표를 인물 색으로(기본 끔): 켠 때만 모듈을 받아요 — 시트 한 장(name-people.js) · 이름 글자 그러데이션을 건 쪽은 빼요
     { const on = want.has('salty') && s.chat.namePeople === true; lateSync('namePeople', () => import('./name-people.js'), on, m => m.syncNamePeople(on, { bg: /^#[0-9a-f]{6}$/i.test(String(pal.bg)) ? pal.bg : '', skipChar: !!gradientFor(s, 'name'), skipUser: !!gradientFor(s, 'userName') })); }
-    // 1.7.3 미트볼 맞춤 스위치(src/mb-switch.js): 끈 열쇠를 html 표식 하나(data-bl-mb-off)에 띄어 적어요 — 맞춤 시트 묶음 문 · 모듈이 같은 표식을 봐요(바뀌면 문서 사건 한 번).
-    //   아래 미트볼 문구 동기(줄 꼴 규칙)보다 먼저 적어야 그 동기가 새 값을 봐요. 테마를 끈 때도 표식은 그대로(시트 규칙은 body.salty 가 없으면 어차피 안 걸려요)
-    syncOffAttr(offAttrValue(s), document, restyleAhead);
-    // 1.6.0 눈 감긴 답을 미트볼 상태에서 빼기(src/mb-hidden.js · 기본 켬): 표식 하나 — 모듈은 미트볼 문(index.js)에서 받고, 바뀌면 한 번 알려요(끄면 남은 표식을 바로 치워요)
-    { const on = want.has('salty') && s.chat.mbHiddenSync !== false ? 'on' : 'off'; if (document.body.getAttribute('data-bl-mb-hidden-sync') !== on) { restyleAhead(); document.body.setAttribute('data-bl-mb-hidden-sync', on); document.dispatchEvent(new Event('bl-mb-hidden-sync')); } }
-    // 1.6.1 뒤로 가기로 미트볼 창 닫기(src/mb-back.js · 기본 켬): 표식 하나 — 모듈은 미트볼 문(index.js)에서 받고, 끄면 새 창부터 겹을 올리지 않아요
-    { const on = want.has('salty') && s.chat.mbBack !== false ? 'on' : 'off'; if (document.body.getAttribute('data-bl-mb-back') !== on) { restyleAhead(); document.body.setAttribute('data-bl-mb-back', on); } }
-    // 1.6.9 뒤로 가기로 창 닫기(src/back-close.js · 기본 켬): 표식 하나 — 테마 화면을 꺼도 애드온 창은 뜨니 미트볼과 달리 salty 와 상관없어요 · 끄면 새 창부터 겹을 올리지 않아요
-    { const on = s.chat.backClose !== false ? 'on' : 'off'; if (document.body.getAttribute('data-bl-back-close') !== on) { restyleAhead(); document.body.setAttribute('data-bl-back-close', on); } }
-    // 1.6.6 미트볼 영어 저장 전환 바로 하기(src/mb-auto-en.js · 기본 켬): 표식 하나 — 모듈은 미트볼 문(index.js)에서 받고, 그 확장이 물을 때마다 이 표식을 봐요(시트는 이 표식을 안 써요)
-    { const on = want.has('salty') && s.chat.mbAutoEn !== false ? 'on' : 'off'; if (document.body.getAttribute('data-bl-mb-auto-en') !== on) { restyleAhead(); document.body.setAttribute('data-bl-mb-auto-en', on); } }
-    // 1.6.8 미트볼 지도 층별 보기(src/mb-map-floors.js · 기본 켬): 표식 하나 — 모듈은 미트볼 문(index.js)에서 받고, 바뀌면 떠 있는 지도를 다시 그려요
-    { const on = want.has('salty') && s.chat.mbMapFloors !== false ? 'on' : 'off'; if (document.body.getAttribute('data-bl-mb-floors') !== on) { restyleAhead(); document.body.setAttribute('data-bl-mb-floors', on); } }
-    // 1.6.0 미트볼 문구: 블루레몬 추천(src/mb-prompt.js · 기본 적용 안 함): 고른 때만 모듈을 받아요 — 그 확장의 「생성 시스템 프롬프트」 끝에 테마 줄을 덧붙이고, 「적용 안 함」 으로 돌리면 그 줄만 떼요
-    { const lv = want.has('salty') ? (s.chat.mbPrompt || 'off') : 'off'; let once = false; try { once = !!localStorage.getItem('bl-mb-prompt-once'); } catch { /* 표시 없이 */ } lateSync('mbPrompt', () => import('./mb-prompt.js'), want.has('salty') && (lv !== 'off' || once), m => { if (want.has('salty')) m.syncMbPrompt(lv, s.chat.mbPromptCount, s.chat.mbPromptChars, { cap: s.chat.mbPromptCap }).catch(error => console.warn('[Blue Lemonade] 미트볼 문구', error)); }); }
-    const mbPlain = want.has('salty') && s.chat.mbHelpers === false;
-    if (document.body.hasAttribute('data-bl-mb-plain') !== mbPlain) { restyleAhead(); document.body.toggleAttribute('data-bl-mb-plain', mbPlain); }
-    if (document.body.hasAttribute('data-bl-dem-fold') !== fold) { restyleAhead(); if (fold) document.body.setAttribute('data-bl-dem-fold', ''); else document.body.removeAttribute('data-bl-dem-fold'); }
     // 5.3.7: html 바탕색은 클래스로 — 예전 html:has(> body.salty:not(.salty-bgimg)) 는 인라인 style 이 바뀔 때마다 html 까지 :has 를 다시 따지게 한다 (리뷰 측정: 설정 창을 연 뒤 스트리밍이 크게 느려짐)
     // 조건은 body 의 salty · salty-bgimg 와 똑같이 (테마를 끄면 둘 다 빠지듯 이것도 빠짐)
     const htmlBg = want.has('salty') && !want.has('salty-bgimg');
-    if (document.documentElement.classList.contains('salty-html-bg') !== htmlBg) { restyleAhead(); document.documentElement.classList.toggle('salty-html-bg', htmlBg); }
+    if (document.documentElement.classList.contains('salty-html-bg') !== htmlBg) { document.documentElement.classList.toggle('salty-html-bg', htmlBg); }
     // 7.7.4 볼록 단추: 확장만 모드에서도 테마 자신의 단추(.salty-btn)에 — 값은 팔레트 밝기(두께 색), 테마를 끄면 속성을 뗀다 (css/90-press.css 누름 · 전환 · 91-switch-knob · 전개 지시 끌기 그림자)
     // Owned addon controls keep their appearance in extensions-only mode.
     const controls = rendered.enabled !== false ? 'on' : null;
-    if (document.documentElement.getAttribute('data-bl-controls') !== controls) { restyleAhead(); if (controls) document.documentElement.setAttribute('data-bl-controls', controls); else document.documentElement.removeAttribute('data-bl-controls'); }
+    if (document.documentElement.getAttribute('data-bl-controls') !== controls) { if (controls) document.documentElement.setAttribute('data-bl-controls', controls); else document.documentElement.removeAttribute('data-bl-controls'); }
     const puffy = puffyMode(getSettings(), mode);
-    if (document.documentElement.getAttribute('data-bl-puffy') !== puffy) { restyleAhead(); if (puffy) document.documentElement.setAttribute('data-bl-puffy', puffy); else document.documentElement.removeAttribute('data-bl-puffy'); }
+    if (document.documentElement.getAttribute('data-bl-puffy') !== puffy) { if (puffy) document.documentElement.setAttribute('data-bl-puffy', puffy); else document.documentElement.removeAttribute('data-bl-puffy'); }
     // 컷 취급이 바뀌면 이미 분류한 그림의 .salty-cutout 을 다시 정해야 한다 (스위치를 누른 순간 채팅에 바로 보이게)
     if (cutoutBefore !== cls.contains('salty-cutout-same')) lateSync('classify', () => import('./assets.js'), true, m => m.classifyAll());
 
@@ -877,5 +819,5 @@ export function applyAll() {
     applyFonts(s);
     { const on = !!s.enabled, key = JSON.stringify([s.fonts, s.type, s.ui]); lateSync('controlInk', () => import('./control-ink.js'), on, m => m.syncControlInk(on, key)); }
     { const on = !!s.enabled; lateSync('tagInk', () => import('./tag-ink.js'), on, m => m.syncTagInk(on)); }   // 7.9.1 바탕색만 정한 태그의 글자색 (tag-ink.js)
-    syncFeatures(s, addonsEnabled(getSettings())); // 3.1.0 켤 때만 불러오는 기능 (features.js)
+    syncFeatures(s); // 3.1.0 켤 때만 불러오는 기능 (features.js)
 }
