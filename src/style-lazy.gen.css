@@ -7533,6 +7533,17 @@ body.salty #right-nav-panel #GroupFavDelOkBack {
 }
 body.salty #right-nav-panel #GroupFavDelOkBack > .flex1 {
   flex: 1 1 100%;
+  min-width: 0;
+}
+body.salty #right-nav-panel #GroupFavDelOkBack .checkbox_label {
+  white-space: normal !important;
+}
+body.salty #right-nav-panel #rm_group_automode_delay {
+  flex: 0 1 106px;
+  min-width: 40px;
+}
+body.salty #right-nav-panel #rm_group_automode_label > span {
+  flex: none;
 }
 body.salty #right-nav-panel #group_avatar_preview img {
   border: 0 !important;

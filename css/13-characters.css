@@ -1128,6 +1128,18 @@ body.salty #right-nav-panel #GroupFavDelOkBack {
 }
 body.salty #right-nav-panel #GroupFavDelOkBack > .flex1 {
   flex: 1 1 100%;
+  min-width: 0;
+}
+/* 서랍이 좁아도(스크롤 막대가 자리를 차지할 때) 글과 숫자 칸이 카드 밖으로 안 나가게 */
+body.salty #right-nav-panel #GroupFavDelOkBack .checkbox_label {
+  white-space: normal !important;
+}
+body.salty #right-nav-panel #rm_group_automode_delay {
+  flex: 0 1 106px;
+  min-width: 40px;
+}
+body.salty #right-nav-panel #rm_group_automode_label > span {
+  flex: none;
 }
 body.salty #right-nav-panel #group_avatar_preview img {
   border: 0 !important;

@@ -174,6 +174,8 @@ export async function uploadFont(file) {
     const ext = file.name.match(/\.(woff2|woff|ttf|otf)$/i)?.[1]?.toLowerCase();
     if (!ext) throw new Error('woff2, woff, ttf, otf 파일만 올릴 수 있어요');
     if (file.size > 30 * 1024 * 1024) throw new Error('30MB보다 큰 글꼴은 못 올려요');
+    try { await new FontFace('bl-font-check', await file.arrayBuffer()).load(); }   // 못 쓰는 파일은 올리기 전에 걸러요
+    catch { throw new Error('글꼴 파일을 읽지 못했어요. 파일이 깨졌거나 글꼴이 아니에요.'); }
     const stamp = Date.now();
     const name = `salty-font-${stamp}.${ext}`;
     const ctx = SillyTavern.getContext();

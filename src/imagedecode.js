@@ -170,7 +170,8 @@ export async function decodeAnyImage(file, { onSlow } = {}) {
         return bitmap;
     } catch (error) {
         if (preview) return preview;
-        throw error;
+        console.warn('[Blue Lemonade] 이미지 변환 실패', error);
+        throw new Error('이미지를 읽지 못했어요. 파일이 깨졌거나 그림 파일이 아니에요.', { cause: error });
     }
 }
 

@@ -72,10 +72,22 @@ function logoUrl(color) {
 const stColor = color => { const c = parseColor(color); return c.every(Number.isFinite) ? `rgba(${c.join(', ')})` : color; };
 // 밝은 팔레트 ↔ 어두운 팔레트로 바꾸면, 밝기를 한 번만 재 두는 확장(딸깍 줄 · 비용 배지)이 다시 맞추게 해요
 let toneMode = '';
+/** 테마를 끈 동안의 밝기 — 실리태번 테마의 글자색이 밝으면 어두운 화면 */
+function plainTone() {
+    const [r, g, b] = parseColor(getComputedStyle(document.documentElement).getPropertyValue('--SmartThemeBodyColor').trim());
+    return Number.isFinite(r + g + b) ? (0.299 * r + 0.587 * g + 0.114 * b > 127 ? 'dark' : 'light') : toneMode;
+}
 function syncTone(mode) {
     if (toneMode && toneMode !== mode) {
-        document.getElementById('ddk_bar')?.remove();   // 1초 안에 그 확장이 새 색으로 다시 그려요
-        const cost = globalThis.SillyTavern?.getContext?.().extensionSettings?.gemini_cost_calculator;
+        const ext = globalThis.SillyTavern?.getContext?.().extensionSettings;
+        // 딸깍: 줄을 지우면 답을 받기 전엔 다시 안 생겨요 — 그대로 두고 종이 색만 바꿔요(밝기를 직접 골랐으면 손대지 않음)
+        if (!['light', 'dark'].includes(ext?.ddalkkak?.paper)) for (const id of ['ddk_bar', 'ddk_panel']) {
+            const el = document.getElementById(id);
+            if (!el) continue;
+            if (el.__paper) el.__paper = mode;
+            el.setAttribute('data-paper', mode);
+        }
+        const cost = ext?.gemini_cost_calculator;
         if (cost && (cost.theme || 'auto') === 'auto') document.body.classList.toggle('gcost-theme-dark', mode === 'dark');
     }
     toneMode = mode;
@@ -689,7 +701,7 @@ export function applyAll() {
     }
     const variables = styleTag('salty-vars');
     if (variables.textContent !== css) { variables.textContent = css; }
-    if (s.enabled) syncTone(mode);
+    syncTone(s.enabled ? mode : plainTone());   // 테마를 껐다 켤 때도 맞춰요
     // 액자 · 프로필 변수(채팅 모양 모듈 몫 · 약 3KB)는 따로 한 장(#salty-vars-look) — 그 모듈은 첫 적용 뒤에 와서, 예전엔 그때 #salty-vars 를 통째로
     //   다시 써 시작 덮개 동안 문서 전체를 한 번 더 계산했어요. 이 장은 덮개 동안 꺼 둔 채로 붙여 걷힐 때 다른 시트와 한 번에 켜요(boot-gate.js holdSheet).
     //   변수 이름(--bl-image-decor-* · --bl-name-* · --bl-profile-* · --bl-user-*)이 #salty-vars 와 겹치지 않아 시트 차례와 상관없이 같은 값이에요.
