@@ -30,8 +30,9 @@ function store() {
     return tidy;
 }
 const save = () => saveSettings();
-function snapshot() { const st = store(); return structuredClone({ items: st.items, recent: st.recent }); }
-function restore(before) { const s = getSettings(); s.qrShelf = { ...s.qrShelf, items: before.items, recent: before.recent }; save(); paint(); }
+function undo(changes) { core.undoMeta(store(), changes); save(); paint(); }
+const rowOf = (st, key) => ({ ...(st.items[key] || {}) });
+function warnFull() { toast()?.warning?.(`이 QR 은 더 적을 수 없어요. 책장은 ${core.MAX_ITEMS.toLocaleString('ko-KR')}개까지, 세트 이름은 300자 안쪽까지 기억해요.`, 'QR 책장'); }
 
 function readTab() { try { return localStorage.getItem(TAB_KEY) || 'all'; } catch { return 'all'; } }
 function writeTab(tab) { try { localStorage.setItem(TAB_KEY, tab); } catch { /* 기억 못 해도 돼요 */ } }
@@ -60,7 +61,7 @@ function rowHtml(st, item, keep) {
     </div>`;
 }
 function editHtml(st, item, keep) {
-    const m = core.metaOf(st, item);
+    const m = { ...core.metaOf(st, item), ...state.drafts.get(item.key) };   // 저장 안 한 글은 찾기 · 칸 이동 뒤에도 남아요
     const field = (name, label, value, max, extra = '') => `<label class="bl-qrs-field"><span>${label}</span><input type="text" class="text_pole" name="${name}" value="${esc(value || '')}" maxlength="${max}" autocomplete="off" spellcheck="false"${extra}></label>`;
     return `<div class="bl-qrs-row bl-qrs-editing" role="listitem" data-key="${esc(encodeURIComponent(item.key))}"><div class="bl-qrs-edit">
         <div class="bl-qrs-edit-head"><b>${esc(item.label || item.title || '(이름 없음)')}</b><small>${esc(item.set)}</small></div>
@@ -109,12 +110,15 @@ function paint() {
     const hidden = items.filter(i => core.metaOf(st, i).h).length;
     const bar = root.querySelector('.bl-qrs-tabs');
     bar.innerHTML = tabsHtml(st);
+    // AI 미리 보기 중에는 찾기 · 칸 이동이 듣지 않으니 눌리지 않게
+    root.querySelector('.bl-qrs-search').disabled = !!state.ai;
+    for (const tab of bar.children) tab.disabled = !!state.ai;
     root.querySelector('.bl-qrs-list').innerHTML = listHtml(st);
     const ai = root.querySelector('[data-act="ai"]');
     ai.disabled = !!state.busy || !!state.ai;
     ai.querySelector('span').textContent = state.busy ? '정리하는 중…' : 'AI 정리';
     const hide = root.querySelector('[data-act="hidden"]');
-    hide.hidden = !hidden;
+    hide.hidden = !hidden || !!state.ai;
     hide.setAttribute('aria-pressed', state.showHidden ? 'true' : 'false');
     hide.querySelector('span').textContent = state.showHidden ? `숨긴 것 감추기` : `숨긴 것 ${hidden}`;
     root.querySelector('#bl-qrs-cats').innerHTML = [core.WORLD, ...core.categories(st, items)].map(c => `<option value="${esc(c)}"></option>`).join('');
@@ -134,19 +138,22 @@ async function runNow(item) {
     const k = meta.k ? keeper() : null;
     let watch = null;
     if (k) watch = watchReply({ ctx: ctx(), keep: k, title: core.nameOf(st, item), label: item.label });
-    try { await item.qr?.execute?.(); }
+    try { await item.qr?.execute?.(); watch?.executed(); }
     catch (error) { watch?.stop(); console.warn('[Blue Lemonade] QR 책장 실행', error); toast()?.warning?.('QR 을 실행하지 못했어요.', 'QR 책장'); }
 }
 function saveEdit(row, item) {
-    const before = snapshot(), st = store();
+    const st = store();
+    if (!core.canStore(st, item.key)) { warnFull(); return; }
+    const before = rowOf(st, item.key);
     const get = name => row.querySelector(`[name="${name}"]`);
     const changed = core.setMeta(st, item.key, { n: get('n')?.value, d: get('d')?.value, c: get('c')?.value, h: !!get('h')?.checked, ...(get('k') ? { k: !!get('k').checked } : {}) });
-    state.editing = null;
-    if (changed) { save(); attachUndo(toast()?.info?.('QR 이름표를 고쳤어요.', 'QR 책장'), () => restore(before)); }
+    state.editing = null; state.drafts.delete(item.key);
+    if (changed) { const changes = [{ key: item.key, before, after: rowOf(st, item.key) }]; save(); attachUndo(toast()?.info?.('QR 이름표를 고쳤어요.', 'QR 책장'), () => undo(changes)); }
     paint();
 }
 function toggleFav(item) {
     const st = store();
+    if (!core.canStore(st, item.key)) { warnFull(); return; }
     core.setMeta(st, item.key, { f: !core.metaOf(st, item).f });
     save(); paint();
 }
@@ -167,25 +174,28 @@ export const send = { raw: async (messages, responseLength) => {
 } };
 // 1.1.3 답을 기다리는 사이 창을 닫으면 finally 의 state.busy 가 TypeError 였고, 닫았다 다시 열면 새 창에서 유료 요청이 한 번 더 나가고 옛 답이 새 창을 덮었다
 let organizing = false;
+const tried = new Set();   // 이번에 켠 동안 AI 에 보내 본 QR — 다 못 채웠어도 다음 묶음이 먼저
 async function organize() {
     if (state.busy || state.ai) return;
     if (organizing) { toast()?.info?.('앞서 보낸 AI 정리를 아직 기다리는 중이에요.', 'QR 책장'); return; }
     const st = store();
-    const { list, rest } = core.aiTargets(st, items);
+    const { list, rest } = core.aiTargets(st, items, tried);
     if (!list.length) { toast()?.info?.('이름 · 설명 · 카테고리가 빈 QR 이 없어요.', 'QR 책장'); return; }
     const c = ctx();
     if (!c || c.onlineStatus === 'no_connection') { toast()?.warning?.('실리태번이 모델에 연결돼 있지 않아요. 연결한 뒤 다시 눌러 주세요.', 'QR 책장'); return; }
     const messages = core.aiMessages(st, list, core.categories(st, items));
+    const mine = state;   // 묻는 사이 창을 닫았다 다시 열면 옛 목록으로 보내지 않아요
     const tokens = await countTokens(messages);
+    if (!root || state !== mine) return;
     const reply = core.aiResponseTokens(list.length);
     const model = modelName(c);
-    const ok = await ask(`이름 · 설명 · 카테고리가 빈 QR ${list.length}개를 ${model ? `지금 연결(${model})` : '지금 연결'}에 한 번 보내요.${rest ? `\n나머지 ${rest}개는 다음에 한 번 더 눌러요.` : ''}\n보내는 것: 세트 이름 · QR 이름표 · 내용 앞 ${core.AI_BODY}자 (대화 · 캐릭터는 안 보내요)\n대략 보내기 ${tokens.toLocaleString('ko-KR')} 토큰 + 답 최대 ${reply.toLocaleString('ko-KR')} 토큰 · 요금이 들 수 있어요.\n받은 답은 미리 보기에서 고치거나 버릴 수 있어요.`, { ok: '보내기', cancel: '취소', title: 'AI 한 번에 정리' });
-    if (!ok || !root || !state || organizing) return;
-    const mine = state;
+    const ok = await ask(`이름 · 설명 · 카테고리가 빈 QR ${list.length}개를 ${model ? `지금 연결(${model})` : '지금 연결'}에 한 번 보내요.${rest ? `\n나머지 ${rest}개는 다음에 한 번 더 눌러요.` : ''}\n보내는 것: 세트 이름 · QR 이름표(없으면 제목) · 내용 앞 ${core.AI_BODY}자 · 책장에서 쓰는 카테고리 이름 전부 (대화 · 캐릭터는 안 보내요)\n대략 보내기 ${tokens.toLocaleString('ko-KR')} 토큰 + 답 최대 ${reply.toLocaleString('ko-KR')} 토큰 · 요금이 들 수 있어요.\n받은 답은 미리 보기에서 고치거나 버릴 수 있어요.`, { ok: '보내기', cancel: '취소', title: 'AI 한 번에 정리' });
+    if (!ok || !root || state !== mine || mine.busy || mine.ai || organizing) return;
     organizing = true; mine.busy = true; paint();
     try {
         const text = await send.raw(messages, reply);
         if (!root || state !== mine) return;
+        for (const item of list) tried.add(item.key);
         const parsed = core.aiParse(text, store(), list);
         state.ai = { rows: parsed.rows.map(r => ({ ...r, use: true })), dropped: parsed.dropped };
     } catch (error) {
@@ -194,26 +204,38 @@ async function organize() {
     } finally { organizing = false; mine.busy = false; if (state === mine) paint(); }
 }
 function applyAi() {
-    const st = store(), before = snapshot();
-    let n = 0;
-    for (const r of state.ai.rows) if (r.use && core.setMeta(st, r.key, { n: r.n, d: r.d, c: r.c })) n++;
+    const st = store(), changes = [];
+    let full = false;
+    for (const r of state.ai.rows) {
+        if (!r.use) continue;
+        const before = rowOf(st, r.key);
+        if (!core.canStore(st, r.key)) full = true;
+        else if (core.setMeta(st, r.key, { n: r.n, d: r.d, c: r.c })) changes.push({ key: r.key, before, after: rowOf(st, r.key) });
+    }
+    const n = changes.length;
     state.ai = null;
-    if (n) { save(); attachUndo(toast()?.success?.(`QR ${n}개에 이름 · 설명 · 카테고리를 채웠어요.`, 'QR 책장'), () => restore(before)); }
+    if (full) warnFull();
+    if (n) { save(); attachUndo(toast()?.success?.(`QR ${n}개에 이름 · 설명 · 카테고리를 채웠어요.`, 'QR 책장'), () => undo(changes)); }
     paint();
 }
 
 // ───────── 창 ─────────
+function keepDraft(el) {
+    const row = el.closest?.('.bl-qrs-editing'), item = row && itemOf(row);
+    if (!item || !el.name) return;
+    state.drafts.set(item.key, { ...state.drafts.get(item.key), [el.name]: el.type === 'checkbox' ? el.checked : el.value });
+}
 function bind() {
     root.addEventListener('click', event => {
         const el = event.target.closest?.('[data-act], [data-tab]');
         if (!el || !root.contains(el)) return;
-        if (el.dataset.tab) { state.tab = el.dataset.tab; state.q = ''; root.querySelector('.bl-qrs-search').value = ''; state.editing = null; writeTab(state.tab); paint(); return; }
+        if (el.dataset.tab) { state.tab = el.dataset.tab; state.q = ''; root.querySelector('.bl-qrs-search').value = ''; writeTab(state.tab); paint(); return; }
         const act = el.dataset.act, item = itemOf(el);
         if (act === 'run' && item) run(item);
         else if (act === 'fav' && item) toggleFav(item);
         else if (act === 'edit' && item) { state.editing = item.key; paint(); root.querySelector('.bl-qrs-editing input[name="n"]')?.focus({ preventScroll: true }); }
         else if (act === 'save' && item) saveEdit(el.closest('.bl-qrs-row'), item);
-        else if (act === 'cancel') { state.editing = null; paint(); }
+        else if (act === 'cancel') { state.editing = null; if (item) state.drafts.delete(item.key); paint(); }
         else if (act === 'hidden') { state.showHidden = !state.showHidden; if (state.showHidden && !state.q.trim()) state.tab = 'all'; paint(); }
         else if (act === 'ai') organize();
         else if (act === 'ai-apply') applyAi();
@@ -221,11 +243,13 @@ function bind() {
     });
     root.addEventListener('input', event => {
         const t = event.target;
-        if (t.classList?.contains('bl-qrs-search')) { state.q = t.value; state.editing = null; paint(); return; }
+        if (t.classList?.contains('bl-qrs-search')) { state.q = t.value; paint(); return; }
+        keepDraft(t);
         if (state.ai && t.dataset?.ai) { const r = state.ai.rows[Number(t.dataset.i)]; if (r) r[t.dataset.ai] = t.value; }
     });
     root.addEventListener('change', event => {
         const t = event.target;
+        keepDraft(t);
         if (state.ai && t.dataset?.aiUse !== undefined) { const r = state.ai.rows[Number(t.dataset.aiUse)]; if (r) { r.use = t.checked; t.closest('.bl-qrs-prev')?.classList.toggle('bl-qrs-off', !t.checked); } }
     });
     root.addEventListener('keydown', event => {
@@ -244,7 +268,7 @@ export async function openQrShelf() {
     ensureCss();
     installTabScroll(['.bl-qrs-tabs']);
     items = core.collect(globalThis.quickReplyApi?.settings);
-    state = { tab: readTab(), q: '', editing: null, showHidden: false, busy: false, ai: null };
+    state = { tab: readTab(), q: '', editing: null, showHidden: false, busy: false, ai: null, drafts: new Map() };
     root = document.createElement('div');
     root.className = 'bl-qrs';
     root.innerHTML = `<div class="bl-qrs-head"><i class="fa-solid fa-book-bookmark" aria-hidden="true"></i><b>QR 책장</b><small>${items.length}</small></div>

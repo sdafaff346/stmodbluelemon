@@ -53,6 +53,7 @@ dialog.popup.bl-qrs-dialog .popup-content::-webkit-scrollbar { display: none; }
 .bl-qrs-tabs > button > i { font-size: 12px; }
 .bl-qrs-tabs > button > small { font-size: var(--bl-fs-sub, 12px); font-variant-numeric: tabular-nums; opacity: .8; }
 .bl-qrs-tabs > button[aria-selected="true"] { background: var(--bl-fill-card, var(--salty-surface)); color: var(--salty-accent-ink, var(--salty-accent)); box-shadow: var(--bl-e1); }   /* 1.0.3 대화 목록 탭(css/60 .bl-chat-view-tabs)과 같은 고름 모양 — UI 전수조사 부품 변형 하나로
+.bl-qrs-tabs > button:disabled, .bl-qrs-search:disabled { opacity: .5; cursor: default; }
 .bl-qrs-tabs > button:focus-visible { outline: 1px solid var(--salty-accent); outline-offset: -1px; }
 @media (hover: hover) { .bl-qrs-tabs > button[aria-selected="false"]:hover { color: var(--salty-text); } }
 

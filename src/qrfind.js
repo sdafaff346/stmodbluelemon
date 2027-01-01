@@ -2,7 +2,7 @@
 // 사용자: QR 을 아주 많이 만들어 두어 가로 줄을 넘기며 찾기가 힘듦. 누르면 원래 버튼의 click 을 그대로 부른다 (Ctrl 편집 · 문맥 메뉴는 줄에서).
 // 목록은 quickReplyApi 의 세트 · 항목 (보이는 세트만, 숨긴 항목 제외). API 가 없으면 줄의 버튼을 읽음. 최근에 누른 6개는 맨 위.
 // 층 · 바깥 누름 · 서랍 안 닫힘 처리는 고르기 목록 팝업(selects.js)과 같다. 이 파일은 돋보기를 처음 누를 때 불러온다.
-const RECENT_KEY = 'bl-qr-recent';
+const RECENT_KEY = 'bl-qr-recent2';   // 열쇠를 이름에서 id 로 바꿔 새로 시작해요
 const RECENT_MAX = 6;
 const GRACE = 600;
 
@@ -35,7 +35,9 @@ function pushRecent(key) {
 // '이어 실행'(isChained)이면 부모 내용을 ' | ' 로 앞에 붙이고, %%parent%% · %%parent-N%% 는 부모 이름으로, 실행은 그 세트의 execute.
 // 같은 세트로 되돌아가는 고리는 hierarchy 로 끊고, 목록이 터무니없이 커지지 않게 모두 합쳐 2000개까지.
 const CTX_MAX = 2000;
-function addContext(out, qr, path, parentMessage = null, hierarchy = [], labels = []) {
+// 최근 기록 열쇠: 세트 이름 + QR id (⋮ 속이면 부모 열쇠까지) — 이름이 같은 QR 둘이 서로 바뀌어 실행되지 않게
+const keyFor = (set, qr, parent = '') => `${parent}${parent ? '\u0002' : ''}${set?.name ?? ''}\u0001${qr.id ?? qr.label ?? ''}`;
+function addContext(out, qr, path, parentMessage = null, hierarchy = [], labels = [], parentKey = '') {
     const message = (parentMessage && qr.message ? `${parentMessage} | ` : '') + (qr.message || '');
     for (const cl of qr.contextList || []) {
         const set = cl?.set;
@@ -48,8 +50,9 @@ function addContext(out, qr, path, parentMessage = null, hierarchy = [], labels 
         for (const sub of (set.qrList || []).filter(visible)) {
             if (out.length >= CTX_MAX) break;
             const subMessage = (cl.isChained && message && sub.message ? `${message} | ` : '') + (sub.message || '');
+            const key = keyFor(set, sub, parentKey);
             out.push({
-                key: `ctx:${where}:${sub.label || sub.id}`,
+                key,
                 set: where,
                 label: sub.label || '',
                 icon: sub.icon || '',
@@ -61,7 +64,7 @@ function addContext(out, qr, path, parentMessage = null, hierarchy = [], labels 
                     return set.execute(finalQr);
                 },
             });
-            addContext(out, sub, where, cl.isChained ? message : null, nextHierarchy, nextLabels);
+            addContext(out, sub, where, cl.isChained ? message : null, nextHierarchy, nextLabels, key);
         }
     }
 }
@@ -78,7 +81,7 @@ function collect() {
                 if (!qr || qr.isHidden || seen.has(qr)) continue;
                 seen.add(qr);
                 out.push({
-                    key: `${link.set.name}${qr.label || qr.id}`,
+                    key: keyFor(link.set, qr),
                     set: link.set.name || '',
                     label: qr.label || '',
                     icon: qr.icon || '',
@@ -86,7 +89,7 @@ function collect() {
                     body: String(qr.message || ''), // 찾기는 제목(툴팁)이 따로 있어도 안의 내용까지
                     run: () => qr.execute?.(),
                 });
-                addContext(out, qr, link.set.name || '');
+                addContext(out, qr, link.set.name || '', null, [], [], keyFor(link.set, qr));
             }
         }
     }
@@ -191,12 +194,12 @@ export function closeQrFind() {
     closedAt = Date.now();
 }
 
-function run(index) {
+async function run(index) {
     const item = items[index];
     closeQrFind();
     if (!item) return;
     pushRecent(item.key);
-    try { item.run(); } catch (error) { console.warn('[Blue Lemonade] 퀵 리플라이 실행 실패', error); }
+    try { await item.run(); } catch (error) { console.warn('[Blue Lemonade] 퀵 리플라이 실행 실패', error); globalThis.toastr?.warning?.('퀵 리플라이를 실행하지 못했어요.', '퀵 리플라이 찾기'); }
 }
 
 function hookDocument() {

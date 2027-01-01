@@ -38,9 +38,22 @@ export function tidyStore(raw) {
     return { on: src.on === true, items, recent };
 }
 
+/** 이 QR 을 적을 자리가 있는지 — 읽을 때(tidyStore)와 같은 한도라서, 적었는데 다음에 사라지는 일이 없어요 */
+export const canStore = (store, key) => typeof key === 'string' && key.includes(SEP) && key.length <= 300 && !BAD.has(key)
+    && (Object.hasOwn(store.items, key) || Object.keys(store.items).length < MAX_ITEMS);
+
+/** 되돌리기: 그때 바꾼 칸만 예전 값으로 — 그 뒤에 또 바뀐 칸과 다른 QR 은 그대로. changes = [{ key, before, after }] */
+export function undoMeta(store, changes) {
+    for (const { key, before, after } of changes) {
+        const patch = {}, now = store.items[key] || {};
+        for (const f of [...Object.keys(LIMITS), 'f', 'h', 'k']) if (before[f] !== after[f] && now[f] === after[f]) patch[f] = before[f];
+        setMeta(store, key, patch);
+    }
+}
+
 /** 한 QR 의 표시값 고치기 — 빈 칸은 지우고, 다 비면 항목째 지워요. 바뀌었으면 true */
 export function setMeta(store, key, patch) {
-    if (typeof key !== 'string' || BAD.has(key)) return false;
+    if (!canStore(store, key)) return false;
     const before = JSON.stringify(store.items[key] || {});
     const row = { ...(store.items[key] || {}) };
     for (const [f, v] of Object.entries(patch || {})) {
@@ -134,9 +147,10 @@ export function search(store, items, query, { showHidden = false } = {}) {
 }
 
 // ───────── AI 한 번에 정리 ─────────
-/** 이름 · 설명 · 카테고리 중 하나라도 빈 QR(숨긴 것 빼고) — 앞에서 AI_MAX 개 */
-export function aiTargets(store, items) {
-    const all = items.filter(item => { const m = metaOf(store, item); return !m.h && (!m.n || !m.d || !m.c); });
+/** 이름 · 설명 · 카테고리 중 하나라도 빈 QR(숨긴 것 빼고) — AI_MAX 개. 이미 보내 본 것(tried)은 뒤로 미뤄 다음 묶음으로 넘어가요 */
+export function aiTargets(store, items, tried = new Set()) {
+    const open = items.filter(item => { const m = metaOf(store, item); return !m.h && (!m.n || !m.d || !m.c); });
+    const all = [...open.filter(i => !tried.has(i.key)), ...open.filter(i => tried.has(i.key))];
     return { list: all.slice(0, AI_MAX), rest: Math.max(0, all.length - AI_MAX) };
 }
 const AI_SYSTEM = 'SillyTavern 퀵 리플라이(QR) 정리 도우미예요. QR 마다 한국어로 짧은 이름(12자 안팎) · 한 줄 설명(40자 안팎) · 카테고리(한두 낱말)를 붙여요. '
