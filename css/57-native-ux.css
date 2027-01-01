@@ -95,7 +95,10 @@ body.salty #regex_container :is(#scoped_scripts_block:not(:has(#regex_scoped_tog
   opacity:1;
   background:var(--bl-fill-hover,var(--bl-hover));
   border-radius:var(--bl-r-md);
+  padding:10px 12px;
+  box-sizing:border-box;
 }
+body.salty #regex_container #preset_scripts_block + #scoped_scripts_block { margin-top:8px; }
 body.salty #regex_container :is(#scoped_scripts_block:not(:has(#regex_scoped_toggle:checked)),#preset_scripts_block:not(:has(#regex_preset_toggle:checked))) .regex_script_name {
   color:var(--salty-muted);
 }

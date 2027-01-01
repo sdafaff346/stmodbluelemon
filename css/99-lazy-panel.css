@@ -249,8 +249,8 @@ body.salty #user-settings-block :is([name="AvatarAndChatDisplay"], [name="Charac
     width: 100%; flex: none !important; min-width: 0; max-width: none; text-align: left; font-size: var(--bl-fs-body) !important; /* 7.9.2: 11px → 본문 (같은 칸 스위치 이름과 같게) */
   }
 body.salty #user-settings-block :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"]) > div:where([data-bl-row~="sel"]):is(bl-s, *) > select { width: 100%; min-width: 0; max-width: none !important; flex: none !important; margin: 0; font-size: var(--bl-fs-body); }
-body.salty:not(#salty-none) #user-settings-block [name="AvatarAndChatDisplay"]:not(#salty-none) > div:where([data-bl-row~="sel"]):is(bl-s, *) > :is(small, span, label) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--bl-fs-body) !important; line-height: 1.3 !important; }
-body.salty:not(#salty-none) #user-settings-block [name="AvatarAndChatDisplay"]:not(#salty-none) > div:where([data-bl-row~="sel"]):is(bl-s, *) > select { height: 34px !important; min-height: 34px !important; }
+body.salty:not(#salty-none) #user-settings-block [name="AvatarAndChatDisplay"]:not(#salty-none) > div:where([data-bl-row~="sel"]):is(bl-s, *) > :is(small, span, label) { overflow: hidden; white-space: normal; overflow-wrap: anywhere; font-size: var(--bl-fs-body) !important; line-height: 1.3 !important; }
+body.salty:not(#salty-none) #user-settings-block [name="AvatarAndChatDisplay"]:not(#salty-none) > div:where([data-bl-row~="sel"]):is(bl-s, *) > select { flex: none !important; height: 34px !important; min-height: 34px !important; max-height: 34px !important; }
 }
 /* 원래 css/26-rounds-1.7.css */
 @media not all and (max-width: 1000px) {

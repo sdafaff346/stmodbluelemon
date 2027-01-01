@@ -412,6 +412,17 @@ body.salty #rm_extensions_block .extensions_block {
 html body.salty #rm_extensions_block.drawer-content:not(.fillLeft):not(.fillRight) {
   padding-bottom: 0 !important;
 }
+/* 폰: 창이 화면 아래 끝까지 와서 마지막 줄이 둥근 모서리 · 홈 막대에 잘려 보여요 — 끝까지 내리면 여백이 나오게 */
+@media screen and (max-width: 1000px) {
+  html body.salty #rm_extensions_block.drawer-content:not(.fillLeft):not(.fillRight) {
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+/* 확장이 넣은 글자 단추: 실리태번 기본 폭(min-content)이면 낱말마다 줄이 꺾여 세로로 찌그러져요 — 글 길이만큼, 칸보다 길 때만 줄바꿈 */
+:where(body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2)) :where(.inline-drawer-content, .flex-container:not(.flexnowrap, .flexNoWrap)) > .menu_button {
+  min-width: fit-content;
+  max-width: 100%;
+}
 /* 머리: 제목 → 버튼 둘 → 알림 스위치 카드 */
 body.salty #rm_extensions_block .extensions_block > .flex-container:first-child {
   flex-wrap: wrap !important;

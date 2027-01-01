@@ -132,7 +132,7 @@ body.salty #completion_prompt_manager #completion_prompt_manager_list li.complet
 body.salty #rm_api_block #openai_api:not([style*="display: none"]):not([style*="display:none"]),
 body.salty #rm_api_block #openai_api :is(form, div):where([data-bl-row~="h4"]):is(bl-s, *):not(.flex-container):not([style*="display: none"]):not([style*="display:none"]) {
   display: grid !important;
-  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--bl-api-label, 40%)) minmax(0, 1fr);
   gap: 10px 12px; /* 2.0.15: 줄 사이 10 (6 은 숨 막힘 — 사용자) */
   align-items: center;
 }
@@ -361,12 +361,17 @@ body.salty #PersonaManagement #persona_controls:not(#salty-none) #persona-manage
 /* 서랍이 열려 있을 때만 (닫힘은 .closedDrawer 의 display:none — !important 그리드가 그것까지 이겨 제목 줄이 채팅 위에 떠다녔다, 2.0.12) */
 body.salty #rm_api_block.openDrawer:not(.closedDrawer):not([style*="display: none"]):not(#salty-none) {
   display: grid !important;
-  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--bl-api-label, 40%)) minmax(0, 1fr);
   gap: 10px 12px;
   padding: 12px var(--bl-gutter, 12px) 16px !important; /* 2.0.15: 그리드로 바꾸며 사라졌던 서랍 안쪽 여백 */
   align-content: start;
   align-items: center;
 }
+/* 좁은 폰: 고르는 칸을 넓혀 연결 이름이 덜 잘리게 · 그래도 길면 말줄임 */
+@media screen and (max-width: 480px) {
+  body.salty #rm_api_block { --bl-api-label: 29%; }
+}
+body.salty #rm_api_block select { text-overflow: ellipsis; }
 body.salty #rm_api_block:not(#salty-none) > * { grid-column: 1 / -1; min-width: 0; }
 body.salty #rm_api_block:not(#salty-none) > .flex-container.flexFlowColumn { display: contents; }
 body.salty #rm_api_block:not(#salty-none) > .flex-container.flexFlowColumn > * { grid-column: 1 / -1; min-width: 0; }

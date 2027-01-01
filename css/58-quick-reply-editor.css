@@ -253,6 +253,13 @@ body.salty .popup:is(#bl-s, *) .popup-content > #qr--modalEditor :is(#qr--modal-
 html body.salty #rm_extensions_block #qr--settings #qr--editor > .qr--head > .qr--actions { flex-wrap: nowrap !important; column-gap: 4px !important; }
 html body.salty #rm_extensions_block #qr--settings #qr--editor > .qr--head > .qr--actions > select#qr--set { flex: 1 1 0 !important; min-width: 72px !important; width: auto !important; }
 html body.salty #rm_extensions_block #qr--settings #qr--editor > .qr--head > .qr--actions > :is(.menu_button, [id^="qr--set-"]):not(select, input) { flex: none !important; margin: 0 !important; }
+/* 세트 줄의 끌기 손잡이가 좌우 여백 때문에 고르는 칸에 닿았어요 */
+html body.salty #rm_extensions_block #qr--settings .qr--setList .qr--item > .drag-handle { padding-inline: 0 !important; }
+/* 폰: 단추 여섯 개 옆에 남는 폭이 100px 안팎이라 세트 이름이 잘렸어요 — 고르는 칸을 윗줄로 */
+@media screen and (max-width: 480px) {
+  html body.salty #rm_extensions_block #qr--settings #qr--editor > .qr--head > .qr--actions { flex-wrap: wrap !important; justify-content: flex-end; }
+  html body.salty #rm_extensions_block #qr--settings #qr--editor > .qr--head > .qr--actions > select#qr--set { flex: 1 1 100% !important; }
+}
 html body.salty #rm_extensions_block #qr--settings .qr--set-item > .qr--content { grid-template-columns: 20px minmax(0, 1fr) 30px !important; column-gap: 8px !important; padding-inline: 0 !important; }
 html body.salty #rm_extensions_block #qr--settings .qr--set-item > .qr--content > .drag-handle { box-sizing: border-box !important; width: 20px !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; justify-self: center; align-self: center; text-align: center; }
 html body.salty #rm_extensions_block #qr--settings .qr--set-item > .qr--content > :is(.qr--set-itemMessage, .qr--actions) { grid-column: 1 / -1 !important; }

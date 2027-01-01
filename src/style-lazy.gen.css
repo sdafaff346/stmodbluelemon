@@ -1,4 +1,4 @@
-/* src/style-lazy.gen.css — 원래 모듈 순서 전체예요. 처음 사용하면 첫 시트를 끄고 이 시트를 켜요. 99꼬리는 원문 그대로 별도 제어해요 (build 3f78112d80d6) */
+/* src/style-lazy.gen.css — 원래 모듈 순서 전체예요. 처음 사용하면 첫 시트를 끄고 이 시트를 켜요. 99꼬리는 원문 그대로 별도 제어해요 (build 1f6cd0d69034) */
 :root{--bl-css-split:1;--bl-compat-supports:"not ((anchor-name: --bl-drawer) and (width: anchor-size(--bl-drawer width, 0px)))|not ((scrollbar-width: none) and (not (font: -apple-system-body)))|not (container-type: inline-size)|not (font-synthesis: style)|not (grid-template-rows: subgrid)|not (scrollbar-gutter: stable)|not selector(:has(a))";--bl-compat-media:"screen and (max-width: 1000px) and (hover: hover)|screen and (max-width: 380px)"}
 /* css/00-base.css */
 :root{--bl-release:"2.0.4";}
@@ -9043,6 +9043,15 @@ body.salty #rm_extensions_block .extensions_block {
 html body.salty #rm_extensions_block.drawer-content:not(.fillLeft):not(.fillRight) {
   padding-bottom: 0 !important;
 }
+@media screen and (max-width: 1000px) {
+  html body.salty #rm_extensions_block.drawer-content:not(.fillLeft):not(.fillRight) {
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+:where(body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2)) :where(.inline-drawer-content, .flex-container:not(.flexnowrap, .flexNoWrap)) > .menu_button {
+  min-width: fit-content;
+  max-width: 100%;
+}
 body.salty #rm_extensions_block .extensions_block > .flex-container:first-child {
   flex-wrap: wrap !important;
   gap: var(--bl-s2) !important;
@@ -13241,7 +13250,7 @@ body.salty #rm_api_block #openai_api:not([style*="display: none"]):not([style*="
 body.salty #rm_api_block #openai_api form:where([data-bl-row~="h4"]):is(bl-s, *):not(.flex-container):not([style*="display: none"]):not([style*="display:none"]),
 body.salty #rm_api_block #openai_api div:where([data-bl-row~="h4"]):is(bl-s, *):not(.flex-container):not([style*="display: none"]):not([style*="display:none"]) {
   display: grid !important;
-  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--bl-api-label, 40%)) minmax(0, 1fr);
   gap: 10px 12px;
   align-items: center;
 }
@@ -13465,12 +13474,16 @@ body.salty #PersonaManagement #persona_controls:not(#salty-none) #persona-manage
 }
 body.salty #rm_api_block.openDrawer:not(.closedDrawer):not([style*="display: none"]):not(#salty-none) {
   display: grid !important;
-  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--bl-api-label, 40%)) minmax(0, 1fr);
   gap: 10px 12px;
   padding: 12px var(--bl-gutter, 12px) 16px !important;
   align-content: start;
   align-items: center;
 }
+@media screen and (max-width: 480px) {
+  body.salty #rm_api_block { --bl-api-label: 29%; }
+}
+body.salty #rm_api_block select { text-overflow: ellipsis; }
 body.salty #rm_api_block:not(#salty-none) > * { grid-column: 1 / -1; min-width: 0; }
 body.salty #rm_api_block:not(#salty-none) > .flex-container.flexFlowColumn { display: contents; }
 body.salty #rm_api_block:not(#salty-none) > .flex-container.flexFlowColumn > * { grid-column: 1 / -1; min-width: 0; }
@@ -16364,7 +16377,10 @@ background:var(--bl-fill-hover,var(--bl-hover));
 }
 body.salty #regex_container #scoped_scripts_block:where(body.salty #regex_container #scoped_scripts_block):not(:has(#regex_scoped_toggle:checked)), body.salty #regex_container #preset_scripts_block:where(body.salty #regex_container #preset_scripts_block):not(:has(#regex_preset_toggle:checked)) {
 border-radius:var(--bl-r-md);
+padding:10px 12px;
+box-sizing:border-box;
 }
+body.salty #regex_container #preset_scripts_block + #scoped_scripts_block { margin-top:8px; }
 body.salty #regex_container :where(body.salty #regex_container *):is(#scoped_scripts_block:not(:has(#regex_scoped_toggle:checked)), #preset_scripts_block:not(:has(#regex_preset_toggle:checked))) .regex_script_name:where(:not([data-bl-native-ext-colors],[data-bl-native-ext-colors]:not(*))) {
 color:var(--salty-muted);
 }
@@ -16675,6 +16691,11 @@ html body.salty #rm_extensions_block #qr--settings #qr--editor > .qr--head > .qr
 html body.salty #rm_extensions_block #qr--settings #qr--editor > .qr--head > .qr--actions > select#qr--set { flex: 1 1 0 !important; min-width: 72px !important; width: auto !important; }
 html body.salty #rm_extensions_block #qr--settings #qr--editor > .qr--head > .qr--actions > .menu_button:not(select, input),
 html body.salty #rm_extensions_block #qr--settings #qr--editor > .qr--head > .qr--actions > [id^="qr--set-"]:not(select, input) { flex: none !important; margin: 0 !important; }
+html body.salty #rm_extensions_block #qr--settings .qr--setList .qr--item > .drag-handle { padding-inline: 0 !important; }
+@media screen and (max-width: 480px) {
+  html body.salty #rm_extensions_block #qr--settings #qr--editor > .qr--head > .qr--actions { flex-wrap: wrap !important; justify-content: flex-end; }
+  html body.salty #rm_extensions_block #qr--settings #qr--editor > .qr--head > .qr--actions > select#qr--set { flex: 1 1 100% !important; }
+}
 html body.salty #rm_extensions_block #qr--settings .qr--set-item > .qr--content { grid-template-columns: 20px minmax(0, 1fr) 30px !important; column-gap: 8px !important; padding-inline: 0 !important; }
 html body.salty #rm_extensions_block #qr--settings .qr--set-item > .qr--content > .drag-handle { box-sizing: border-box !important; width: 20px !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; justify-self: center; align-self: center; text-align: center; }
 html body.salty #rm_extensions_block #qr--settings .qr--set-item > .qr--content > .qr--set-itemMessage,
@@ -18959,8 +18980,8 @@ body.salty #user-settings-block :is([name="AvatarAndChatDisplay"], [name="Charac
 body.salty #user-settings-block :is([name="AvatarAndChatDisplay"], [name="CharacterHandlingToggles"], [name="ChatMessageHandlingToggles"]) > div:where([data-bl-row~="sel"]):is(bl-s, *) > select { width: 100%; min-width: 0; max-width: none !important; flex: none !important; margin: 0; font-size: var(--bl-fs-body); }
 body.salty:not(#salty-none) #user-settings-block [name="AvatarAndChatDisplay"]:not(#salty-none) > div:where([data-bl-row~="sel"]):is(bl-s, *) > small,
 body.salty:not(#salty-none) #user-settings-block [name="AvatarAndChatDisplay"]:not(#salty-none) > div:where([data-bl-row~="sel"]):is(bl-s, *) > span,
-body.salty:not(#salty-none) #user-settings-block [name="AvatarAndChatDisplay"]:not(#salty-none) > div:where([data-bl-row~="sel"]):is(bl-s, *) > label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--bl-fs-body) !important; line-height: 1.3 !important; }
-body.salty:not(#salty-none) #user-settings-block [name="AvatarAndChatDisplay"]:not(#salty-none) > div:where([data-bl-row~="sel"]):is(bl-s, *) > select { height: 34px !important; min-height: 34px !important; }
+body.salty:not(#salty-none) #user-settings-block [name="AvatarAndChatDisplay"]:not(#salty-none) > div:where([data-bl-row~="sel"]):is(bl-s, *) > label { overflow: hidden; white-space: normal; overflow-wrap: anywhere; font-size: var(--bl-fs-body) !important; line-height: 1.3 !important; }
+body.salty:not(#salty-none) #user-settings-block [name="AvatarAndChatDisplay"]:not(#salty-none) > div:where([data-bl-row~="sel"]):is(bl-s, *) > select { flex: none !important; height: 34px !important; min-height: 34px !important; max-height: 34px !important; }
 }
 @media not all and (max-width: 1000px) {
 body.salty #user-settings-block [name="ChatMessageHandlingToggles"] > div:where([data-bl-row~="sel"]):is(bl-s, *) > select { min-width: 0; max-width: 60%; }
