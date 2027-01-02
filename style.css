@@ -1,4 +1,4 @@
-/* Blue Lemonade style.css — tools/build-css.cjs 가 css/ 의 모듈 51개를 이어 붙여 만든 파일(설명 주석은 css/ 에만 · --split: 나머지 40개는 src/style-lazy.gen.css). 여기서 고치지 말고 css/ 를 고친 뒤 node tools/build-css.cjs (build 1f6cd0d69034) */
+/* Blue Lemonade style.css — tools/build-css.cjs 가 css/ 의 모듈 51개를 이어 붙여 만든 파일(설명 주석은 css/ 에만 · --split: 나머지 40개는 src/style-lazy.gen.css). 여기서 고치지 말고 css/ 를 고친 뒤 node tools/build-css.cjs (build 668f80c44d91) */
 :root{--bl-css-split:1;--bl-compat-supports:"not ((anchor-name: --bl-drawer) and (width: anchor-size(--bl-drawer width, 0px)))|not ((scrollbar-width: none) and (not (font: -apple-system-body)))|not (container-type: inline-size)|not (font-synthesis: style)|not (grid-template-rows: subgrid)|not (scrollbar-gutter: stable)|not selector(:has(a))";--bl-compat-media:"screen and (max-width: 1000px) and (hover: hover)|screen and (max-width: 380px)"}
 /* css/00-base.css */
 :root{--bl-release:"2.0.4";}
@@ -1313,6 +1313,9 @@ body.salty[data-bl-natural-slash] > .autoComplete-detailsWrap:not(.isFloating) {
 body.salty #form_sheld {
   padding: 0 10px 10px !important;
   background: transparent !important;
+}
+@media (max-width: 1000px) {
+  body.salty #form_sheld { padding-bottom: 6px !important; }
 }
 body.salty:not(.salty-bgimg) #sheld {
   background: var(--salty-fill-bg, var(--salty-bg)) !important;
@@ -6182,6 +6185,30 @@ body.salty.salty-icons-line .mes .mes_button.nrt-hat > .nrt-gat-sign {
 body.salty .stff-overlay.stff-t-theme .stff-site.on,
 body.salty .stff-overlay.stff-t-theme .stff-primary:is(.bl-s, *) {
   color: var(--salty-on-accent);
+}
+body.salty #naratmal_settings .nrt-content:not(.nrt-solid) {
+  --nrt-back: var(--bl-fill-card, var(--bl-card)) !important;
+  --nrt-card: color-mix(in srgb, var(--salty-accent) 5%, var(--salty-surface)) !important;
+  --nrt-soft: var(--bl-hover) !important;
+  --nrt-text: var(--salty-text) !important;
+  --nrt-hint: var(--salty-muted) !important;
+  --nrt-line: var(--salty-line) !important;
+  --nrt-accent: var(--salty-accent) !important;
+  --nrt-on: var(--salty-on-accent) !important;
+}
+body.salty #naratmal_settings .nrt-group:is(bl-s, *),
+body.salty #naratmal_settings .nrt-fold:is(bl-s, *),
+body.salty #naratmal_settings :where(label):is(.nrt-picks label),
+body.salty #naratmal_settings .nrt-styles:is(bl-s, *),
+body.salty #naratmal_settings .nrt-book:is(bl-s, *),
+body.salty #naratmal_settings .nrt-alert:is(bl-s, *),
+body.salty #naratmal_settings .nrt-none:is(bl-s, *) {
+  border-radius: var(--bl-r-md);
+}
+body.salty #naratmal_settings .nrt-button:is(.bl-s, *),
+body.salty #naratmal_settings .nrt-button.nrt-main {
+  border-radius: var(--bl-r-sm);
+  box-shadow: inset 0 0 0 1px var(--salty-line);
 }
 /* css/55-dem-expressive.css */
 @property --bl-fx-glow {

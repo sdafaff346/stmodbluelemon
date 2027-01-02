@@ -51,7 +51,7 @@ test('자기 바탕을 칠하는 확장 창의 제목 · 작은 글은 테마 �
     assert.ok(sheet.includes('.lmc-ui'), 'style.css 를 다시 만들어 주세요 — node tools/build-css.cjs');
 });
 test('손질 CSS 는 body.salty 아래 · 그 확장이 만든 이름에만 걸려요', () => {
-    const names = /#sk-|\.stff-|\.ecc-|\.gcost-|\.sp_mes_rate|\.nrt-hat/;
+    const names = /#sk-|\.stff-|\.ecc-|\.gcost-|\.sp_mes_rate|\.nrt-hat|#naratmal_settings/;
     const sels = [...own.matchAll(/([^{}]+)\{/g)].map(m => m[1].trim());
     assert.ok(sels.length >= 6);
     for (const s of sels) { assert.match(s, /^body\.salty/); assert.match(s, names); }

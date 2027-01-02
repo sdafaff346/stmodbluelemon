@@ -9,6 +9,10 @@ body.salty #form_sheld {
   padding: 0 10px 10px !important;
   background: transparent !important;
 }
+/* 폰: 입력판 아래 틈을 좁혀요 */
+@media (max-width: 1000px) {
+  body.salty #form_sheld { padding-bottom: 6px !important; }
+}
 /* Paint the exposed corners explicitly: the host's zero-height root can leave
    the propagated body gradient unpainted around a transparent input wrapper. */
 body.salty:not(.salty-bgimg) #sheld {

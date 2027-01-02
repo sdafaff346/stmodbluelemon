@@ -52,7 +52,7 @@ function mountDrawer() {
     // 다른 확장들과 같은 머리 모양: 속찬 레몬 + 이름 — 판 알약 · ⓒ 는 3층(version-pill.js)이 붙여요 (1.0.0 바탕에서 되살림)
     drawer.innerHTML = `
         <div class="inline-drawer-toggle inline-drawer-header">
-            <b><i class="fa-solid fa-lemon"></i> Blue Lemonade</b>
+            <b><i class="fa-solid fa-lemon"></i><span>Blue Lemonade</span></b>
             <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
         </div>
         <div class="inline-drawer-content"></div>`;

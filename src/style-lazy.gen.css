@@ -1,4 +1,4 @@
-/* src/style-lazy.gen.css — 원래 모듈 순서 전체예요. 처음 사용하면 첫 시트를 끄고 이 시트를 켜요. 99꼬리는 원문 그대로 별도 제어해요 (build 1f6cd0d69034) */
+/* src/style-lazy.gen.css — 원래 모듈 순서 전체예요. 처음 사용하면 첫 시트를 끄고 이 시트를 켜요. 99꼬리는 원문 그대로 별도 제어해요 (build 668f80c44d91) */
 :root{--bl-css-split:1;--bl-compat-supports:"not ((anchor-name: --bl-drawer) and (width: anchor-size(--bl-drawer width, 0px)))|not ((scrollbar-width: none) and (not (font: -apple-system-body)))|not (container-type: inline-size)|not (font-synthesis: style)|not (grid-template-rows: subgrid)|not (scrollbar-gutter: stable)|not selector(:has(a))";--bl-compat-media:"screen and (max-width: 1000px) and (hover: hover)|screen and (max-width: 380px)"}
 /* css/00-base.css */
 :root{--bl-release:"2.0.4";}
@@ -1346,6 +1346,9 @@ body.salty[data-bl-natural-slash] > .autoComplete-detailsWrap:not(.isFloating) {
 body.salty #form_sheld {
   padding: 0 10px 10px !important;
   background: transparent !important;
+}
+@media (max-width: 1000px) {
+  body.salty #form_sheld { padding-bottom: 6px !important; }
 }
 body.salty:not(.salty-bgimg) #sheld {
   background: var(--salty-fill-bg, var(--salty-bg)) !important;
@@ -15118,6 +15121,39 @@ body.salty .stff-overlay.stff-t-theme .stff-site.on,
 body.salty .stff-overlay.stff-t-theme .stff-primary:is(.bl-s, *) {
   color: var(--salty-on-accent);
 }
+body.salty #naratmal_settings .nrt-content:not(.nrt-solid) {
+  --nrt-back: var(--bl-fill-card, var(--bl-card)) !important;
+  --nrt-card: color-mix(in srgb, var(--salty-accent) 5%, var(--salty-surface)) !important;
+  --nrt-soft: var(--bl-hover) !important;
+  --nrt-text: var(--salty-text) !important;
+  --nrt-hint: var(--salty-muted) !important;
+  --nrt-line: var(--salty-line) !important;
+  --nrt-accent: var(--salty-accent) !important;
+  --nrt-on: var(--salty-on-accent) !important;
+}
+body.salty #naratmal_settings .nrt-group:is(bl-s, *),
+body.salty #naratmal_settings .nrt-fold:is(bl-s, *),
+body.salty #naratmal_settings :where(label):is(.nrt-picks label),
+body.salty #naratmal_settings .nrt-styles:is(bl-s, *),
+body.salty #naratmal_settings .nrt-book:is(bl-s, *),
+body.salty #naratmal_settings .nrt-alert:is(bl-s, *),
+body.salty #naratmal_settings .nrt-none:is(bl-s, *) {
+  border-radius: var(--bl-r-md);
+}
+body.salty #naratmal_settings .nrt-button:is(.bl-s, *),
+body.salty #naratmal_settings .nrt-button.nrt-main {
+  border-radius: var(--bl-r-sm);
+  box-shadow: inset 0 0 0 1px var(--salty-line);
+}
+body.salty #rm_extensions_block #naratmal_settings .nrt-group > h4:first-child {
+  margin: 0 0 var(--bl-s2) !important;
+  padding: 0 !important;
+}
+body.salty #rm_extensions_block #naratmal_settings .nrt-tabs {
+  top: -6px;
+  margin-inline: -10px;
+  padding-inline: 10px;
+}
 /* css/44-settings-search.css */
 .bl-settings-search { position: relative; margin: 2px 0 10px; }
 .bl-search-field { display: flex; align-items: center; gap: 6px; border: 1px solid var(--salty-line); background: var(--bl-fill-well, var(--bl-well)); border-radius: 12px; padding: 0 8px; }
@@ -17215,6 +17251,18 @@ body.salty #rm_extensions_block .inline-drawer-header > :is(b,strong) > i {
 body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer-header > :is(b,strong) > i:is(.fa-language, .fa-users, .fa-comments, .fa-gamepad, .fa-people-group, .fa-user-group, .fa-photo-film) { font-size:.88em; }
 body.salty #rm_extensions_block .inline-drawer-header > :is(b,strong) > i:not(.fa-lemon)::before { display:inline-block; translate:0 .026em; }
 body.salty #rm_extensions_block .inline-drawer-header > :is(b,strong) > .ext-version { margin-inline:0; }
+html:not(#bl-pill-off) body.salty #rm_extensions_block #salty-drawer > .inline-drawer-header > b { flex-wrap:nowrap; white-space:nowrap; }
+body.salty #rm_extensions_block #salty-drawer > .inline-drawer-header > b > .fa-lemon { flex:none; width:auto; height:auto; }
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer:not(.inline-drawer .inline-drawer) > .inline-drawer-header:not(.up) > span:first-child:not(.inline-drawer-icon),
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer:not(.inline-drawer .inline-drawer) > .inline-drawer-header:not(.up) > div:first-child:not(.inline-drawer-icon),
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer:not(.inline-drawer .inline-drawer) > .inline-drawer-header:not(.up) > label:first-child:not(.inline-drawer-icon),
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer:not(.inline-drawer .inline-drawer) > .inline-drawer-header:not(.up) > h3:first-child:not(.inline-drawer-icon),
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer:not(.inline-drawer .inline-drawer) > .inline-drawer-header:not(.up) > h4:first-child:not(.inline-drawer-icon) { font-size:inherit !important; font-weight:500 !important; margin-block:0 !important; }
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer:not(.inline-drawer .inline-drawer) > .inline-drawer-header > .fa-chevron-down:last-child,
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer:not(.inline-drawer .inline-drawer) > .inline-drawer-header > .fa-chevron-up:last-child,
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer:not(.inline-drawer .inline-drawer) > .inline-drawer-header > .fa-angle-down:last-child,
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer:not(.inline-drawer .inline-drawer) > .inline-drawer-header > .fa-angle-up:last-child { width:15px; font-size:var(--bl-ic) !important; font-weight:400; text-align:center; color:var(--salty-muted) !important; }
+@media (max-width:1000px) { html body.salty #rm_extensions_block .extensions_block > #extensions_settings:not(#salty-none) { margin-bottom:0 !important; } }
 .salty-panel .bl-mix .bl-mix-heading {
   display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:8px;
 }

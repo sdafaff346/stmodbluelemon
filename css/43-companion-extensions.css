@@ -30,3 +30,34 @@ body.salty.salty-icons-line .mes .mes_button.nrt-hat > .nrt-gat-sign {
 body.salty .stff-overlay.stff-t-theme :is(.stff-site.on, .stff-primary) {
   color: var(--salty-on-accent);
 }
+
+/* 나랏말 설정: 그 확장은 바탕을 재서 무채색 회색 칸을 만들어요. 테마 안에서는 팔레트 색 · 모서리 · 단추 꼴을 그대로 써요.
+   나랏말에서 밝게 · 어둡게를 직접 고른 때(.nrt-solid)는 그 색을 지켜요 */
+body.salty #naratmal_settings .nrt-content:not(.nrt-solid) {
+  --nrt-back: var(--bl-fill-card, var(--bl-card)) !important;
+  --nrt-card: color-mix(in srgb, var(--salty-accent) 5%, var(--salty-surface)) !important;
+  --nrt-soft: var(--bl-hover) !important;
+  --nrt-text: var(--salty-text) !important;
+  --nrt-hint: var(--salty-muted) !important;
+  --nrt-line: var(--salty-line) !important;
+  --nrt-accent: var(--salty-accent) !important;
+  --nrt-on: var(--salty-on-accent) !important;
+}
+body.salty #naratmal_settings :is(.nrt-group, .nrt-fold, .nrt-picks label, .nrt-styles, .nrt-book, .nrt-alert, .nrt-none) {
+  border-radius: var(--bl-r-md);
+}
+body.salty #naratmal_settings :is(.nrt-button, .nrt-button.nrt-main) {
+  border-radius: var(--bl-r-sm);
+  box-shadow: inset 0 0 0 1px var(--salty-line);
+}
+/* 테마의 묶음 이름 위 여백(16px)이 칸 안쪽 여백에 더해져 첫 제목만 내려앉았어요 */
+body.salty #rm_extensions_block #naratmal_settings .nrt-group > h4:first-child {
+  margin: 0 0 var(--bl-s2) !important;
+  padding: 0 !important;
+}
+/* 붙박이 탭: 카드보다 양쪽으로 2px 넓고, 서랍 위 여백 6px 틈으로 뒤 글이 비쳤어요 */
+body.salty #rm_extensions_block #naratmal_settings .nrt-tabs {
+  top: -6px;
+  margin-inline: -10px;
+  padding-inline: 10px;
+}

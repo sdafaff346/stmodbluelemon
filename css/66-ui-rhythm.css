@@ -17,6 +17,14 @@ body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2)
    상자(24px 칸) · 간격 · 누를 자리는 그대로 두고 그림(::before)만 0.026em(15.5px 글자에서 0.4px) 내려 둘 사이를 반으로 모아요. 레몬은 제 밀기(09 --bl-glyph-y)가 따로 있어 빼요 */
 body.salty #rm_extensions_block .inline-drawer-header > :is(b,strong) > i:not(.fa-lemon)::before { display:inline-block; translate:0 .026em; }
 body.salty #rm_extensions_block .inline-drawer-header > :is(b,strong) > .ext-version { margin-inline:0; }
+/* 레몬 줄: 아이폰에서 레몬과 이름이 두 줄로 갈라져 이 줄만 키가 컸어요 — 늘 한 줄로, 레몬 칸은 그림 폭만큼 잡아 왼쪽 끝을 다른 줄 글자와 맞춰요 */
+html:not(#bl-pill-off) body.salty #rm_extensions_block #salty-drawer > .inline-drawer-header > b { flex-wrap:nowrap; white-space:nowrap; }
+body.salty #rm_extensions_block #salty-drawer > .inline-drawer-header > b > .fa-lemon { flex:none; width:auto; height:auto; }
+/* 머리줄을 다른 꼴로 만든 확장(제목이 b 가 아니거나 속찬 꺾쇠)도 같은 굵기 · 같은 꺾쇠 크기로 */
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer:not(.inline-drawer .inline-drawer) > .inline-drawer-header:not(.up) > :is(span, div, label, h3, h4):first-child:not(.inline-drawer-icon) { font-size:inherit !important; font-weight:500 !important; margin-block:0 !important; }
+body.salty #rm_extensions_block :is(#extensions_settings, #extensions_settings2) .inline-drawer:not(.inline-drawer .inline-drawer) > .inline-drawer-header > :is(.fa-chevron-down, .fa-chevron-up, .fa-angle-down, .fa-angle-up):last-child { width:15px; font-size:var(--bl-ic) !important; font-weight:400; text-align:center; color:var(--salty-muted) !important; }
+/* 폰: 두 묶음 사이 8px 때문에 목록 가운데 한 줄만 벌어져 보였어요 */
+@media (max-width:1000px) { html body.salty #rm_extensions_block .extensions_block > #extensions_settings:not(#salty-none) { margin-bottom:0 !important; } }
 /* 스위치 모양은 유지하며 실제 누르는 범위만 늘린다. */
 .salty-panel .bl-mix .bl-mix-heading {
   display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:8px;

@@ -29,4 +29,13 @@ test('사용자 설정 제목은 줄을 바꾸고 고르는 칸 높이는 그대
     assert.match(css, /AvatarAndChatDisplay"\]:not\(#salty-none\)[^{]+:is\(small, span, label\) \{[^}]*white-space: normal;/);
     assert.match(css, /AvatarAndChatDisplay"\]:not\(#salty-none\)[^{]+> select \{[^}]*max-height: 34px !important;/);
 });
+test('확장 목록의 레몬 줄은 늘 한 줄 · 입력판 아래 틈은 폰에서 좁게', () => {
+    assert.match(read('css/66-ui-rhythm.css'), /#salty-drawer > \.inline-drawer-header > b \{ flex-wrap:nowrap;/);
+    assert.match(read('css/04-send-form.css'), /max-width: 1000px\) \{\s*body\.salty #form_sheld \{ padding-bottom: 6px !important;/);
+});
+test('나랏말 탭은 카드 폭에 맞고 위 틈이 없어요 · 직접 고른 밝기는 지켜요', () => {
+    const css = read('css/43-companion-extensions.css');
+    assert.match(css, /\.nrt-tabs \{\s*top: -6px;\s*margin-inline: -10px;/);
+    assert.match(css, /\.nrt-content:not\(\.nrt-solid\) \{/);
+});
 process.exit(failed ? 1 : 0);
